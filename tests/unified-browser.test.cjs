@@ -201,6 +201,15 @@ async function main(){
     links:await ext.locator('a').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText,url:n.getAttribute('href')})).slice(0,30)),
     apiPaths:[...new Set(xhr)].slice(0,35)
    })+' SAGANO_PROBE_END');
+   const prodResp=await ext.goto('https://ars-saganokanko.triplabo.jp/activity/ja/LINKTIVITY-YRBTL',{waitUntil:'domcontentloaded',timeout:30000});
+   await ext.waitForTimeout(3500);
+   console.log('SAGANO_PRODUCT_PROBE '+JSON.stringify({
+    status:prodResp?.status(),url:ext.url(),title:await ext.title(),
+    text:(await ext.locator('body').innerText().catch(()=>'' )).slice(0,6000),
+    buttons:await ext.locator('button').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText,disabled:n.disabled,html:n.outerHTML.slice(0,250)})).slice(0,35)),
+    inputs:await ext.locator('input').evaluateAll(nodes=>nodes.map(n=>({type:n.type,placeholder:n.placeholder,html:n.outerHTML.slice(0,300)})).slice(0,30)),
+    clickable:await ext.locator('a').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText.slice(0,55),href:n.getAttribute('href')})).filter(x=>/予約|購入|申し込|選択|確認|¥|880|date|calendar/.test(x.text)||/booking|reservation|order|ticket/.test(x.href||'')).slice(0,24))
+   })+' END_PRODUCT');
    await ext.close();
   }catch(e){console.log('SAGANO_PROBE_FAILED '+String(e.message||e).slice(0,600))}
   assert.deepEqual(errors,[]);
