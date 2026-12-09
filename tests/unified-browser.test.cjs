@@ -181,6 +181,28 @@ async function main(){
    const size=await page.evaluate(()=>document.documentElement.scrollWidth);
    assert.ok(size<=width+2,'No horizontal overflow at '+width+'px: '+size);
   }
+  // Temporary read-only booking portal capability probe; no credentials or purchase action.
+  try{
+   const ext=await browser.newPage({viewport:{width:1280,height:900}});
+   const xhr=[];
+   ext.on('request',req=>{
+    if(['xhr','fetch'].includes(req.resourceType())){
+     try{const u=new URL(req.url());if(u.hostname.includes('triplabo.jp'))xhr.push(req.method()+' '+u.pathname)}catch{}
+    }
+   });
+   const resp=await ext.goto('https://ars-saganokanko.triplabo.jp/home',{waitUntil:'domcontentloaded',timeout:30000});
+   await ext.waitForTimeout(4500);
+   console.log('SAGANO_PROBE_BEGIN '+JSON.stringify({
+    status:resp?.status(),title:await ext.title(),url:ext.url(),
+    text:(await ext.locator('body').innerText().catch(()=>'' )).slice(0,8000),
+    selects:await ext.locator('select').evaluateAll(nodes=>nodes.map(n=>({name:n.name,outer:n.outerHTML.slice(0,700)}))),
+    inputs:await ext.locator('input').evaluateAll(nodes=>nodes.map(n=>({type:n.type,placeholder:n.placeholder,outer:n.outerHTML.slice(0,260)})).slice(0,25)),
+    buttons:await ext.getByRole('button').allTextContents().then(x=>x.slice(0,35)),
+    links:await ext.locator('a').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText,url:n.getAttribute('href')})).slice(0,30)),
+    apiPaths:[...new Set(xhr)].slice(0,35)
+   })+' SAGANO_PROBE_END');
+   await ext.close();
+  }catch(e){console.log('SAGANO_PROBE_FAILED '+String(e.message||e).slice(0,600))}
   assert.deepEqual(errors,[]);
   console.log('PASS unified itinerary browser: meal/idea/logistics colors, on-site expenses, legacy cloud backup and migration, transport-only Firestore schema');
  }finally{await browser.close();await new Promise(ok=>server.close(ok))}
