@@ -2008,120 +2008,123 @@ updateCountdown();rerender();refreshFx();revealSectionForHash(location.hash,!!lo
 </script>
 <script src="unified-controls.js"></script>
 <script type="module">
-// 官方 Firebase v13.1.0 CDN；仍然只有一份 index.html，無需建置工具。
+/* Firebase v13: ONLY flights, intercity rail/transfers and hotel stays are saved to Firestore. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
 import {getFirestore,doc,onSnapshot,runTransaction,getDocFromServer,serverTimestamp} from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
-const config=window.KyotoFirebaseConfig;
-const UI=window.KyotoPlanner;
+const config=window.KyotoFirebaseConfig,UI=window.KyotoPlanner;
 if(config&&UI){
- const login=document.getElementById('googleLogin');
- const logout=document.getElementById('googleLogout');
- const retry=document.getElementById('cloudRetry');
- const account=document.getElementById('cloudAccount');
- let auth=null,db=null,unsub=null,docRef=null;
- let uid=null,loaded=false,dirty=false,saving=false,conflictPromptOpen=false;
- let localBaseRevision=null,remoteRevision=null,lastOwnRevision=null,writingRevision=null,lastPayloadHash='',lastSyncError=null,flushTimer=null;
- let revisionCounter=0,firstSnapshot=true;
- const copy=x=>JSON.parse(JSON.stringify(x));
- const uidCache=id=>'kyoto-cloud-user-'+id;
- const localRead=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
- const localPut=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch{return false}};
- const show=(s,d='',tone='')=>UI.setCloudStatus(s,d,tone);
- function cache(){if(!uid)return;const ok=localPut(uidCache(uid),{payload:UI.read(),baseRevision:localBaseRevision,dirty,storedAt:Date.now()});if(!ok)show('無法寫入瀏覽器暫存','請立即匯出私人 JSON 備份','warn')}
- function adopt(docData){if(!UI.valid(docData.payload))throw Error('雲端資料格式不符，請勿覆蓋');UI.show(docData.payload);remoteRevision=docData.revision||null;localBaseRevision=remoteRevision;dirty=false;lastPayloadHash=JSON.stringify(docData.payload);cache();UI.noteStatus('☁ 雲端已同步');show('☁ 雲端已同步','變更會自動儲存到私人行程','online');retry.hidden=true;const purchasedMigration=docData.payload.tamaPurchasedVersion!=='2026-12-tama-purchases-v1';const cleaned=UI.clearOldFirebaseItinerary();if(cleaned)UI.notify('已整理舊版私人行程；票券與花費保留');if(cleaned||purchasedMigration)window.KyotoCloud.localChange(UI.read());}
- function preserveAndAdopt(remote){
-  UI.exportJSON();adopt(remote);UI.notify('已先下載本機備份，現在採用雲端版本');
+ const login=document.getElementById('googleLogin'),logout=document.getElementById('googleLogout');
+ const retry=document.getElementById('cloudRetry'),account=document.getElementById('cloudAccount');
+ let auth=null,db=null,uid=null,docRef=null,unsub=null;
+ let loaded=false,dirty=false,saving=false,promptOpen=false,baseRevision=null;
+ let lastWrittenRevision=null,workingRevision=null,lastQueuedSignature='',changeCounter=0,flushTimer=null;
+ const cacheKey=id=>'kyoto-cloud-user-'+id;
+ const readCache=id=>{try{return JSON.parse(localStorage.getItem(cacheKey(id)))}catch{return null}};
+ const setStatus=(a,b='',tone='')=>UI.setCloudStatus(a,b,tone);
+ function cache(){
+  if(!uid)return;
+  try{localStorage.setItem(cacheKey(uid),JSON.stringify({payload:UI.cloudRead(),baseRevision,dirty,storedAt:Date.now()}))}
+  catch{setStatus('⚠️ 本機交通暫存失敗','請匯出完整 JSON 備份','warn')}
  }
- function conflict(remote){
-  if(conflictPromptOpen)return;conflictPromptOpen=true;
-  if(confirm('⚠️ 另一裝置有較新的行程，且此裝置有未同步編輯。\n\n「確定」：以上傳本機版本為主。\n「取消」：先自動下載本機 JSON 備份，再使用雲端版本。')){
-   remoteRevision=remote.revision||null;localBaseRevision=remoteRevision;UI.clearOldFirebaseItinerary();dirty=true;cache();queueFlush(0);
-  }else preserveAndAdopt(remote);
-  conflictPromptOpen=false;
+ function schedule(delay=900){
+  clearTimeout(flushTimer);
+  if(!uid||!loaded||!dirty||saving||promptOpen)return;
+  flushTimer=setTimeout(flush,delay);
  }
- function queueFlush(delay=950){clearTimeout(flushTimer);if(!uid||!loaded||!dirty||saving||conflictPromptOpen)return;flushTimer=setTimeout(flush,delay)}
+ function markTransportChange(force=false){
+  if(!uid)return;
+  const signature=JSON.stringify(UI.cloudRead());
+  if(!force&&signature===lastQueuedSignature)return;
+  lastQueuedSignature=signature;dirty=true;changeCounter++;cache();
+  UI.noteStatus('● 交通住宿待同步');
+  setStatus('☁ 等待交通住宿同步','靈感、餐廳與旅費不會上傳','');retry.hidden=false;
+  schedule();
+ }
+ function adopt(remote){
+  if(!UI.cloudValid(remote?.payload)){setStatus('⚠️ Firebase 資料格式不符','不會覆蓋原始資料','warn');return false}
+  let fromLegacy=false;
+  try{fromLegacy=UI.cloudApply(remote.payload)}catch(e){
+   setStatus('⚠️ 舊版資料搬移失敗',String(e.message||e),'warn');UI.notify('無法安全備份舊版資料，雲端不會變更');return false;
+  }
+  baseRevision=remote.revision||null;dirty=false;
+  lastQueuedSignature=JSON.stringify(UI.cloudRead());cache();
+  UI.noteStatus('☁ 交通住宿已同步');
+  setStatus('☁ 交通住宿已同步','其他行程與費用只存在本機瀏覽器','online');retry.hidden=true;
+  if(fromLegacy){
+   UI.notify('舊版 Firebase 已備份於本機，非交通資料轉為本機儲存；請匯出 JSON');
+   markTransportChange(true);
+  }
+  return true;
+ }
+ async function chooseConflict(remote){
+  if(promptOpen)return;
+  promptOpen=true;
+  const upload=confirm('⚠️ 其他裝置修改了交通／住宿資料。\n\n確定：以這台裝置的交通住宿內容覆蓋雲端。\n取消：先下載這台裝置的完整 JSON，再採用雲端交通住宿。\n\n餐廳、行程與其他費用只儲存在本機，不會被雲端覆蓋。');
+  if(upload){baseRevision=remote?.revision||null;dirty=true;cache()}
+  else{UI.exportJSON();if(remote)adopt(remote);else{baseRevision=null;dirty=false}}
+  promptOpen=false;
+  if(upload)schedule(100);
+ }
  async function flush(){
-  if(!uid||!loaded||!dirty||saving||conflictPromptOpen)return;
-  saving=true;lastSyncError=null;const currentUser=uid;const revision='rev-'+Date.now()+'-'+Math.random().toString(36).slice(2);
-  const payload=UI.read(),atCount=revisionCounter,expectedRev=remoteRevision;writingRevision=revision;
-  if(JSON.stringify(payload).length>850000){saving=false;show('資料超過單一文件容量建議','請匯出 JSON 備份並縮減內容','warn');return}
-  show('☁ 正在同步…','這次變更會寫入私人 Firestore');
+  if(!uid||!loaded||!dirty||saving||promptOpen)return;
+  saving=true;
+  const savingUid=uid,startingChange=changeCounter,expected=baseRevision;
+  const payload=UI.cloudRead();
+  const nextRev='travel-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+  workingRevision=nextRev;setStatus('☁ 正在同步交通住宿…','Firestore 不包含餐廳、票券和旅費');
   try{
    await runTransaction(db,async tx=>{
     const snap=await tx.get(docRef);
-    const cloudRev=snap.exists()?snap.data().revision||null:null;
-    if(cloudRev!==expectedRev)throw Object.assign(new Error('同步版本衝突'),{code:'planner/conflict'});
-    tx.set(docRef,{payload,revision,updatedAt:serverTimestamp()});
+    const actual=snap.exists()?snap.data().revision||null:null;
+    if(actual!==expected)throw Object.assign(new Error('同步版本衝突'),{code:'planner/conflict'});
+    tx.set(docRef,{payload,revision:nextRev,updatedAt:serverTimestamp()});
    });
-   if(uid!==currentUser)return;
-   remoteRevision=revision;localBaseRevision=revision;lastOwnRevision=revision;
-   if(revisionCounter===atCount){dirty=false;lastPayloadHash=JSON.stringify(payload);cache();UI.noteStatus('☁ 已同步');show('☁ 雲端已同步','手機與電腦可以讀取最新資料','online');retry.hidden=true}
-   else{cache();show('☁ 繼續同步…','還有新的變更待儲存');}
-  }catch(err){
-   lastSyncError=err;
-   if(err.code==='planner/conflict'){
-    show('發現跨裝置版本衝突','正在確認雲端資料','warn');
+   if(savingUid!==uid)return;
+   baseRevision=nextRev;lastWrittenRevision=nextRev;
+   if(startingChange===changeCounter){
+    dirty=false;lastQueuedSignature=JSON.stringify(payload);cache();
+    UI.noteStatus('☁ 交通住宿已同步');
+    setStatus('☁ 交通住宿已同步','其他行程只儲存在這台裝置','online');retry.hidden=true;
+   }else{cache();setStatus('☁ 仍有交通變更待同步','繼續儲存')}
+  }catch(e){
+   if(e.code==='planner/conflict'){
     try{
-      const newer=await getDocFromServer(docRef);
-      const latest=newer.exists()?newer.data():null;
-      if(latest&&UI.valid(latest.payload)){
-        if(latest.revision!==remoteRevision)conflict(latest);
-        else{lastSyncError=null;queueFlush(1200)}
-      }else{remoteRevision=null;localBaseRevision=null;lastSyncError=null;queueFlush(1200)}
-    }catch(readError){show('⚠ 無法取得最新版本','保留本機草稿，重連後請按重新同步','warn')}
-   }else show('⚠ 暫時無法同步',`${err.code||''} ${err.message||'請檢查網路／權限'}`.slice(0,150),'warn');
-   UI.noteStatus('⚠ 尚有未同步變更');retry.hidden=false;
-  }finally{saving=false;writingRevision=null;if(uid===currentUser&&dirty&&!lastSyncError)queueFlush(800)}
+     const recent=await getDocFromServer(docRef);
+     const remote=recent.exists()?recent.data():null;
+     if(remote&&UI.cloudValid(remote.payload))await chooseConflict(remote);
+     else if(!remote){baseRevision=null;dirty=true}
+     else setStatus('⚠️ 遠端資料格式不同','請備份後再處理','warn');
+    }catch(err){setStatus('⚠️ 無法檢查雲端版本','本機交通資料已保留','warn')}
+   }else setStatus('⚠️ 同步暫時失敗',String(e.code||e.message||e).slice(0,145),'warn');
+   UI.noteStatus('⚠ 交通住宿待同步');retry.hidden=false;
+  }finally{
+   saving=false;workingRevision=null;if(uid===savingUid&&dirty&&!promptOpen)schedule(1200);
+  }
  }
- function onNewSnapshot(snap){
-  if(!uid||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
-  if(snap.exists()&&snap.data()?.revision===writingRevision)return;
+ function onSnapshotChange(snap){
+  if(!uid||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
   const remote=snap.exists()?snap.data():null;
-  if(remote && !UI.valid(remote.payload)){show('⚠ 雲端格式錯誤','請下載本機備份並檢查 Firestore 文件','warn');return}
-  const rev=remote?.revision||null;
+  if(remote?.revision===workingRevision||remote?.revision===lastWrittenRevision)return;
+  if(remote&&!UI.cloudValid(remote.payload)){
+   setStatus('⚠️ Firebase 格式異常','原始文件未被改動','warn');return;
+  }
   if(!loaded){
    loaded=true;
    if(remote){
-    if(dirty){
-     if(rev===localBaseRevision){remoteRevision=rev;if(UI.clearOldFirebaseItinerary()){dirty=true;revisionCounter++;cache()}queueFlush(0)}
-     else conflict(remote);
-    }else{
-     const localOld=UI.oldDraft();
-     if(localOld&&JSON.stringify(localOld)!==JSON.stringify(UI.seed())&&!localRead(uidCache(uid))){
-      if(confirm('發現舊版京都手帖的本機行程。\n確定：將舊版內容上傳並取代此 Google 帳號目前的雲端內容；取消：保留雲端版本。')){
-       UI.show(localOld);UI.clearOldFirebaseItinerary();dirty=true;remoteRevision=rev;localBaseRevision=rev;cache();queueFlush(0);
-      }else adopt(remote);
-     }else adopt(remote);
-    }
-   }else{
-    remoteRevision=null;localBaseRevision=null;
-    const old=UI.oldDraft();
-    if(!dirty&&old&&JSON.stringify(old)!==JSON.stringify(UI.seed())){
-     if(confirm('這個 Google 帳號還沒有雲端行程。偵測到舊版手帖本機資料，要將它搬到 Firebase 嗎？'))UI.show(old);
-    }
-    UI.clearOldFirebaseItinerary();dirty=true;cache();queueFlush(0);
-   }
+    if(dirty){if((remote.revision||null)===baseRevision)schedule(0);else chooseConflict(remote)}
+    else adopt(remote);
+   }else{baseRevision=null;markTransportChange(true)}
    return;
   }
-  if(rev===lastOwnRevision){return}
-  if(rev===remoteRevision){if(dirty)queueFlush(200);return}
-  if(remote){
-   if(dirty)conflict(remote);
-   else adopt(remote);
-  }else if(dirty){remoteRevision=null;localBaseRevision=null;queueFlush(0)}
-  else{show('⚠ 雲端文件已刪除','將在下次修改時建立新文件','warn');remoteRevision=null;lastOwnRevision=null}
+  if(remote&&(remote.revision||null)===baseRevision){if(dirty)schedule(50);return}
+  if(dirty)chooseConflict(remote);else if(remote)adopt(remote);
+  else{baseRevision=null;setStatus('⚠️ 雲端交通文件不存在','重新編輯交通住宿後可建立','warn')}
  }
  window.KyotoCloud={
-   get uid(){return uid},
-   get readyForImport(){return !!uid&&loaded&&!dirty&&!saving&&!conflictPromptOpen&&!lastSyncError},
-   localChange(payload){
-    if(!uid)return;
-    dirty=true;revisionCounter++;
-    cache();UI.noteStatus('● 本機已暫存，等待雲端');
-    show('☁ 等待同步…','資料先存於本機','');retry.hidden=false;
-    queueFlush();
-   }
+  get uid(){return uid},
+  get readyForImport(){return !!uid&&loaded&&!dirty&&!saving&&!promptOpen},
+  localChange:markTransportChange
  };
  try{
   const app=initializeApp(config);auth=getAuth(app);db=getFirestore(app);
@@ -2129,36 +2132,41 @@ if(config&&UI){
   login.addEventListener('click',async()=>{
    login.disabled=true;
    try{await signInWithPopup(auth,new GoogleAuthProvider())}
-   catch(e){show('⚠ Google 登入失敗',`${e.code||''} ${e.message||''}`.slice(0,150),'warn');login.disabled=false;UI.notify('登入失敗，請檢查授權網域或瀏覽器彈出視窗設定')}
+   catch(e){setStatus('⚠️ Google 登入失敗',String(e.message||e).slice(0,145),'warn');login.disabled=false}
   });
   logout.addEventListener('click',async()=>{
-   if(dirty&&!confirm('還有未同步的本機修改，確定登出嗎？修改暫存在本機，請盡快重新登入同步。'))return;
-   try{if(!dirty&&uid)localStorage.removeItem(uidCache(uid));await signOut(auth)}catch(e){show('登出失敗',e.message,'warn')}
+   if(dirty&&!confirm('交通住宿有未同步變更，確定登出嗎？請先匯出 JSON 備份。'))return;
+   try{await signOut(auth)}catch(e){setStatus('登出失敗',String(e.message||e),'warn')}
   });
-  retry.addEventListener('click',()=>{if(!uid)return;lastSyncError=null;queueFlush(0)});
-  window.addEventListener('online',()=>{if(uid&&dirty){show('網路已恢復','正在嘗試同步');queueFlush(200)}});
-  window.addEventListener('offline',()=>{if(uid)show('目前離線','變更只保存在此裝置，重連後同步','warn')});
+  retry.addEventListener('click',()=>schedule(0));
+  window.addEventListener('online',()=>{if(uid&&dirty)schedule(100)});
+  window.addEventListener('offline',()=>{if(uid)setStatus('網路中斷','非交通資料仍保存在本機','warn')});
   onAuthStateChanged(auth,user=>{
    if(unsub){unsub();unsub=null}clearTimeout(flushTimer);
-   loaded=false;saving=false;remoteRevision=null;localBaseRevision=null;lastOwnRevision=null;writingRevision=null;lastSyncError=null;dirty=false;revisionCounter=0;
-   uid=user?.uid||null;
+   uid=user?.uid||null;loaded=false;dirty=false;saving=false;promptOpen=false;
+   baseRevision=null;lastWrittenRevision=null;workingRevision=null;lastQueuedSignature='';changeCounter=0;
    if(!uid){
-    UI.show(UI.seed());UI.setLock(true);show('🔒 尚未登入','請使用 Google 登入讀取私人行程');account.textContent='未登入；目前只顯示公開的示範行程。';login.hidden=false;login.disabled=false;logout.hidden=true;retry.hidden=true;UI.noteStatus('🔒 請登入後編輯');return;
+    UI.resetTransport();UI.setLock(true);
+    setStatus('🔒 交通住宿未登入','靈感、餐廳與費用仍可在本機編輯');
+    account.textContent='未登入；只有交通與住宿需要 Google 帳號';
+    login.hidden=false;login.disabled=false;logout.hidden=true;retry.hidden=true;
+    UI.noteStatus('● 一般資料本機編輯');return;
    }
    login.hidden=true;logout.hidden=false;UI.setLock(false);
-   account.textContent=`目前登入：${user.email||'Google 帳號'}｜個人資料只儲存在這個 UID 下`;
-   show('☁ 正在讀取私人行程…','讀取前不會覆蓋你的舊資料');
-   const cached=localRead(uidCache(uid));
-   if(cached&&UI.valid(cached.payload)){
-    UI.show(cached.payload);dirty=!!cached.dirty;localBaseRevision=cached.baseRevision??null;remoteRevision=localBaseRevision;
-    UI.noteStatus(dirty?'● 讀取本機未同步草稿':'● 已讀取本機快取');
-   }else UI.show(UI.seed());
+   account.textContent='目前登入：'+(user.email||'Google 帳號')+'｜僅交通住宿存於 Firebase';
+   setStatus('☁ 讀取交通住宿…','本機行程與餐廳不會被雲端覆蓋');
+   const cached=readCache(uid);
+   if(cached&&UI.cloudValid(cached.payload)){
+    try{UI.cloudApply(cached.payload)}catch(e){setStatus('⚠️ 快取還原失敗',String(e.message||e),'warn')}
+    dirty=!!cached.dirty;baseRevision=cached.baseRevision??null;
+    lastQueuedSignature=JSON.stringify(UI.cloudRead());
+   }else UI.resetTransport();
    docRef=doc(db,'trips',uid);
-   unsub=onSnapshot(docRef,{includeMetadataChanges:true},onNewSnapshot,error=>{
-    show('⚠ Firestore 無法讀取',`${error.code||''} ${error.message||''}`.slice(0,150),'warn');retry.hidden=false;
+   unsub=onSnapshot(docRef,{includeMetadataChanges:true},onSnapshotChange,e=>{
+    setStatus('⚠️ Firebase 讀取失敗',String(e.message||e).slice(0,145),'warn');retry.hidden=false;
    });
-  },error=>show('⚠ 驗證初始化失敗',error.message,'warn'));
- }catch(err){show('⚠ Firebase 初始化失敗',err.message,'warn');login.disabled=true;}
+  },e=>setStatus('⚠️ Firebase 驗證失敗',String(e.message||e),'warn'));
+ }catch(e){setStatus('⚠️ Firebase 初始化失敗',String(e.message||e),'warn');login.disabled=true}
 }
 </script>
 </body>
