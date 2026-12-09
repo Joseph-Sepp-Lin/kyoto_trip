@@ -1109,20 +1109,19 @@ function renderBookingDetail(items){
 function publicTicketKey(date,index){return date+'|'+index}
 function publicTicketFor(date,index){
  const event=publicPlanFor(date)?.events?.[index];if(!event)return null;
- const key=publicTicketKey(date,index);
- return (state.privateBookings||[]).find(b=>b.eventKey===key)
-  ||(state.privateBookings||[]).find(b=>b.date===date&&!b.eventKey&&bookingMatchesEvent(b,event))
-  ||null;
+ return (state.privateBookings||[]).find(b=>b.date===date&&bookingMatchesEvent(b,event))||null;
 }
+
 function renderPublicTripRow(x,day,eventIndex){
- const canEdit=privateDataVisible(),ticket=canEdit?publicTicketFor(day.date,eventIndex):null;
- const booking=canEdit?(state.privateBookings||[]).filter(b=>b.date===day.date&&(b.eventKey===publicTicketKey(day.date,eventIndex)||(!b.eventKey&&bookingMatchesEvent(b,x)))):[];
- const status=ticket?.status||x.status;
- const value=ticket?normalizedCost(ticket):null;
+ const isLogistics=x.tier==='休息／交通',ticket=publicTicketFor(day.date,eventIndex);
+ const related=(state.privateBookings||[]).filter(b=>b.date===day.date&&bookingMatchesEvent(b,x));
+ const expenses=(state.activityExpenses||[]).filter(e=>e.date===day.date&&e.activityTitle===x.title);
+ const status=ticket?.status||x.status,value=ticket?normalizedCost(ticket):null;
  const shortPrice=value?.twd!==null&&value?.twd!==undefined?money(value.twd):value?.yen!==null&&value?.yen!==undefined?'¥'+value.yen.toLocaleString('zh-TW'):'';
- const ticketLabel=shortPrice?'🎟 票價 '+shortPrice+'・編輯':ticket?'🎟 編輯票務／費用':'🎟 記錄票價／訂位';
- const ticketControl=`<button type="button" class="btn small sky" data-editticket="${attr(day.date)}" data-ticket-index="${eventIndex}" ${canEdit?'':'disabled title="登入 Google 後記錄私人票價"'}>${esc(ticketLabel)}</button>`;
- return `<article class="event unified-event ${x.must?'must':''}"><div class="event-t">${esc(x.time||'時間待確認')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">📍 ${esc(x.tier||'散策・活動')}</span>${status&&status!=='規劃中'?`<span class="chip blue">${esc(status)}</span>`:''}</div><h4 class="event-title">${esc(x.title)}</h4>${x.place?`<div class="trip-loc">${uiIcon('pin','blue',true)} ${esc(x.place)}</div>`:''}${x.note?`<p class="event-desc">${esc(x.note)}</p>`:''}<div class="trip-actions"><span class="chip ${transportColor(x.transport)}">${esc(x.transport||'待確認')}</span>${x.place?`<a href="${attr(maps(x.place))}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>`:''}${urlSafe(x.url)?`<a href="${attr(urlSafe(x.url))}" target="_blank" rel="noopener noreferrer">官方資訊 ↗</a>`:''}${ticketControl}</div>${renderBookingDetail(booking)}</div></article>`;
+ const ticketLabel=shortPrice?'🎟 票價 '+shortPrice+'・編輯':ticket?'🎟 編輯票務':'🎟 填寫票價／訂位';
+ const expenseHtml=expenses.length?`<div class="trip-expense-list">${expenses.map(e=>`<div class="trip-expense-record"><span>🧾 ${esc(e.kind||'紀念品')}｜${esc(e.title||x.title)} · ${esc(currencySummary(e))}</span><button class="btn small sky" type="button" data-edit-activity-expense="${attr(day.date)}" data-activity-index="${eventIndex}" data-expense-id="${attr(e.id)}">編輯</button></div>`).join('')}</div>`:'';
+ const actions=isLogistics?'':`<button type="button" class="btn small sky" data-editticket="${attr(day.date)}" data-ticket-index="${eventIndex}">${esc(ticketLabel)}</button><button type="button" class="btn small ghost" data-edit-activity-expense="${attr(day.date)}" data-activity-index="${eventIndex}">＋ 紀念品／其他費用</button>`;
+ return `<article class="event unified-event ${isLogistics?'trip-logistics-public':'trip-idea'} ${x.must?'must':''}"><div class="event-t">${esc(x.time||'時間待確認')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">${isLogistics?'🚆 交通住宿':'🌸 靈感抽屜'}</span>${status&&status!=='規劃中'?`<span class="chip blue">${esc(status)}</span>`:''}</div><h4 class="event-title">${esc(x.title)}</h4>${x.place?`<div class="trip-loc">${uiIcon('pin','blue',true)} ${esc(x.place)}</div>`:''}${!isLogistics?`<div class="trip-reason"><strong>為什麼推薦：</strong>${esc(x.why||x.note||'感受京都當地的歷史與季節氛圍。')}</div>`:''}${x.note?`<p class="event-desc">${esc(x.note)}</p>`:''}<div class="trip-actions"><span class="chip ${transportColor(x.transport)}">${esc(x.transport||'待確認')}</span>${x.place?`<a href="${attr(maps(x.place))}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>`:''}${urlSafe(x.url)?`<a href="${attr(urlSafe(x.url))}" target="_blank" rel="noopener noreferrer">官方資訊 ↗</a>`:''}${actions}</div>${!isLogistics?expenseHtml+renderBookingDetail(related):''}</div></article>`;
 }
 
 function renderLogisticsTripRow(x){
@@ -1134,15 +1133,15 @@ function renderLogisticsTripRow(x){
   [src.mode,src.service,src.fromStation+' → '+src.toStation,src.arrive?'抵達 '+src.arrive:''].filter(Boolean).join(' · ');
  const url=urlSafe(src.url),location=type==='flight'?'':(type==='stay'?src.address:src.toStation||src.to||src.from);
  const privateExtras=[src.booking?'訂票／訂房：'+src.booking:'',src.luggage?'行李：'+src.luggage:'',src.note||''].filter(Boolean);
- return `<article class="event unified-event trip-logistics"><div class="event-t">${esc(x.time||'時間待確認')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">${heading} · 私人資料同步</span>${src.status?`<span class="chip blue">${esc(src.status)}</span>`:''}</div><h4 class="event-title">${esc(x.title)}</h4>${sub?`<p class="trip-subnote">${esc(sub)}</p>`:''}<div class="trip-actions">${location?`<a href="${attr(maps(location))}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>`:''}${url?`<a href="${attr(url)}" target="_blank" rel="noopener noreferrer">訂票／路線 ↗</a>`:''}<button type="button" class="btn small sky" data-editsource="${attr(type)}" data-sourceindex="${i}">✎ 修改${type==='flight'?'航班':type==='stay'?'住宿':'城際交通'}</button></div>${privateExtras.length?`<details class="trip-booking"><summary>🔒 私人資訊／補充備註</summary><p>${esc(privateExtras.join('\n'))}</p></details>`:''}</div></article>`;
+ return `<article class="event unified-event trip-logistics"><div class="event-t">${esc(x.time||'時間待確認')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">🚆 交通住宿｜${heading} · Firebase 同步</span>${src.status?`<span class="chip blue">${esc(src.status)}</span>`:''}</div><h4 class="event-title">${esc(x.title)}</h4>${sub?`<p class="trip-subnote">${esc(sub)}</p>`:''}<div class="trip-actions">${location?`<a href="${attr(maps(location))}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>`:''}${url?`<a href="${attr(url)}" target="_blank" rel="noopener noreferrer">訂票／路線 ↗</a>`:''}<button type="button" class="btn small sky" data-editsource="${attr(type)}" data-sourceindex="${i}">✎ 修改${type==='flight'?'航班':type==='stay'?'住宿':'城際交通'}</button></div>${privateExtras.length?`<details class="trip-booking"><summary>🔒 私人資訊／補充備註</summary><p>${esc(privateExtras.join('\n'))}</p></details>`:''}</div></article>`;
 }
 
 function renderCustomTripRow(x){
- return `<article class="event unified-event trip-custom"><div class="event-t">${esc(x.time||'時間待確認')}</div><div class="event-block"><div class="trip-type">✍️ 自訂活動（私人）</div><h4 class="event-title">${esc(x.title||'未命名活動')}</h4>${x.place?`<p class="trip-loc">${esc(x.place)}</p>`:''}${x.note?`<p class="event-desc">${esc(x.note)}</p>`:''}<div class="trip-actions"><button type="button" class="btn small sky" data-editevent="${attr(x.id)}">✎ 編輯</button><button type="button" class="btn small ghost" data-delevent="${attr(x.id)}">刪除</button></div></div></article>`;
+ return `<article class="event unified-event trip-custom"><div class="event-t">${esc(x.time||'時間待確認')}</div><div class="event-block"><div class="trip-type">🌸 靈感抽屜｜自訂活動（本機）</div><h4 class="event-title">${esc(x.title||'未命名活動')}</h4>${x.place?`<p class="trip-loc">${esc(x.place)}</p>`:''}${x.note?`<p class="event-desc">${esc(x.note)}</p>`:''}<div class="trip-actions"><button type="button" class="btn small sky" data-editevent="${attr(x.id)}">✎ 編輯</button><button type="button" class="btn small ghost" data-delevent="${attr(x.id)}">刪除</button></div></div></article>`;
 }
 
 function renderUnmatchedBookingRow(x){
- return `<article class="event unified-event trip-private-note"><div class="event-t">${esc(x.time||'時間彈性')}</div><div class="event-block"><div class="trip-type">🔒 私人票務／訂位備忘</div><h4 class="event-title">${esc(x.title)}</h4>${x.place?`<div class="trip-loc">${esc(x.place)}</div>`:''}${renderBookingDetail([x])}</div></article>`;
+ return `<article class="event unified-event trip-private-note"><div class="event-t">${esc(x.time||'時間彈性')}</div><div class="event-block"><div class="trip-type">🌸 靈感抽屜｜票務／訂位備忘（本機）</div><h4 class="event-title">${esc(x.title)}</h4>${x.place?`<div class="trip-loc">${esc(x.place)}</div>`:''}${renderBookingDetail([x])}</div></article>`;
 }
 
 function renderDay(){
@@ -1156,14 +1155,14 @@ function renderDay(){
    if(e.sourceKind==='flight'&&!hasText(state.flights[e.sourceIndex]?.number)&&!hasClock(e.time))return;
    rows.push({at:timeSort(e.time),order:1+i/100,html:renderLogisticsTripRow(e)});
   });
-  day.events.forEach((e,i)=>rows.push({at:timeSort(e.time),order:60+i,html:renderCustomTripRow(e)}));
-  (state.privateBookings||[]).filter(x=>x.date===day.date&&!(plan.events||[]).some(e=>bookingMatchesEvent(x,e))).forEach((e,i)=>rows.push({at:timeSort(e.time),order:70+i,html:renderUnmatchedBookingRow(e)}));
  }
+ day.events.forEach((e,i)=>rows.push({at:timeSort(e.time),order:60+i,html:renderCustomTripRow(e)}));
+ (state.privateBookings||[]).filter(x=>x.date===day.date&&!(plan.events||[]).some(e=>bookingMatchesEvent(x,e))).forEach((e,i)=>rows.push({at:timeSort(e.time),order:70+i,html:renderUnmatchedBookingRow(e)}));
  rows.sort((a,b)=>a.at-b.at||a.order-b.order);
  const hotel=privateDataVisible()?state.stays.find(s=>{const d=getStayDates(s);return !!(s.name&&d.start&&d.end&&day.date>=d.start&&day.date<d.end)}):null;
  const stayBanner=hotel?`<div class="trip-day-stay"><span>🏨 <strong>今晚住宿：${esc(hotel.name)}</strong><small>${esc(hotel.station||hotel.address||'住宿地址可在交通住宿資料中編輯')}</small></span><a href="${attr(maps(hotel.address||hotel.name+' 京都'))}" target="_blank" rel="noopener noreferrer">查看位置 ↗</a></div>`:'';
- const signInHint=firebaseConfigured&&!privateDataVisible()?'<div class="trip-readonly">🔒 登入 Google 後，航班、城際車次、住宿及個人的餐廳選擇會直接出現在這條時間軸；未登入仍可查看公開活動與餐廳候選。</div>':'';
- $('dayPanel').innerHTML=`<div class="day-heading trip-merged-heading"><div><div class="flex"><span class="chip yellow">DAY ${String(currentDay+1).padStart(2,'0')}</span><span class="subtle">${esc(day.date)}（週${esc(DATES[currentDay][2])}）</span><span class="chip green">單一整合行程</span></div><h3>${esc(plan.title)}</h3><p class="description">${esc(plan.summary||'今天可以自由安排散步與用餐。')}</p></div></div>${signInHint}${stayBanner}${rows.length?`<div class="timeline unified-timeline">${rows.map(x=>x.html).join('')}</div>`:'<div class="public-empty">今天暫時不排景點與餐廳；交通或飯店資訊一旦填寫便會顯示在此。</div>'}<p class="public-itinerary-foot">時間、營業日與跨年活動需以2026–2027官方公告為準；選餐與私人訂位資料僅保存在自己的帳號。</p>`;
+ const signInHint=firebaseConfigured&&!privateDataVisible()?'<div class="trip-readonly">🔒 航班、城際交通及住宿須登入 Google 才會出現。靈感、餐廳選擇及費用可直接編輯，儲存於這台裝置。</div>':'';
+ $('dayPanel').innerHTML=`<div class="day-heading trip-merged-heading"><div><div class="flex"><span class="chip yellow">DAY ${String(currentDay+1).padStart(2,'0')}</span><span class="subtle">${esc(day.date)}（週${esc(DATES[currentDay][2])}）</span><span class="chip green">單一整合行程</span></div><h3>${esc(plan.title)}</h3><p class="description">${esc(plan.summary||'今天可以自由安排散步與用餐。')}</p></div></div>${signInHint}<div class="trip-legend" aria-label="行程分類"><span class="legend-idea">🌸 靈感抽屜</span><span class="legend-meal">🍽 要吃什麼</span><span class="legend-transport">🚆 交通住宿</span></div>${stayBanner}${rows.length?`<div class="timeline unified-timeline">${rows.map(x=>x.html).join('')}</div>`:'<div class="public-empty">今天暫時不排景點與餐廳；交通或飯店資訊一旦填寫便會顯示在此。</div>'}<p class="public-itinerary-foot">時間、營業日與跨年活動需以2026–2027官方公告為準；靈感、選餐及費用編輯存於這台裝置，須匯出 JSON 備份才能帶到另一台設備；只有交通與住宿經 Firebase 同步。</p>`;
 }
 
 function clearOldFirebaseItinerary(){
