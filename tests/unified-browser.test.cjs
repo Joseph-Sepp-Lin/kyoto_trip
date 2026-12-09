@@ -259,6 +259,27 @@ async function main(){
       console.log('SAGANO_KAMEOKA_TEXT_COUNT '+hasKameoka);
       if(hasKameoka){await ext.getByText('トロッコ亀岡',{exact:true}).last().click({timeout:6500});await ext.waitForTimeout(500);}
       console.log('SAGANO_AFTER_BOARDING '+JSON.stringify(await stationUI())+' END_AFTER_BOARDING');
+      await ext.getByText('降車駅を選択してください',{exact:true}).first().click({timeout:5500});
+      await ext.getByRole('button',{name:'トロッコ嵐山',exact:true}).click({timeout:5500});
+      await ext.waitForTimeout(300);
+      console.log('SAGANO_STATION_BOTH '+JSON.stringify(await stationUI())+' END_BOTH');
+      await ext.getByRole('button',{name:'次へ',exact:true}).click({timeout:7000});
+      await ext.waitForTimeout(1600);
+      console.log('SAGANO_TRAIN_SCREEN '+JSON.stringify(await stationUI())+' END_TRAIN_SCREEN');
+      const trainText=ext.getByText('13:30',{exact:true});
+      console.log('SAGANO_1330_COUNT '+await trainText.count());
+      if(await trainText.count()){
+       await trainText.first().click({timeout:5000});
+       await ext.waitForTimeout(550);
+       console.log('SAGANO_TRAIN_SELECTED '+JSON.stringify(await stationUI())+' END_TRAIN_SELECTED');
+       const following=ext.getByRole('button',{name:'次へ',exact:true});
+       if(await following.count()&&await following.isEnabled()){
+        await following.click({timeout:6000});
+        await ext.waitForTimeout(2000);
+        console.log('SAGANO_SEAT_SCREEN '+JSON.stringify(await stationUI())+' END_SEAT_SCREEN');
+       }
+      }
+
      }catch(stationErr){console.log('SAGANO_STATION_PROBE_FAILED '+String(stationErr.message||stationErr).slice(0,500))}
 
     }
