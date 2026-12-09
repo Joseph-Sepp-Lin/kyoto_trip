@@ -37,7 +37,8 @@ main{padding:24px 0 72px}.section{margin-top:38px;scroll-margin-top:118px}.sect-
 .sync-section h3{margin:0;font-size:19px}.sync-section p{margin:0}.sync-status{padding:12px 14px;background:#fff;border:2px dashed var(--ink);border-radius:17px;font-weight:800;font-size:13px}
 .sync-config{display:grid;gap:10px}.sync-config textarea{min-height:128px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
 .sync-steps{margin:0;padding-left:23px;font-size:13px;color:var(--sub)}.sync-steps li{margin:6px 0}.sync-code{padding:13px;border:2px dashed var(--ink);border-radius:16px;background:var(--paper);font-size:11px;white-space:pre;overflow-x:auto}
-.sync-footnote{font-size:12px;color:var(--sub)}.cloud-locked [data-editflight],.cloud-locked [data-editstay],.cloud-locked [data-editevent],.cloud-locked [data-delevent],.cloud-locked [data-addidea],.cloud-locked [data-todoedit],.cloud-locked [data-tododel],.cloud-locked [data-todocheck],.cloud-locked #addEvent,.cloud-locked #emptyAdd,.cloud-locked #editDay,.cloud-locked #todoInput,.cloud-locked #todoAdd,.cloud-locked [data-budget],.cloud-locked #freeNotes,.cloud-locked #importBtn,.cloud-locked #resetBtn{opacity:.45;pointer-events:none;cursor:not-allowed}
+.sync-footnote{font-size:12px;color:var(--sub)}.cloud-locked [data-editflight],.cloud-locked [data-editstay],.cloud-locked #dayPanel [data-editsource]{opacity:.48;pointer-events:none;cursor:not-allowed}
+
 @media(max-width:480px){.cloud-strip{align-items:flex-start}.sync-section{padding:15px}.top-actions .btn{font-size:11px}}
 
 /* ━━━ Kyoto Ukiyo-e Travel Journal · Style Guide v1.1 ━━━ */
@@ -456,7 +457,7 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
 #dayPanel .trip-readonly{background:#FFF8E9;padding:11px 12px;border-radius:11px;font-size:12px;color:#715F42;margin:0 0 14px}
 #dayPanel .trip-merged-heading .description{font-size:13px;line-height:1.65}
 @media(max-width:600px){#dayPanel .event-t{font-size:17px!important}#dayPanel .meal-option{align-items:flex-start}#dayPanel .meal-option>.btn{padding:5px 7px}#dayPanel .trip-day-stay{font-size:12px}}
-.cloud-locked #dayPanel [data-meal-add],.cloud-locked #dayPanel [data-meal-remove],.cloud-locked #dayPanel [data-meal-select],.cloud-locked #dayPanel [data-editsource],.cloud-locked #restaurantCards [data-planrestaurant]{opacity:.48;pointer-events:none}
+.cloud-locked #dayPanel [data-editsource]{opacity:.48;pointer-events:none}
 
 /* Three category colors in the merged itinerary */
 #dayPanel .trip-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
@@ -757,6 +758,21 @@ let canStore=true;try{localStorage.setItem('__trip_storage_test','1');localStora
 function verifyData(o){return o&&typeof o==='object'&&Array.isArray(o.days)&&Array.isArray(o.flights)&&Array.isArray(o.stays)&&Array.isArray(o.todos)&&Array.isArray(o.budget)&&[DATES.length-1,DATES.length].includes(o.days.length)&&o.days.every((d,i)=>d?.date===DATES[i][0]&&Array.isArray(d.events))}
 let state=clone(seedData);if(embedded&&verifyData(embedded.payload))state=embedded.payload;
 if(canStore&&!firebaseConfigured){try{const saved=JSON.parse(localStorage.getItem(namespace));if(verifyData(saved))state=saved}catch{}}
+const publicLocalKey=namespace+'-local-nontransport-v1';
+const legacyBackupKey=namespace+'-firebase-before-split-v1';
+const cloudSchema='transport-stays-v1';
+let publicLocalExists=false;
+function pickNonTransport(data){const p=clone(data);delete p.flights;delete p.stays;delete p.intercity;return p}
+function storePublicLocal(){
+ if(!canStore)return false;
+ try{localStorage.setItem(publicLocalKey,JSON.stringify(pickNonTransport(state)));publicLocalExists=true;return true}catch{return false}
+}
+function readPublicLocal(){try{const p=JSON.parse(localStorage.getItem(publicLocalKey));return p&&Array.isArray(p.days)?p:null}catch{return null}}
+
+const storedPublic=readPublicLocal();
+if(storedPublic){state={...state,...storedPublic,flights:state.flights,stays:state.stays,intercity:state.intercity};publicLocalExists=true}
+if(!Array.isArray(state.activityExpenses))state.activityExpenses=[];
+
 
 /* Backward-compatible migration: append Jan 4 without touching the previous ten days. */
 function migrateTripCalendar(){
@@ -1038,13 +1054,15 @@ function ensureIntercityData(){
  }
 }
 function save(){
+ const publicOK=storePublicLocal();
  if(firebaseConfigured){
-   if(window.KyotoCloud?.uid){window.KyotoCloud.localChange(clone(state));$('saveStatus').textContent='● 本機暫存，等待雲端';}
-   else {$('saveStatus').textContent='🔒 請登入後編輯';return;}
- }else if(canStore){try{localStorage.setItem(namespace,JSON.stringify(state));$('saveStatus').textContent='● 本機自動儲存'}catch{canStore=false}}
- if(!canStore)$('saveStatus').textContent='⚠ 本機暫存失敗，請匯出 JSON';
+  if(window.KyotoCloud?.uid){window.KyotoCloud.localChange();$('saveStatus').textContent='● 已存本機；交通住宿按需同步';}
+  else $('saveStatus').textContent='● 一般資料已存本機；交通住宿請登入';
+ }else $('saveStatus').textContent='● 本機自動儲存';
+ if(!publicOK)$('saveStatus').textContent='⚠ 本機儲存失敗，請立即匯出 JSON';
  renderOverview();renderMissing();if($('mapDrawer')?.open)refreshGeoOverview();
 }
+
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function updateCountdown(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const get=x=>Number(p.find(z=>z.type===x).value);const today=Date.UTC(get('year'),get('month')-1,get('day'));const start=Date.UTC(2026,11,25);const end=Date.UTC(2027,0,4);const n=Math.round((start-today)/86400000);$('countdown').textContent=n>0?n+' 天':n===0?'今天出發！':today<=end?'旅途中 ♡':'回憶收藏中'}
 function renderOverview(){const filled=(window.KyotoPublicItinerary20261108||[]).reduce((a,d)=>a+d.events.length,0);const done=state.todos.filter(t=>t.done).length;const reserved=state.flights.filter(f=>f.number).length+state.stays.filter(h=>h.name).length;$('overview').innerHTML=`<div class="mini"><span class="mini-icon">${uiIcon('calendar','blue')}</span><div><b>${state.days.length} 天</b><small>行程日期</small></div></div><div class="mini"><span class="mini-icon">${uiIcon('pin','blue')}</span><div><b>${filled} 筆</b><small>公開版行程（含候選）</small></div></div><div class="mini"><span class="mini-icon">${uiIcon('check','green')}</span><div><b>${done}/${state.todos.length}</b><small>行前待辦完成</small></div></div><div class="mini"><span class="mini-icon">${uiIcon('scroll','red')}</span><div><b>${reserved}/4</b><small>已填機票／住宿</small></div></div>`}
@@ -1913,8 +1931,46 @@ function revealSectionForHash(hash=location.hash,scroll=false){
 document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(a)revealSectionForHash(a.getAttribute('href'),true)});
 window.addEventListener('hashchange',()=>revealSectionForHash(location.hash,true));
 // Firebase 模組介面：一般功能維持單檔離線瀏覽，連上 Firebase 才同步。
+/* Firebase receives only logistics: no meals, expenses, inspiration, tickets, or general notes. */
+function cloudReadOnly(){
+ return {schema:cloudSchema,flights:clone(state.flights),stays:clone(state.stays),intercity:clone(state.intercity)};
+}
+function cloudValidPayload(data){
+ return verifyData(data)||!!(data&&data.schema===cloudSchema&&Array.isArray(data.flights)&&Array.isArray(data.stays)&&Array.isArray(data.intercity));
+}
+function cloudApplyPayload(data){
+ if(!cloudValidPayload(data))throw Error('Firebase交通住宿資料格式不符');
+ const oldFull=verifyData(data);
+ if(oldFull){
+  // Keep an untouched local copy before replacing the legacy all-data Firestore document.
+  if(!canStore)throw Error('無法使用本機儲存空間，不能安全轉換舊版 Firebase');
+  try{if(!localStorage.getItem(legacyBackupKey))localStorage.setItem(legacyBackupKey,JSON.stringify(data))}
+  catch{throw Error('無法保留舊版 Firebase 的本機備份；請先匯出完整 JSON')}
+  if(!publicLocalExists){
+   state=clone(data);migrateTripCalendar();adoptLegacyCosts();ensureIntercityData();
+   migrateLedger();migrateCityTransitLines();ensureTravelWishlists();
+   clearOldFirebaseItinerary(); // Preserve protected historical payments.
+   if(!storePublicLocal())throw Error('非交通資料搬到本機失敗；請勿覆蓋 Firebase');
+  }
+ }
+ state.flights=clone(data.flights);
+ state.stays=clone(data.stays);
+ state.intercity=clone(data.intercity||intercitySeed());
+ migrateTripCalendar();ensureIntercityData();rerender();
+ return oldFull;
+}
+function clearTransportDisplay(){
+ state.flights=clone(seedData.flights);state.stays=clone(seedData.stays);
+ state.intercity=intercitySeed();rerender();
+}
 window.KyotoPlanner={
  read:()=>clone(state),
+ cloudRead:cloudReadOnly,
+ cloudValid:cloudValidPayload,
+ cloudApply:cloudApplyPayload,
+ cloudIsLegacy:verifyData,
+ resetTransport:clearTransportDisplay,
+ savePublicLocal:storePublicLocal,
  valid:verifyData,
  seed:()=>clone(seedData),
  show:(data)=>{if(!verifyData(data))return false;state=clone(data);migrateTripCalendar();adoptLegacyCosts();ensureIntercityData();migrateLedger();migrateCityTransitLines();ensureTravelWishlists();rerender();return true},
