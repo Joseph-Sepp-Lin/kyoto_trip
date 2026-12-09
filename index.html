@@ -458,6 +458,21 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
 @media(max-width:600px){#dayPanel .event-t{font-size:17px!important}#dayPanel .meal-option{align-items:flex-start}#dayPanel .meal-option>.btn{padding:5px 7px}#dayPanel .trip-day-stay{font-size:12px}}
 .cloud-locked #dayPanel [data-meal-add],.cloud-locked #dayPanel [data-meal-remove],.cloud-locked #dayPanel [data-meal-select],.cloud-locked #dayPanel [data-editsource],.cloud-locked #restaurantCards [data-planrestaurant]{opacity:.48;pointer-events:none}
 
+/* Three category colors in the merged itinerary */
+#dayPanel .trip-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+#dayPanel .trip-legend span{display:inline-flex;align-items:center;font-size:12px;font-weight:850;padding:5px 10px;border-radius:999px}
+#dayPanel .trip-legend .legend-idea{background:#F6EDE4;color:#815B3B}
+#dayPanel .trip-legend .legend-meal{background:#F1EDFA;color:#635488}
+#dayPanel .trip-legend .legend-transport{background:#E5F2ED;color:#3F7163}
+#dayPanel .unified-event.trip-idea .event-block,#dayPanel .unified-event.trip-custom .event-block,#dayPanel .unified-event.trip-private-note .event-block{background:#FBF5EE!important;border-left:5px solid #BC8665!important}
+#dayPanel .unified-event.trip-meal .event-block{background:#F5F1FC!important;border-left:5px solid #9E88C5!important}
+#dayPanel .unified-event.trip-logistics .event-block,#dayPanel .unified-event.trip-logistics-public .event-block{background:#EDF6F2!important;border-left:5px solid #75A596!important}
+#dayPanel .trip-reason{margin:9px 0;padding:8px 10px;background:rgba(255,255,255,.7);border-radius:9px;font-size:12px;line-height:1.65;color:#65503F}
+#dayPanel .trip-reason strong{color:#875A39}
+#dayPanel .trip-expense-list{display:grid;gap:5px;margin-top:9px}
+#dayPanel .trip-expense-record{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:12px;background:#fff;border:1px solid #E6DCD0;border-radius:8px;padding:6px 9px}
+#dayPanel .trip-actions button{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:600px){#dayPanel .trip-actions{gap:7px}#dayPanel .trip-reason{font-size:12px}}
 </style>
 </head>
 <body><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="u-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9H3z"/><path d="M9 21v-8h6v8"/></symbol><symbol id="u-plane" viewBox="0 0 24 24"><path d="M12 3v18m0-12L3 15v3l9-3 9 3v-3l-9-6m-4 12 4-3 4 3"/></symbol><symbol id="u-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18M8 15h3m3 0h3"/></symbol><symbol id="u-flower" viewBox="0 0 24 24"><path d="M12 5c-2-4-5-3-5 0-4-2-5 2-2 5-4 1-4 5 0 5-2 4 2 5 5 2 1 4 5 4 5 0 4 2 5-2 2-5 4-1 4-5 0-5 2-4-2-5-5-2z"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="u-bed" viewBox="0 0 24 24"><path d="M3 21V10m18 11V10M3 14h18v5H3z"/><rect x="4" y="9" width="16" height="5" rx="2"/><path d="M6 9V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3"/></symbol><symbol id="u-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="u-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/></symbol><symbol id="u-note" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="u-cloud" viewBox="0 0 24 24"><path d="M6 18h12a4 4 0 1 0-.8-7.9A6 6 0 0 0 5.6 11 3.5 3.5 0 0 0 6 18z"/></symbol><symbol id="u-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="u-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="u-edit" viewBox="0 0 24 24"><path d="m4 20 4-.8L20 7.5a2 2 0 0 0-3.5-3.5L4.9 15.7z"/><path d="M14 6l4 4"/></symbol><symbol id="u-archive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="5" rx="2"/><path d="M5 10v10h14V10M10 14h4"/></symbol><symbol id="u-scroll" viewBox="0 0 24 24"><path d="M7 3h11a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"/><path d="M7 3v12a2 2 0 1 0 4 0V7M13 8h5M13 12h5"/></symbol><symbol id="u-umbrella" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0M3 12c2-2 4-2 6 0 2-2 4-2 6 0 2-2 4-2 6 0M12 4v14a3 3 0 0 0 6 0"/></symbol><symbol id="u-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M8 8h8M8 12h8M8 18l-2 3m10-3 2 3M8 16h.01M16 16h.01" /></symbol></defs></svg>
@@ -894,6 +909,7 @@ const ledgerRecords=()=>{
   for(const item of historical)out.push({category:'市內交通',item});
  });
  (state.privateBookings||[]).forEach(x=>out.push({category:'活動／門票',item:x}));
+ (state.activityExpenses||[]).forEach(x=>out.push({category:x.kind==='紀念品'?'購物':x.kind==='餐飲'?'餐飲':'活動／門票',item:x}));
   (state.purchases||[]).forEach(x=>out.push({category:x.kind||'其他',item:x}));
  if(amountFilled(state.otherJPY)||amountFilled(state.otherTWD))out.push({category:'其他',item:{jpy:state.otherJPY??'',twd:state.otherTWD??''}});
  return out;
@@ -1066,7 +1082,7 @@ function mealOptionList(date,slot){
 
 function renderMealCard(date,slot){
  const key=mealChoiceKey(date,slot.id),choice=mealChoicesFor(date,slot.id);
- const editable=privateDataVisible();
+ const editable=true; // selections stored locally, not Firebase
  const options=mealOptionList(date,slot);
  const list=options.map((o,i)=>{
   const r=state.restaurants.find(r=>normalizePlace(r.name)===normalizePlace(o.name));
@@ -1076,7 +1092,7 @@ function renderMealCard(date,slot){
   const links=`<span class="meal-choice-links"><a href="${attr(gmaps)}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>${tabelog?`<a href="${attr(tabelog)}" target="_blank" rel="noopener noreferrer">Tabelog ↗</a>`:''}</span>`;
   return `<div class="meal-option ${checked?'chosen':''}"><label class="meal-choice"><input type="radio" data-meal-select="${attr(key)}" name="${attr('meal_'+key)}" value="${attr(o.name)}" ${checked?'checked':''} ${editable?'':'disabled'}><span class="meal-choice-txt"><strong>${esc(o.name)} ${i===0&&!o.extra?'<span class="meal-mini">首推</span>':''}${o.extra?'<span class="meal-mini">額外加入</span>':''}</strong><small>${esc(o.dish||'請參考餐廳收藏')}</small>${links}</span></label>${o.extra&&editable?`<button type="button" class="btn small ghost" data-meal-remove="${attr(key)}" data-meal-restid="${attr(o.id)}" aria-label="移除${attr(o.name)}">移除</button>`:''}</div>`;
  }).join('');
- return `<article class="event unified-event trip-meal"><div class="event-t">${esc(slot.time||'時間彈性')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">🍽 同時段餐廳選擇</span><span class="chip ${choice.selected?'green':'yellow'}">${choice.selected?'已選首選':'尚未決定'}</span></div><h4 class="event-title">${esc(slot.title)}</h4><div class="meal-options">${list}</div>${slot.hint?`<p class="trip-subnote">${esc(slot.hint)}</p>`:''}<div class="meal-add"><button type="button" class="btn small sky" data-meal-add="${attr(key)}" ${editable?'':'disabled'}>＋ 從完整餐廳清單加入</button><a class="subtle" href="#restaurants">查看餐廳收藏 ↗</a>${choice.selected?`<span class="meal-selected-status">✓ ${esc(choice.selected)}</span>`:''}</div></div></article>`;
+ return `<article class="event unified-event trip-meal"><div class="event-t">${esc(slot.time||'時間彈性')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">🍽 要吃什麼</span><span class="chip ${choice.selected?'green':'yellow'}">${choice.selected?'已選首選':'尚未決定'}</span></div><h4 class="event-title">${esc(slot.title)}</h4><div class="meal-options">${list}</div>${slot.hint?`<p class="trip-subnote">${esc(slot.hint)}</p>`:''}<div class="meal-add"><button type="button" class="btn small sky" data-meal-add="${attr(key)}" ${editable?'':'disabled'}>＋ 從完整餐廳清單加入</button><a class="subtle" href="#restaurants">查看餐廳收藏 ↗</a>${choice.selected?`<span class="meal-selected-status">✓ ${esc(choice.selected)}</span>`:''}</div></div></article>`;
 }
 
 function bookingMatchesEvent(booking,event){
@@ -1086,7 +1102,7 @@ function bookingMatchesEvent(booking,event){
 
 function renderBookingDetail(items){
  if(!items.length)return '';
- return `<details class="trip-booking"><summary>🔒 私人票券、訂位與費用紀錄（${items.length}）</summary>${items.map(b=>`<p><strong>${esc(b.title)}</strong>　${esc(b.status||'')}</p>${b.booking?`<p>訂單編號：${esc(b.booking)}</p>`:''}${b.note?`<p>${esc(b.note)}</p>`:''}${anyCurrencyFilled(b)?`<p>費用：${esc(currencySummary(b))}</p>`:''}${urlSafe(b.url)?`<p><a href="${attr(urlSafe(b.url))}" target="_blank" rel="noopener noreferrer">票券／訂位連結 ↗</a></p>`:''}`).join('')}</details>`;
+ return `<details class="trip-booking"><summary>🧾 本機票券、訂位與費用紀錄（${items.length}）</summary>${items.map(b=>`<p><strong>${esc(b.title)}</strong>　${esc(b.status||'')}</p>${b.booking?`<p>訂單編號：${esc(b.booking)}</p>`:''}${b.note?`<p>${esc(b.note)}</p>`:''}${anyCurrencyFilled(b)?`<p>費用：${esc(currencySummary(b))}</p>`:''}${urlSafe(b.url)?`<p><a href="${attr(urlSafe(b.url))}" target="_blank" rel="noopener noreferrer">票券／訂位連結 ↗</a></p>`:''}`).join('')}</details>`;
 }
 
 /* A stable, private cost/booking record for each public itinerary activity. */
