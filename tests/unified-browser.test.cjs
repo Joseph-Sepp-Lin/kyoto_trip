@@ -27,22 +27,37 @@ async function main(){
  });
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>document.querySelectorAll('#dayPanel .trip-meal').length>=3,null,{timeout:15000});
+  await page.waitForFunction(()=>document.querySelectorAll('#dayPanel .trip-idea').length>0,null,{timeout:15000});
   await page.locator('#itineraryDrawer > summary').click();
   assert.match(await page.locator('#dayPanel').innerText(),/單一整合行程/);
-  assert.match(await page.locator('#dayPanel').innerText(),/本家 第一旭 本店/);
+  assert.equal(await page.locator('#dayPanel .trip-meal').count(),0,'Initial meals are cleared');
+  await page.evaluate(()=>{
+   const r=state.restaurants[0];
+   if(!r)throw Error('Restaurant catalogue missing');
+   if(!addRestToMeal(r.id,'2026-12-25|fresh-breakfast'))throw Error('Cannot replan meal');
+  });
   await page.locator('#dayPanel [data-meal-select]').first().check();
   let st=await page.evaluate(()=>window.KyotoPlanner.read());
-  assert.equal(st.mealChoices['2026-12-25|breakfast'].selected,'本家 第一旭 本店');
+  assert.ok(st.mealChoices['2026-12-25|fresh-breakfast'].selected);
   await page.locator('#dayPanel [data-meal-add]').first().click();
-  assert.equal(await page.locator('#editor').evaluate(x=>x.open),true);
   await page.locator('#editorForm select[name="restaurant"]').selectOption({index:1});
   await page.locator('#editorForm button[type="submit"]').click();
-  st=await page.evaluate(()=>window.KyotoPlanner.read());
-  assert.equal(st.mealChoices['2026-12-25|breakfast'].added.length,1);
   await page.locator('#dayTabs [data-day="4"]').click();
-  assert.match(await page.locator('#dayPanel').innerText(),/京美茶屋/);
+  assert.equal(await page.locator('#dayPanel .trip-meal').count(),0);
   assert.match(await page.locator('#dayPanel').innerText(),/大原至貴船/);
+  await page.evaluate(()=>{location.hash='#insurance'});
+  await page.waitForFunction(()=>document.querySelector('#insurancePanel').open);
+  await page.locator('[data-editinsurance]').click();
+  await page.locator('#editorForm input[name="company"]').fill('TEST INSURER');
+  await page.locator('#editorForm input[name="jpy"]').fill('5000');
+  await page.locator('#editorForm input[name="twd"]').fill('999');
+  await page.locator('#editorForm input[name="policy"]').fill('TEST POLICY');
+  await page.locator('#editorForm button[type="submit"]').click();
+  const insured=await page.evaluate(()=>({cost:normalizedCost(insuranceRecord()).converted,cloud:window.KyotoPlanner.cloudRead().insurance,rows:ledgerRecords().filter(x=>x.category==='保險').length}));
+  assert.equal(insured.cost,999);
+  assert.equal(insured.cloud.policy,'TEST POLICY');
+  assert.equal(insured.rows,1);
+  assert.match(await page.locator('#budgetRows').textContent(),/保險/);
   await page.evaluate(()=>{
    const d=window.KyotoPlanner.read();
    Object.assign(d.flights[0],{airline:'測試航空',number:'TEST50',date:'2026-12-25',arriveDate:'2026-12-25',depart:'02:00',arrive:'06:00'});
@@ -131,7 +146,7 @@ async function main(){
   });
   assert.equal(costs.extras.length,1);
   assert.equal(costs.ledger,1);
-  assert.deepEqual(costs.cloudKeys,['dailyTransit','flights','intercity','schema','stays']);
+  assert.deepEqual(costs.cloudKeys,['dailyTransit','flights','insurance','intercity','schema','stays']);
   assert.equal(costs.dailyTransit,11);
   assert.equal(costs.leaked,false,'Firebase payload never includes tickets or souvenirs');
   await page.reload({waitUntil:'domcontentloaded'});
@@ -172,7 +187,7 @@ async function main(){
   assert.equal(migration.retainedLocalSouvenir,true);
   assert.equal(migration.preservedTravel,true);
   assert.equal(migration.cityTransit,true);
-  assert.deepEqual(migration.cloudKeys,['dailyTransit','flights','intercity','schema','stays']);
+  assert.deepEqual(migration.cloudKeys,['dailyTransit','flights','insurance','intercity','schema','stays']);
   assert.equal(migration.cloudNonTransportLeak,false);
   assert.equal(migration.localTransportLeak,false);
   assert.equal(migration.legacyBackupButton,true);

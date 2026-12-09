@@ -16,17 +16,17 @@ for(const file of ['public-itinerary.js','meal-recommendations.js'])
 const plans=sandbox.window.KyotoPublicItinerary20261108;
 const meals=sandbox.window.KyotoMealRecommendations20261109;
 assert.equal(plans.length,11,'December 25 through January 4');
-assert.equal(meals.length,9,'Kyoto portion meal plans December 25 through January 2');
+assert.equal(meals.length,10,'Blank planning slots December 25 through January 3');
 for(const day of meals){
  assert.ok(plans.some(p=>p.date===day.date),'Meals belong to a trip date');
  assert.equal(new Set(day.slots.map(s=>s.id)).size,day.slots.length,'Unique meal slot ids');
- assert.ok(day.slots.every(s=>s.time&&s.title&&s.options.length),'Non-empty meal slots');
+ assert.ok(day.slots.every(s=>s.time&&s.title&&s.options.length===0&&s.id.startsWith('fresh-')),'Blank new meal slots');
 }
 const all=meals.flatMap(d=>d.slots.flatMap(s=>s.options.map(x=>x.name)));
 assert.equal(all.length,new Set(all).size,'No repeated restaurant suggestions across days');
-assert.ok(all.length>=50,'The expanded restaurant rotation is preserved');
+assert.equal(all.length,0,'No preassigned restaurant recommendations');
 const ohara=meals.find(d=>d.date==='2026-12-29');
-assert.ok(ohara.slots.some(s=>s.id==='lunch'&&s.options.some(x=>x.name.includes('京美茶屋'))));
+assert.ok(ohara.slots.some(s=>s.id==='fresh-lunch'&&s.options.length===0));
 const onTime=plans.find(d=>d.date==='2026-12-29');
 assert.ok(onTime.events.some(e=>e.title.includes('大原至貴船')&&e.time.includes('12:00')));
 for(const src of ['food-expansion-seeds.js','public-itinerary.js','meal-recommendations.js','unified-controls.js'])
@@ -46,4 +46,4 @@ assert.ok(index.includes('data-meal-select='));
 assert.ok(index.includes('🚆 交通住宿'));
 assert.ok(index.includes('state.privateBookings'));
 assert.ok(!index.includes('公開行程由 GitHub 直接更新；私人加排行程'));
-console.log('PASS: JS parses; 11 trip dates; 9 meal days; 50 distinct restaurant candidates; integrated travel; one-time Firebase migration wired');
+console.log('PASS: JS parses; 11 trip dates; 10 blank meal days; no preset restaurants; integrated travel; one-time Firebase migration wired');
