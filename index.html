@@ -1953,26 +1953,48 @@ function cloudApplyPayload(data){
  if(!cloudValidPayload(data))throw Error('Firebase交通住宿資料格式不符');
  const oldFull=verifyData(data);
  if(oldFull){
-  // Keep an untouched local copy before replacing the legacy all-data Firestore document.
+  // Write untouched legacy cloud data to localStorage BEFORE any cloud rewrite.
   if(!canStore)throw Error('無法使用本機儲存空間，不能安全轉換舊版 Firebase');
-  try{if(!localStorage.getItem(legacyBackupKey))localStorage.setItem(legacyBackupKey,JSON.stringify(data));if(document.getElementById('exportLegacyBackup'))document.getElementById('exportLegacyBackup').hidden=false}
-  catch{throw Error('無法保留舊版 Firebase 的本機備份；請先匯出完整 JSON')}
-  if(!publicLocalExists){
-   state=clone(data);migrateTripCalendar();adoptLegacyCosts();ensureIntercityData();
-   migrateLedger();migrateCityTransitLines();ensureTravelWishlists();
-   clearOldFirebaseItinerary(); // Preserve protected historical payments.
-   if(!storePublicLocal())throw Error('非交通資料搬到本機失敗；請勿覆蓋 Firebase');
+  try{
+   if(!localStorage.getItem(legacyBackupKey))localStorage.setItem(legacyBackupKey,JSON.stringify(data));
+   if(document.getElementById('exportLegacyBackup'))document.getElementById('exportLegacyBackup').hidden=false;
+  }catch{throw Error('無法保留舊版 Firebase 的本機備份；請先匯出完整 JSON')}
+  const previouslyEdited=publicLocalExists?pickNonTransport(state):null;
+  state=clone(data);
+  migrateTripCalendar();adoptLegacyCosts();ensureIntercityData();
+  migrateLedger();migrateCityTransitLines();ensureTravelWishlists();
+  clearOldFirebaseItinerary(); // Converted confirmed old ticket/cost rows are preserved.
+  if(previouslyEdited){
+   // Merge cloud history + this browser's newer local edits. Never throw away either list.
+   const byId=(remote,local)=>{const map=new Map();for(const [i,x] of (remote||[]).entries())map.set(String(x?.id||'cloud-'+i),clone(x));for(const [i,x] of (local||[]).entries())map.set(String(x?.id||'local-'+i),clone(x));return [...map.values()]};
+   for(const field of ['restaurants','ideas','purchases','privateBookings','activityExpenses','shoppingItems','todos']){
+    if(Array.isArray(previouslyEdited[field]))state[field]=byId(state[field],previouslyEdited[field]);
+   }
+   state.mealChoices={...(state.mealChoices||{}),...(previouslyEdited.mealChoices||{})};
+   for(const day of state.days){
+    const local=previouslyEdited.days?.find(d=>d.date===day.date);if(!local)continue;
+    day.events=byId(day.events,local.events);
+    if(local.title&&local.title!==seedData.days.find(d=>d.date===day.date)?.title)day.title=local.title;
+    if(local.note)day.note=local.note;
+   }
+   if(previouslyEdited.notes)state.notes=previouslyEdited.notes;
+   if(previouslyEdited.fxManualRate!==undefined)state.fxManualRate=previouslyEdited.fxManualRate;
   }
+  if(!storePublicLocal())throw Error('非交通資料搬到本機失敗；請勿覆蓋 Firebase');
  }
  state.flights=clone(data.flights);
  state.stays=clone(data.stays);
  state.intercity=clone(data.intercity||intercitySeed());
  migrateTripCalendar();ensureIntercityData();
  const syncedTransit=oldFull?data.days.map(d=>({date:d.date,cityTransitLines:d.cityTransitLines,transfers:d.transfers,cityTransit:d.cityTransit})):data.dailyTransit;
- if(Array.isArray(syncedTransit))for(const d of state.days){const t=syncedTransit.find(t=>t?.date===d.date);if(t){d.cityTransitLines=clone(t.cityTransitLines||[]);d.transfers=clone(t.transfers||{});d.cityTransit=clone(t.cityTransit||{})}}
+ if(Array.isArray(syncedTransit))for(const d of state.days){
+  const t=syncedTransit.find(t=>t?.date===d.date);
+  if(t){d.cityTransitLines=clone(t.cityTransitLines||[]);d.transfers=clone(t.transfers||{});d.cityTransit=clone(t.cityTransit||{})}
+ }
  migrateCityTransitLines();rerender();
  return oldFull||!Array.isArray(data.dailyTransit);
 }
+
 function clearTransportDisplay(){
  state.flights=clone(seedData.flights);state.stays=clone(seedData.stays);
  state.intercity=intercitySeed();state.days.forEach(d=>{d.cityTransitLines=[];d.transfers={};d.cityTransit={}});rerender();
