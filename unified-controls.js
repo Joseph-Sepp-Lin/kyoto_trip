@@ -1,6 +1,6 @@
 'use strict';
 function addRestToMeal(restId,key){
- if(!privateDataVisible()){toast('請先登入 Google');return false}
+ 
  const r=state.restaurants.find(r=>r.id===restId),parts=String(key||'').split('|');
  const slot=mealPlanFor(parts[0])?.slots.find(x=>x.id===parts[1]);
  if(!r||!slot)return false;
@@ -13,7 +13,7 @@ function addRestToMeal(restId,key){
 
 function addMealFromCatalogue(key){
  const parts=String(key||'').split('|'),date=parts[0],slot=mealPlanFor(date)?.slots.find(s=>s.id===parts[1]);
- if(!slot||!privateDataVisible()){toast('請先登入 Google');return}
+ if(!slot){toast('找不到指定餐次');return}
  const list=state.restaurants.filter(r=>r.id&&r.name).slice().sort((a,b)=>String(a.category).localeCompare(String(b.category),'zh-Hant'));
  if(!list.length){toast('目前沒有餐廳收藏');return}
  const opts=list.map(r=>r.id+' ｜ '+r.name+'（'+(r.category||'其他')+'）');
@@ -21,7 +21,7 @@ function addMealFromCatalogue(key){
 }
 
 function pickMealSlot(restId){
- if(!privateDataVisible()){toast('請先登入 Google');return}
+ 
  const r=state.restaurants.find(r=>r.id===restId);if(!r)return;
  const slots=(window.KyotoMealRecommendations20261109||[]).flatMap(d=>(d.slots||[]).map(s=>({key:mealChoiceKey(d.date,s.id),label:`${d.date}｜${s.time}｜${s.title}`})));
  const opts=slots.map(s=>s.label);
@@ -35,16 +35,43 @@ function pickMealSlot(restId){
 }
 
 function removeRestFromMeal(key,restId){
- if(!privateDataVisible())return;
+ 
  const choice=state.mealChoices?.[key];if(!choice)return;
  choice.added=(choice.added||[]).filter(id=>id!==restId);
  const r=state.restaurants.find(r=>r.id===restId);if(r&&choice.selected===r.name)choice.selected='';
  save();renderDay();toast('已從此餐次移除候選');
 }
 
+/* Site-only expenses, stored in this browser and added to the travel ledger once. */
+function editActivityExpense(date,index,id=null){
+ const activity=publicPlanFor(date)?.events?.[index];
+ if(!activity||activity.tier==='休息／交通')return;
+ if(!Array.isArray(state.activityExpenses))state.activityExpenses=[];
+ const existing=id?state.activityExpenses.find(x=>x.id===id):null;
+ const value=existing||{kind:'紀念品',title:'',jpy:'',twd:'',note:''};
+ openModal(existing?'✎ 編輯行程費用':'＋ 記錄行程購物與其他支出',
+  '<p class="trip-subnote">🌸 '+esc(date+'｜'+activity.title)+'<br>這筆費用只寫入目前瀏覽器與旅費小帳本，不會上傳 Firebase。</p>'+
+  selectField('kind','費用類型',['紀念品','其他支出','餐飲'],value.kind)+
+  inputField('title','購買項目／用途',value.title||'','text','required maxlength="120"')+
+  currencyInputs(value)+textareaField('note','備註（選填）',value.note||''),
+ o=>{
+  if(['jpy','twd'].some(k=>String(o[k]??'').trim()&&!amountFilled(o[k]))){alert('費用請填 0 或正數');return false}
+  if(!String(o.title||'').trim()){alert('請填寫費用項目');return false}
+  const record=existing||{id:mkId(),date,activityTitle:activity.title};
+  if(!saveMoney(record,o))return false;
+  Object.assign(record,{kind:o.kind||'紀念品',title:o.title.trim(),note:o.note||'',date,activityTitle:activity.title});
+  if(!existing)state.activityExpenses.push(record);
+  return true;
+ },{danger:existing?()=>{
+  if(!confirm('確定刪除這筆行程費用？刪除後會從旅費統計移除。'))return;
+  state.activityExpenses=state.activityExpenses.filter(x=>x.id!==existing.id);
+  closeModal();save();rerender();toast('已刪除這筆費用');
+ }:null});
+}
+
 /* Private ticket and admission cost for a published sightseeing activity. */
 function editPublicTicket(date,index){
- if(!privateDataVisible()){toast('請先登入 Google 才能儲存私人票務資訊');return}
+ 
  const event=publicPlanFor(date)?.events?.[index];
  if(!event){toast('找不到對應的活動，請重新開啟每日散策');return}
  const existing=publicTicketFor(date,index);
@@ -76,8 +103,12 @@ function editPublicTicket(date,index){
  }:null});
 }
 
-/* All interaction here is local or Firebase-authenticated; no private data is committed to GitHub. */
+/* Only transport and accommodation edits require Firebase. Meals, tickets and other costs are browser-local. */
 window.KyotoPlanner.clearOldFirebaseItinerary=()=>clearOldFirebaseItinerary();
+document.getElementById('dayPanel').addEventListener('click',ev=>{
+ const expense=ev.target.closest('[data-edit-activity-expense]');
+ if(expense)return editActivityExpense(expense.dataset.editActivityExpense,Number(expense.dataset.activityIndex),expense.dataset.expenseId||null);
+});
 document.getElementById('dayPanel').addEventListener('click',ev=>{
  const button=ev.target.closest('[data-editticket]');
  if(!button)return;
@@ -85,7 +116,7 @@ document.getElementById('dayPanel').addEventListener('click',ev=>{
 });
 
 document.getElementById('dayPanel').addEventListener('change',ev=>{
- const el=ev.target.closest('[data-meal-select]');if(!el||!privateDataVisible())return;
+ const el=ev.target.closest('[data-meal-select]');if(!el)return;
  const key=el.dataset.mealSelect;
  if(!state.mealChoices||typeof state.mealChoices!=='object')state.mealChoices={};
  const choice=state.mealChoices[key]||{selected:'',added:[]};
