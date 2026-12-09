@@ -670,7 +670,7 @@ service cloud.firestore {
 }</pre>
  <p class="sync-footnote">🔒 每個 Google 帳號只讀寫自己 <code>trips/{uid}</code> 的交通住宿資訊。舊版 Firebase 完整行程在首次登入時先備份到本機，再轉成精簡欄位；請下載完整 JSON 備份。公開 GitHub 不會包含你的帳號資料、私人票券或手動輸入的花費。</p>
  </div></section></div></details>
-<details class="settings-subdrawer" id="dataDrawer"><summary class="settings-subtoggle">🗃️ 資料備份與匯入 <span aria-hidden="true">⌄</span></summary><div class="settings-subinner"><section id="data" class="section"><div class="sect-head"><div><p class="eyebrow">10 / KEEP IT SAFE</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-archive"></use></svg> 資料與備份</h2><p class="description">網站程式與私人行程分開保存，避免把訂房資料不小心發布到 GitHub。</p></div></div><div class="card data-box"><div class="tip"><strong>兩種下載的差別：</strong>「可部署 HTML」<b>只包含網站／Firebase 設定，不包含個人行程</b>，可以安全上傳 GitHub Pages；「JSON 私人備份」會包含你填的行程與訂房資訊，請妥善保管。Google Fonts 與 Firebase SDK 需要網路載入。</div><div class="data-buttons"><button type="button" class="btn sun" id="exportHTML">⬇ 下載可部署的 index.html</button><button type="button" class="btn sky" id="exportJSON">⬇ 匯出私人 JSON</button><button type="button" class="btn mint" id="importBtn">⬆ 匯入 JSON</button><button type="button" class="btn danger" id="resetBtn">↺ 重設示範資料</button></div><div class="outline-dash subtle">☁ 只有航班、城際交通、每日市內交通與住宿上傳 Firebase；其他編輯只保存在本機瀏覽器。使用無痕模式、清除瀏覽器資料、換手機都可能失去其他編輯。建議定期下載 JSON 備份並在其他裝置匯入。</div><input type="file" id="importFile" accept=".json,application/json" hidden></div></section></div></details>
+<details class="settings-subdrawer" id="dataDrawer"><summary class="settings-subtoggle">🗃️ 資料備份與匯入 <span aria-hidden="true">⌄</span></summary><div class="settings-subinner"><section id="data" class="section"><div class="sect-head"><div><p class="eyebrow">10 / KEEP IT SAFE</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-archive"></use></svg> 資料與備份</h2><p class="description">網站程式與私人行程分開保存，避免把訂房資料不小心發布到 GitHub。</p></div></div><div class="card data-box"><div class="tip"><strong>兩種下載的差別：</strong>「可部署 HTML」<b>只包含網站／Firebase 設定，不包含個人行程</b>，可以安全上傳 GitHub Pages；「JSON 私人備份」會包含你填的行程與訂房資訊，請妥善保管。Google Fonts 與 Firebase SDK 需要網路載入。</div><div class="data-buttons"><button type="button" class="btn sun" id="exportHTML">⬇ 下載可部署的 index.html</button><button type="button" class="btn sky" id="exportJSON">⬇ 匯出完整 JSON</button><button type="button" class="btn small ghost" id="exportLegacyBackup" hidden>⬇ 下載搬移前 Firebase 備份</button><button type="button" class="btn mint" id="importBtn">⬆ 匯入 JSON</button><button type="button" class="btn danger" id="resetBtn">↺ 重設示範資料</button></div><div class="outline-dash subtle">☁ 只有航班、城際交通、每日市內交通與住宿上傳 Firebase；其他編輯只保存在本機瀏覽器。使用無痕模式、清除瀏覽器資料、換手機都可能失去其他編輯。建議定期下載 JSON 備份並在其他裝置匯入。</div><input type="file" id="importFile" accept=".json,application/json" hidden></div></section></div></details>
 </div></details>
 <footer class="foot">Made with ♡ for a winter journey · <strong>京洛浮世旅帖</strong><br>江戶末期浮世繪 × 明治旅行印刷品 · 單一 HTML · 無付費 AI API</footer>
 </main>
@@ -738,6 +738,8 @@ seedData.days[2].events=[e('ev2','14:00','知恩院・除夜鐘試敲','知恩�
 seedData.days[6].events=[e('ev3','22:20','知恩院・除夜鐘','知恩院','需確認2026年預約方式與入場時段。','步行',true,'https://www.chion-in.or.jp/special/joya/'),e('ev4','深夜','八坂神社・をけら詣り','八坂神社','與知恩院搭配，行程結束時間待估。','步行',true)];
 seedData.days[7].events=[e('ev5','清晨','伏見稻荷・元旦初詣','伏見稻荷大社','新年參拜，留意大量人潮。','電車',true)];
 seedData.days[8].events=[e('ev6','待確認','京都退房 → 大阪','大阪','若維持大阪住宿計畫，需安排寄放行李。','電車')];
+// The public itinerary file now owns the official itinerary; avoid old demo duplicates.
+seedData.days.forEach(d=>d.events=[]);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const attr=s=>esc(s);
 const uiIcon=(name,tone="blue",small=false)=>`<svg class="ui-line ${small?"sm":""} ink-${tone}" aria-hidden="true"><use href="#u-${name}"></use></svg>`;
@@ -794,6 +796,8 @@ function migrateTripCalendar(){
 let currentDay=0,ideaFilter='全部',ideaSearch='',toastTimer=null;
 let shoppingOpenCats=new Set();
 migrateTripCalendar();
+// Remove only untouched demo rows from old local drafts, never user-created or confirmed bookings.
+for(const d of state.days)d.events=(d.events||[]).filter(x=>!(/^ev[1-6]$/.test(String(x.id||''))&&x.status==='候選'&&['關西機場 → 京都','知恩院・除夜鐘試敲','知恩院・除夜鐘','八坂神社・をけら詣り','伏見稻荷・元旦初詣','京都退房 → 大阪'].includes(x.title)));
 adoptLegacyCosts();
 ensureIntercityData();
 migrateLedger();
@@ -1944,7 +1948,7 @@ function cloudApplyPayload(data){
  if(oldFull){
   // Keep an untouched local copy before replacing the legacy all-data Firestore document.
   if(!canStore)throw Error('無法使用本機儲存空間，不能安全轉換舊版 Firebase');
-  try{if(!localStorage.getItem(legacyBackupKey))localStorage.setItem(legacyBackupKey,JSON.stringify(data))}
+  try{if(!localStorage.getItem(legacyBackupKey))localStorage.setItem(legacyBackupKey,JSON.stringify(data));if(document.getElementById('exportLegacyBackup'))document.getElementById('exportLegacyBackup').hidden=false}
   catch{throw Error('無法保留舊版 Firebase 的本機備份；請先匯出完整 JSON')}
   if(!publicLocalExists){
    state=clone(data);migrateTripCalendar();adoptLegacyCosts();ensureIntercityData();
