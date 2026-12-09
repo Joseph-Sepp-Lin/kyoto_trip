@@ -215,9 +215,14 @@ async function main(){
     const day27=ext.locator('button[class*="DateTable_dateTableDayButton"]').filter({hasText:/^27$/}).first();
     console.log('SAGANO_DAY27_BUTTON '+JSON.stringify({count:await ext.locator('button[class*="DateTable_dateTableDayButton"]').filter({hasText:/^27$/}).count(),disabled:await day27.isDisabled()}));
     await day27.click({timeout:6000});await ext.waitForTimeout(700);
-    const dir=ext.getByText('亀岡駅　→　嵯峨駅／嵐山駅',{exact:true}).last();
+    const dir=ext.locator('button[class*="PlanPicker_planPicker"]').filter({hasText:'亀岡駅　→　嵯峨駅／嵐山駅'}).first();
     console.log('SAGANO_DIRECTION_MATCH '+(await ext.getByText('亀岡駅　→　嵯峨駅／嵐山駅',{exact:true}).count()));
     await dir.click({timeout:5000});await ext.waitForTimeout(700);
+    console.log('SAGANO_DAY_AND_DIRECTION_STATE '+JSON.stringify({
+      day27:await day27.evaluate(n=>n.outerHTML.slice(0,400)),
+      direction:await dir.evaluate(n=>n.outerHTML.slice(0,400)),
+      bodyTail:(await ext.locator('body').innerText()).slice(-1700)
+    })+' END_DAY_STATE');
     const snap=async()=>({
      text:(await ext.locator('body').innerText().catch(()=>'' )).slice(-3600),
      controls:await ext.locator('button').evaluateAll(nodes=>nodes.filter(n=>n.offsetParent!==null).map(n=>({t:n.innerText.slice(0,60),disabled:n.disabled,cls:n.className})).filter(x=>x.t||/counter|increment|decrement/i.test(x.cls)).slice(-35)),
