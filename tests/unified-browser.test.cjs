@@ -210,6 +210,28 @@ async function main(){
     inputs:await ext.locator('input').evaluateAll(nodes=>nodes.map(n=>({type:n.type,placeholder:n.placeholder,html:n.outerHTML.slice(0,300)})).slice(0,30)),
     clickable:await ext.locator('a').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText.slice(0,55),href:n.getAttribute('href')})).filter(x=>/予約|購入|申し込|選択|確認|¥|880|date|calendar/.test(x.text)||/booking|reservation|order|ticket/.test(x.href||'')).slice(0,24))
    })+' END_PRODUCT');
+   // Try the exact requested date and inbound (Kameoka -> Arashiyama) direction.
+   try{
+    const day27=ext.locator('button[class*="DateTable_dateTableDayButton"]').filter({hasText:/^27$/}).first();
+    console.log('SAGANO_DAY27_BUTTON '+JSON.stringify({count:await ext.locator('button[class*="DateTable_dateTableDayButton"]').filter({hasText:/^27$/}).count(),disabled:await day27.isDisabled()}));
+    await day27.click({timeout:6000});await ext.waitForTimeout(700);
+    const dir=ext.getByText('亀岡駅　→　嵯峨駅／嵐山駅',{exact:true}).last();
+    console.log('SAGANO_DIRECTION_MATCH '+(await ext.getByText('亀岡駅　→　嵯峨駅／嵐山駅',{exact:true}).count()));
+    await dir.click({timeout:5000});await ext.waitForTimeout(700);
+    const snap=async()=>({
+     text:(await ext.locator('body').innerText().catch(()=>'' )).slice(-3600),
+     controls:await ext.locator('button').evaluateAll(nodes=>nodes.filter(n=>n.offsetParent!==null).map(n=>({t:n.innerText.slice(0,60),disabled:n.disabled,cls:n.className})).filter(x=>x.t||/counter|increment|decrement/i.test(x.cls)).slice(-35)),
+     selects:await ext.locator('select').evaluateAll(nodes=>nodes.map(n=>({html:n.outerHTML.slice(0,400)}))),
+     inputs:await ext.locator('input').evaluateAll(nodes=>nodes.map(n=>({type:n.type,outer:n.outerHTML.slice(0,250)})).slice(-16))
+    });
+    console.log('SAGANO_FORM_SELECTED '+JSON.stringify(await snap())+' END_FORM');
+    const next=ext.getByRole('button',{name:'予約手続きへ',exact:true}).first();
+    console.log('SAGANO_NEXT_ENABLED '+JSON.stringify({count:await ext.getByRole('button',{name:'予約手続きへ',exact:true}).count(),disabled:await next.isDisabled()}));
+    if(await next.isEnabled()){
+     await next.click({timeout:8000});await ext.waitForTimeout(2800);
+     console.log('SAGANO_FORM_NEXT '+JSON.stringify({url:ext.url(),...(await snap())})+' END_FORM_NEXT');
+    }
+   }catch(stepErr){console.log('SAGANO_SELECT_FAILED '+String(stepErr.message||stepErr).slice(0,1100))}
    await ext.close();
   }catch(e){console.log('SAGANO_PROBE_FAILED '+String(e.message||e).slice(0,600))}
   assert.deepEqual(errors,[]);
