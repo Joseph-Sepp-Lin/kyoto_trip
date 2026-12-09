@@ -59,12 +59,15 @@ async function main(){
   assert.match(before,/測試住宿/);
   const cleared=await page.evaluate(()=>{const wasChanged=window.KyotoPlanner.clearOldFirebaseItinerary();const d=window.KyotoPlanner.read();return {wasChanged,events:d.days[0].events,bookings:d.privateBookings,flight:d.flights[0].number,stay:d.stays[0].name}});
   assert.equal(cleared.wasChanged,true);
+  assert.equal(await page.locator('#dayPanel .trip-legend span').count(),3);
+  assert.ok(await page.locator('#dayPanel .trip-idea').count()>0);
+  assert.ok(await page.locator('#dayPanel .trip-meal').count()>0);
   assert.deepEqual(cleared.events,[]);
   assert.equal(cleared.bookings.length,1);
   assert.equal(cleared.bookings[0].jpy,'3000');
   assert.equal(cleared.flight,'TEST50');
   assert.equal(cleared.stay,'測試住宿');
-  assert.match(await page.locator('#dayPanel').innerText(),/私人票券、訂位與費用紀錄/);
+  assert.match(await page.locator('#dayPanel').innerText(),/本機票券、訂位與費用紀錄/);
   assert.ok(!(await page.locator('#dayPanel').innerText()).includes('過去的行程候選'));
   const second=await page.evaluate(()=>window.KyotoPlanner.clearOldFirebaseItinerary());
   assert.equal(second,false,'Migration is one-time only');
@@ -112,6 +115,25 @@ async function main(){
   assert.equal(ticketDetails.count,1,'Editing a ticket updates the same record');
   assert.equal(ticketDetails.ledgerCount,1);
   assert.equal(ticketDetails.converted,990);
+  // In-site expense linked to a particular inspiration item, included once in the ledger.
+  await teamLab.locator('[data-edit-activity-expense]').first().click();
+  await page.locator('#editorForm input[name="title"]').fill('teamLab 紀念品');
+  await page.locator('#editorForm input[name="jpy"]').fill('550');
+  await page.locator('#editorForm button[type="submit"]').click();
+  const costs=await page.evaluate(()=>{
+   const p=window.KyotoPlanner.read(),cloud=window.KyotoPlanner.cloudRead();
+   return {
+    extras:p.activityExpenses.filter(x=>x.title==='teamLab 紀念品'),
+    ledger:ledgerRecords().filter(x=>x.category==='購物'&&x.item.title==='teamLab 紀念品').length,
+    cloudKeys:Object.keys(cloud).sort(),dailyTransit:cloud.dailyTransit.length,
+    leaked:JSON.stringify(cloud).includes('teamLab 紀念品')||JSON.stringify(cloud).includes('PRIVATE-TEST-ORDER')
+   };
+  });
+  assert.equal(costs.extras.length,1);
+  assert.equal(costs.ledger,1);
+  assert.deepEqual(costs.cloudKeys,['dailyTransit','flights','intercity','schema','stays']);
+  assert.equal(costs.dailyTransit,11);
+  assert.equal(costs.leaked,false,'Firebase payload never includes tickets or souvenirs');
   await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#itineraryDrawer > summary').click();
   await page.locator('#dayTabs [data-day="1"]').click();
