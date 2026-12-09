@@ -223,6 +223,15 @@ async function main(){
       direction:await dir.evaluate(n=>n.outerHTML.slice(0,400)),
       bodyTail:(await ext.locator('body').innerText()).slice(-1700)
     })+' END_DAY_STATE');
+    const adult=ext.locator('input[type="number"]').first();
+    console.log('SAGANO_ADULT_INPUT '+JSON.stringify(await adult.evaluate(n=>({
+      parent:n.parentElement?.outerHTML.slice(0,2400),
+      grandparent:n.parentElement?.parentElement?.outerHTML.slice(0,3500)
+    })))+' END_ADULT_INPUT');
+    const qButtons=adult.locator('xpath=../..').locator('button');
+    console.log('SAGANO_QTY_BUTTONS '+(await qButtons.count()));
+    if(await qButtons.count())await qButtons.last().click({timeout:6000});
+    await ext.waitForTimeout(500);
     const snap=async()=>({
      text:(await ext.locator('body').innerText().catch(()=>'' )).slice(-3600),
      controls:await ext.locator('button').evaluateAll(nodes=>nodes.filter(n=>n.offsetParent!==null).map(n=>({t:n.innerText.slice(0,60),disabled:n.disabled,cls:n.className})).filter(x=>x.t||/counter|increment|decrement/i.test(x.cls)).slice(-35)),
