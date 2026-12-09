@@ -1,63 +1,42 @@
-/* Public meal candidates only — never publish private bookings or selected preferences here. */
+/* Empty slots for new meal planning. */
 window.KyotoMealRecommendations20261109=[
   {
     "date": "2026-12-25",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "09:00",
-        "title": "抵達後早餐",
-        "hint": "京都車站附近；以入境與 HARUKA 實際抵達時間為準",
-        "options": [
-          {
-            "name": "本家 第一旭 本店",
-            "dish": "醬油拉麵／叉燒"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "12:50–13:40",
-        "title": "二條城後午餐",
-        "hint": "二條城結束後用餐；三嶋亭單人預約與入座時間若不合，改森林食堂，確保14:00香舖與15:00後飯店休息。",
-        "options": [
-          {
-            "name": "森林食堂",
-            "dish": "三種香料咖哩"
-          },
-          {
-            "name": "三嶋亭 本店",
-            "dish": "京都壽喜燒午餐套餐"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "tea",
-        "time": "14:40–15:15",
-        "title": "京菓子／下午茶（彈性）",
-        "hint": "首要任務是林龍昇堂香舖與回飯店休息；只有中途順路才安排，不要為下午茶延遲入住。",
-        "options": [
-          {
-            "name": "亀屋良長 本店",
-            "dish": "烏羽玉、季節京菓子"
-          },
-          {
-            "name": "茶寮 宝泉",
-            "dish": "庭園蕨餅；需多一些移動時間"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "late",
-        "time": "21:00 後",
-        "title": "音樂會後晚餐",
-        "hint": "實際可否用餐請以演出結束時間、店家最後點餐時間確認。",
-        "options": [
-          {
-            "name": "中華そば 高安",
-            "dish": "老派豚骨雞骨白湯拉麵"
-          }
-        ]
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -65,48 +44,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2026-12-26",
     "slots": [
       {
-        "id": "lunch",
-        "time": "11:30–12:45",
-        "title": "宇治午餐",
-        "hint": "宇治當地店家，不必折返京都市中心。",
-        "options": [
-          {
-            "name": "ヤマサン（宇治）",
-            "dish": "銀鱈西京燒定食"
-          },
-          {
-            "name": "つばめ屋（宇治）",
-            "dish": "茶蕎麥／天婦羅"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "tea",
-        "time": "14:00–15:20",
-        "title": "宇治茶飲／點心",
-        "hint": "正式茶體驗與下午茶擇一，避免耽誤 teamLab。",
-        "options": [
-          {
-            "name": "通圓（宇治橋）",
-            "dish": "煎茶、玉露與茶糰子"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "20:30 後",
-        "title": "返回京都後晚餐",
-        "hint": "依 teamLab 離場及店家最後點餐時間決定。",
-        "options": [
-          {
-            "name": "吟醸らーめん 久保田",
-            "dish": "濃厚味噌沾麵"
-          },
-          {
-            "name": "へんこつ",
-            "dish": "味噌燉牛筋與牛雜"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -114,64 +84,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2026-12-27",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "07:30–08:40",
-        "title": "京式早餐",
-        "hint": "旬菜いまり需預約，預留往京都御所的時間。",
-        "options": [
-          {
-            "name": "旬菜 Imari",
-            "dish": "土鍋炊飯、玉子燒與京式小菜"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "11:10–11:55",
-        "title": "御所周邊早午餐",
-        "hint": "午餐後12:00左右往JR二條／馬堀轉乘；小火車13:30準時發車，不要排隊太久。",
-        "options": [
-          {
-            "name": "手打ちそば 花もも",
-            "dish": "手打蕎麥"
-          },
-          {
-            "name": "京都カレー製作所 カリル",
-            "dish": "香料雞肉咖哩"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "tea",
-        "time": "18:15–18:50",
-        "title": "嵐山返回後下午茶（可略）",
-        "hint": "嵐山回市區約17:45後才有機會，若店家休息或已晚，直接改晚餐。",
-        "options": [
-          {
-            "name": "鍵善良房 四条本店",
-            "dish": "黑蜜葛切"
-          },
-          {
-            "name": "梅園 河原町店",
-            "dish": "御手洗糰子與蕨餅"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "19:00–20:30",
-        "title": "返回京都後晚餐",
-        "hint": "依JR嵯峨嵐山回程及店家預約彈性選擇。",
-        "options": [
-          {
-            "name": "祇園ろはん",
-            "dish": "鯖魚、季節小料理"
-          },
-          {
-            "name": "京町家おばんざい こはく",
-            "dish": "五種京式小菜與燒雞"
-          }
-        ]
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -179,72 +124,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2026-12-28",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "07:45–08:40",
-        "title": "東山早餐",
-        "hint": "三十三間堂09:00入場為優先，早餐須確認當日供應與動線。",
-        "options": [
-          {
-            "name": "ろじうさぎ",
-            "dish": "町家烤魚、玉子燒早餐"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "12:00–13:20",
-        "title": "東山午餐",
-        "hint": "阿古屋比較輕鬆；半兵衛較像完整的麩料理體驗。",
-        "options": [
-          {
-            "name": "阿古屋茶屋",
-            "dish": "京漬物茶泡飯吃到飽"
-          },
-          {
-            "name": "茶房 半兵衛",
-            "dish": "生麩／湯葉膳；需確認預約"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "snack",
-        "time": "13:00–13:25",
-        "title": "東山短暫點心（選擇性）",
-        "hint": "六波羅蜜寺13:30散策與15:00民俗儀式為優先；若午餐吃得飽可跳過。",
-        "options": [
-          {
-            "name": "十文堂",
-            "dish": "五種鈴形糰子"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "18:00–19:30",
-        "title": "河原町晚餐",
-        "hint": "燒肉或精緻居酒屋，依候位與預約彈性選擇。",
-        "options": [
-          {
-            "name": "アジェ 松原本店",
-            "dish": "鹽燒內臟／小腸"
-          },
-          {
-            "name": "酒処 てらやま",
-            "dish": "季節酒肴、小菜"
-          }
-        ]
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "night",
-        "time": "20:00–21:00",
-        "title": "夜間喫茶",
-        "hint": "若晚餐太晚可略過。",
-        "options": [
-          {
-            "name": "フランソア喫茶室",
-            "dish": "復古咖啡館／起司蛋糕"
-          }
-        ]
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -252,60 +164,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2026-12-29",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "07:00–07:30",
-        "title": "大原出發前小點",
-        "hint": "出町柳轉乘時如有時間再買，不需為排隊錯過公車。",
-        "options": [
-          {
-            "name": "出町ふたば",
-            "dish": "豆餅／大福；營業待確認"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "10:45–11:55",
-        "title": "大原三千院午餐",
-        "hint": "當地特色湯葉料理；午餐後再往貴船轉乘。",
-        "options": [
-          {
-            "name": "京美茶屋（大原）",
-            "dish": "湯葉蕎麥／手作湯葉"
-          },
-          {
-            "name": "芹生茶屋（大原）",
-            "dish": "山藥蕎麥／鯡魚蕎麥"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "tea",
-        "time": "15:30–16:00",
-        "title": "貴船暖身茶食（選擇性）",
-        "hint": "僅在確定營業且不耽誤回程時安排。",
-        "options": [
-          {
-            "name": "ひろ文（貴船）",
-            "dish": "茶屋／冬季豆腐輕食；年末營業待查"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "18:30–20:00",
-        "title": "回京都後晚餐",
-        "hint": "大原、貴船交通時間較長，晚餐不預約過早。",
-        "options": [
-          {
-            "name": "赤垣屋",
-            "dish": "冬日關東煮與小料理"
-          },
-          {
-            "name": "呑小路 やま岸",
-            "dish": "季節酒肴、京都小料理"
-          }
-        ]
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -313,64 +204,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2026-12-30",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "07:00–08:30",
-        "title": "西本願寺附近早餐",
-        "hint": "可買好後帶著走。",
-        "options": [
-          {
-            "name": "まるき製パン所",
-            "dish": "京都老式火腿麵包／可樂餅麵包"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "11:15–12:00",
-        "title": "錦市場午餐",
-        "hint": "錦市場買年貨時在附近吃；預留13:00前往松榮堂的時間。",
-        "options": [
-          {
-            "name": "冨美家 錦店",
-            "dish": "冨美家鍋／鍋燒烏龍麵"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "tea",
-        "time": "11:40–12:10",
-        "title": "錦市場短暫點心",
-        "hint": "以外帶為主；若時間緊直接略過。",
-        "options": [
-          {
-            "name": "麩嘉 錦店",
-            "dish": "生麩饅頭"
-          },
-          {
-            "name": "イノダコーヒ 本店",
-            "dish": "昭和喫茶、咖啡"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "18:00–20:00",
-        "title": "回程晚餐：三選一",
-        "hint": "西院／壬生／四條烏丸三個位置，依回程站點選最近的。",
-        "options": [
-          {
-            "name": "麺屋 さん田",
-            "dish": "濃厚雞白湯沾麵"
-          },
-          {
-            "name": "セアブラノ神 壬生本店",
-            "dish": "背脂煮干拉麵"
-          },
-          {
-            "name": "馬耳東風",
-            "dish": "炭烤串燒／雞肉料理"
-          }
-        ]
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -378,72 +244,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2026-12-31",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "08:00–08:45",
-        "title": "銀閣寺前早餐",
-        "hint": "今天晚上會非常晚，早餐不要吃太重。",
-        "options": [
-          {
-            "name": "フリップアップ（Flip up!）",
-            "dish": "貝果與惣菜麵包"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "11:15–12:30",
-        "title": "銀閣寺／岡崎午餐",
-        "hint": "原則在下午休息前用餐；兩店皆需確認12/31營業。",
-        "options": [
-          {
-            "name": "京湯どうふ 喜さ起",
-            "dish": "京式湯豆腐膳"
-          },
-          {
-            "name": "グリル 小宝",
-            "dish": "經典蛋包飯"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "tea",
-        "time": "15:40–16:25",
-        "title": "八坂附近輕食",
-        "hint": "買一份京都傳統鯖壽司，或選擇外帶。",
-        "options": [
-          {
-            "name": "いづう",
-            "dish": "鯖姿壽司"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "17:00–18:20",
-        "title": "年越蕎麥",
-        "hint": "跨年夜最推薦松葉鯡魚蕎麥；若休息或排隊過久再看備選。",
-        "options": [
-          {
-            "name": "総本家にしんそば 松葉 本店",
-            "dish": "鯡魚蕎麥；12/31不接受預約"
-          },
-          {
-            "name": "三味洪庵",
-            "dish": "十割蕎麥／鴨肉；年末晚間營業需確認"
-          }
-        ]
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "night",
-        "time": "20:30 以後",
-        "title": "跨年小點（視營業）",
-        "hint": "有開店才買，知恩院集合優先。",
-        "options": [
-          {
-            "name": "みよしや",
-            "dish": "現烤御手洗糰子；跨年夜營業待確認"
-          }
-        ]
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -451,44 +284,39 @@ window.KyotoMealRecommendations20261109=[
     "date": "2027-01-01",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "09:00–09:45",
-        "title": "伏見參拜後早餐",
-        "hint": "早晨07:00先參拜，09:00後於參道／車站附近吃早餐。",
-        "options": [
-          {
-            "name": "便利商店／現場簡單早餐",
-            "dish": "飯糰、熱飲"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "11:45–12:45",
-        "title": "返回東山後元旦午餐",
-        "hint": "皇服茶後才找午餐；需確認元旦營業，餐廳優先採現場可用選項。",
-        "options": [
-          {
-            "name": "東山元旦營業食堂／車站餐飲",
-            "dish": "熱食、烏龍麵或簡餐，以元旦現場營業為準"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "dinner",
-        "time": "18:00 後",
-        "title": "元旦晚餐二選一",
-        "hint": "兩家皆需查2027元旦營業；無法確認則以車站商場營業餐廳替代。",
-        "options": [
-          {
-            "name": "ぶゞ家",
-            "dish": "京都漬物茶泡飯"
-          },
-          {
-            "name": "焼肉食べ放題やる気 四条河原町店",
-            "dish": "日式燒肉吃到飽"
-          }
-        ]
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   },
@@ -496,32 +324,79 @@ window.KyotoMealRecommendations20261109=[
     "date": "2027-01-02",
     "slots": [
       {
-        "id": "breakfast",
-        "time": "08:00–09:00",
-        "title": "京都退房前早餐",
-        "hint": "順路吃完再往大阪移動。",
-        "options": [
-          {
-            "name": "進進堂 三條河原町店",
-            "dish": "經典洋食／麵包早餐"
-          }
-        ]
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       },
       {
-        "id": "lunch",
-        "time": "11:30–13:00",
-        "title": "京都最後午餐（如尚未移動）",
-        "hint": "兩家均在京都站周邊；若早已移動大阪，則跳過。",
-        "options": [
-          {
-            "name": "新福菜館 本店",
-            "dish": "黑色醬油拉麵與炒飯"
-          },
-          {
-            "name": "燒烤Capital東洋亭 PORTA店",
-            "dish": "傳統漢堡排洋食"
-          }
-        ]
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      }
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "slots": [
+      {
+        "id": "fresh-breakfast",
+        "time": "08:00",
+        "title": "早餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-lunch",
+        "time": "12:00",
+        "title": "午餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-tea",
+        "time": "15:00",
+        "title": "下午茶",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-dinner",
+        "time": "18:00",
+        "title": "晚餐",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
+      },
+      {
+        "id": "fresh-late",
+        "time": "21:00",
+        "title": "宵夜",
+        "hint": "時間暫定，可依當日行程調整。",
+        "options": []
       }
     ]
   }

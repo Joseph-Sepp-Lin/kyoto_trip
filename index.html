@@ -37,7 +37,7 @@ main{padding:24px 0 72px}.section{margin-top:38px;scroll-margin-top:118px}.sect-
 .sync-section h3{margin:0;font-size:19px}.sync-section p{margin:0}.sync-status{padding:12px 14px;background:#fff;border:2px dashed var(--ink);border-radius:17px;font-weight:800;font-size:13px}
 .sync-config{display:grid;gap:10px}.sync-config textarea{min-height:128px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
 .sync-steps{margin:0;padding-left:23px;font-size:13px;color:var(--sub)}.sync-steps li{margin:6px 0}.sync-code{padding:13px;border:2px dashed var(--ink);border-radius:16px;background:var(--paper);font-size:11px;white-space:pre;overflow-x:auto}
-.sync-footnote{font-size:12px;color:var(--sub)}.cloud-locked [data-editflight],.cloud-locked [data-editstay],.cloud-locked #dayPanel [data-editsource]{opacity:.48;pointer-events:none;cursor:not-allowed}
+.sync-footnote{font-size:12px;color:var(--sub)}.cloud-locked [data-editflight],.cloud-locked [data-editstay],.cloud-locked [data-editinsurance],.cloud-locked #dayPanel [data-editsource]{opacity:.48;pointer-events:none;cursor:not-allowed}
 
 @media(max-width:480px){.cloud-strip{align-items:flex-start}.sync-section{padding:15px}.top-actions .btn{font-size:11px}}
 
@@ -506,7 +506,7 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
  </details>
 </section>
 <div id="during-trip" class="journey-phase-heading"><span class="phase-no">02 / ON THE JOURNEY</span><h2>旅行中</h2></div>
-<section id="itinerary" class="section"><div class="sect-head"><div><p class="eyebrow">01 / EVERYDAY</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-calendar"></use></svg> 每日散策</h2><p class="description">景點、餐廳、交通住宿整合為一條時間軸，分成三色區塊。只有交通與住宿同步 Firebase；景點花費、票務與餐廳選擇儲存在本機。</p></div><div class="flex curated-entry-actions"><button class="btn sky" id="previewCuratedItinerary" type="button" hidden style="display:none">舊版推薦行程（已停用）</button><button class="btn primary" id="addEvent">＋ 自訂活動</button></div></div><details class="session-drawer" id="itineraryDrawer" data-session="itinerary">
+<section id="itinerary" class="section"><div class="sect-head"><div><p class="eyebrow">01 / EVERYDAY</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-calendar"></use></svg> 每日散策</h2><p class="description">景點、餐廳、交通住宿整合為一條時間軸，分成三色區塊。只有交通、住宿與保險同步 Firebase；景點花費、票務與餐廳選擇儲存在本機。</p></div><div class="flex curated-entry-actions"><button class="btn sky" id="previewCuratedItinerary" type="button" hidden style="display:none">舊版推薦行程（已停用）</button><button class="btn primary" id="addEvent">＋ 自訂活動</button></div></div><details class="session-drawer" id="itineraryDrawer" data-session="itinerary">
  <summary class="session-toggle"><span class="session-toggle-icon" aria-hidden="true">🗓️</span><span class="session-summary-text"><strong>每日完整時間軸</strong><small>靈感抽屜＋要吃什麼＋交通住宿，三色查看</small></span><span class="session-cta"><span class="session-cta-label">展開查閱</span><span class="session-chevron" aria-hidden="true">⌄</span></span></summary>
  <div class="session-inner">
  <details class="spending-fold"><summary>🎍 歲末年始・年貨文化與參拜提醒 <span class="subtle">12/29–1/1／展開看重點</span></summary>
@@ -585,7 +585,7 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
  </details>
 </section>
 <section id="travel-logistics" class="section">
- <div class="sect-head"><div><p class="eyebrow">05 / TRAVEL ESSENTIALS</p><h2><svg class="ui-line ink-blue" aria-hidden="true"><use href="#u-train"></use></svg> 交通與住宿</h2><p class="description">這裡負責編輯航班、城際車次、住宿與每日車資；航班、城際交通與飯店入住退房會自動顯示在每日散策的同一時間軸。</p></div></div>
+ <div class="sect-head"><div><p class="eyebrow">05 / TRAVEL ESSENTIALS</p><h2><svg class="ui-line ink-blue" aria-hidden="true"><use href="#u-train"></use></svg> 交通與住宿</h2><p class="description">這裡負責編輯航班、城際車次、住宿、每日車資與旅遊保險；航班、城際交通與飯店入住退房會自動顯示在每日散策的同一時間軸。</p></div></div>
  <details class="logistics-drawer" id="logisticsDrawer">
  <summary class="logistics-toggle">
   <span class="logistics-toggle-icon"><svg class="ui-line ink-blue" aria-hidden="true"><use href="#u-train"></use></svg></span>
@@ -614,11 +614,12 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
    <summary class="logistics-part-toggle"><span><svg class="ui-line ink-blue" aria-hidden="true"><use href="#u-bed"></use></svg> 住宿｜京都與大阪</span><small>飯店、入住退房、訂房資訊</small></summary>
    <div id="stays" class="logistics-body"><p class="description">京都、大阪兩段住宿；時間與花費會連動行程及旅費。</p><div class="stay-grid" id="stayCards"></div></div>
   </details>
+  <details class="logistics-part" id="insurancePanel"><summary class="logistics-part-toggle"><span>🛡️ 保險｜旅平險與不便險</span><small>保單與實際保費</small></summary><div id="insurance" class="logistics-body"><p class="description">保費自動計入旅費小帳本；保單資料僅在私人同步中保存。</p><div id="insuranceCard"></div></div></details>
  </div>
  </details>
 </section>
 <div id="after-trip" class="journey-phase-heading"><span class="phase-no">03 / AFTER THE JOURNEY</span><h2>旅行後</h2></div>
-<section id="budget" class="section"><div class="sect-head"><div><p class="eyebrow">06 / TRAVEL EXPENSES</p><h2><svg class="ui-line ink-blue" aria-hidden="true"><use href="#u-money"></use></svg> 旅費小帳本</h2><p class="description">由機票、住宿、交通、每日行程、餐飲及購物自動彙整。只有「其他」在此直接輸入調整；僅填台幣就直接計入；僅填日幣則依匯率換算；雙幣都有則採台幣實際紀錄，日幣僅供參考。</p></div></div>
+<section id="budget" class="section"><div class="sect-head"><div><p class="eyebrow">06 / TRAVEL EXPENSES</p><h2><svg class="ui-line ink-blue" aria-hidden="true"><use href="#u-money"></use></svg> 旅費小帳本</h2><p class="description">由機票、住宿、保險、交通、每日行程、餐飲及購物自動彙整。只有「其他」在此直接輸入調整；僅填台幣就直接計入；僅填日幣則依匯率換算；雙幣都有則採台幣實際紀錄，日幣僅供參考。</p></div></div>
 <details class="session-drawer" id="budgetDrawer" data-session="budget">
  <summary class="session-toggle"><span class="session-toggle-icon" aria-hidden="true">💴</span><span class="session-summary-text"><strong>旅費統計與匯率</strong><small>自動彙總交通、餐飲、購物及其他費用</small></span><span class="session-cta"><span class="session-cta-label">展開查閱</span><span class="session-chevron" aria-hidden="true">⌄</span></span></summary>
  <div class="session-inner">
@@ -641,7 +642,7 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
  </details>
 </section>
 <details class="folded-tools" id="accountSettings"><summary class="folded-tools-title">⚙ 個人設定・Google 同步與資料備份 <span class="subtle">點選展開</span></summary><div class="folded-tools-content">
-<details class="settings-subdrawer" id="syncDrawer"><summary class="settings-subtoggle">☁ 雲端同步與 Google 帳號 <span aria-hidden="true">⌄</span></summary><div class="settings-subinner"><section id="sync" class="section"><div class="sect-head"><div><p class="eyebrow">09 / ACROSS YOUR DEVICES</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-cloud"></use></svg> 雲端同步工作室</h2><p class="description">GitHub Pages 保存公開規劃；Firebase 僅同步航班、城際與每日市內交通、飯店住宿。餐廳、票務、購物、待辦及個人調整只儲存在目前瀏覽器，跨裝置請匯出／匯入 JSON。</p></div></div>
+<details class="settings-subdrawer" id="syncDrawer"><summary class="settings-subtoggle">☁ 雲端同步與 Google 帳號 <span aria-hidden="true">⌄</span></summary><div class="settings-subinner"><section id="sync" class="section"><div class="sect-head"><div><p class="eyebrow">09 / ACROSS YOUR DEVICES</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-cloud"></use></svg> 雲端同步工作室</h2><p class="description">GitHub Pages 保存公開規劃；Firebase 僅同步航班、城際與每日市內交通、飯店住宿及保險。餐廳、票務、購物、待辦及個人調整只儲存在目前瀏覽器，跨裝置請匯出／匯入 JSON。</p></div></div>
 <div class="card sync-section">
  <div class="sync-status" id="cloudStatus" role="status" aria-live="polite">等待 Firebase 設定…</div>
  <div class="flex"><button id="cloudRetry" class="btn sun" type="button" hidden>↻ 重新同步</button></div>
@@ -764,7 +765,7 @@ const publicLocalKey=namespace+'-local-nontransport-v1';
 const legacyBackupKey=namespace+'-firebase-before-split-v1';
 const cloudSchema='transport-stays-v1';
 let publicLocalExists=false;
-function pickNonTransport(data){const p=clone(data);delete p.flights;delete p.stays;delete p.intercity;(p.days||[]).forEach(d=>{delete d.cityTransitLines;delete d.transfers;delete d.cityTransit});return p}
+function pickNonTransport(data){const p=clone(data);delete p.flights;delete p.stays;delete p.intercity;if(firebaseConfigured)delete p.insurance;(p.days||[]).forEach(d=>{delete d.cityTransitLines;delete d.transfers;delete d.cityTransit});return p}
 function storePublicLocal(){
  if(!canStore)return false;
  try{localStorage.setItem(publicLocalKey,JSON.stringify(pickNonTransport(state)));publicLocalExists=true;return true}catch{return false}
@@ -774,6 +775,8 @@ function readPublicLocal(){try{const p=JSON.parse(localStorage.getItem(publicLoc
 const storedPublic=readPublicLocal();
 if(storedPublic){state={...state,...storedPublic,flights:state.flights,stays:state.stays,intercity:state.intercity};publicLocalExists=true}
 if(!Array.isArray(state.activityExpenses))state.activityExpenses=[];
+const insuranceSeed=()=>({company:'',policy:'',period:'',jpy:'',twd:'',note:''});
+function insuranceRecord(){return state.insurance&&typeof state.insurance==='object'&&!Array.isArray(state.insurance)?state.insurance:insuranceSeed()}
 
 
 /* Backward-compatible migration: append Jan 4 without touching the previous ten days. */
@@ -919,6 +922,7 @@ const currencySummary=x=>{const v=normalizedCost(x);return v.twd!==null?(money(v
 const ledgerRecords=()=>{
  const out=[{category:'機票',item:fareRecord()}];
  state.stays.forEach(x=>out.push({category:'住宿',item:x}));
+  out.push({category:'保險',item:insuranceRecord()});
  state.intercity.forEach(x=>out.push({category:'城際交通',item:x}));
  state.days.forEach(d=>{
   d.events.forEach(x=>out.push({category:'活動／門票',item:x}));
@@ -1171,7 +1175,7 @@ function renderDay(){
  const day=state.days[currentDay],plan=publicPlanFor(day.date)||{title:day.title,summary:day.note||'',events:[]},meals=mealPlanFor(day.date);
  const rows=[];
  (plan.events||[]).forEach((e,i)=>rows.push({at:timeSort(e.time),order:10+i,html:renderPublicTripRow(e,day,i)}));
- (meals?.slots||[]).forEach((m,i)=>rows.push({at:timeSort(m.time),order:30+i,html:renderMealCard(day.date,m)}));
+ (meals?.slots||[]).forEach((m,i)=>{if(mealOptionList(day.date,m).length)rows.push({at:timeSort(m.time),order:30+i,html:renderMealCard(day.date,m)})});
  if(privateDataVisible()){
   synchronizedItems(day.date).forEach((e,i)=>{
    if(e.sourceKind==='flight'&&!hasText(state.flights[e.sourceIndex]?.number)&&!hasClock(e.time))return;
@@ -1184,7 +1188,7 @@ function renderDay(){
  const hotel=privateDataVisible()?state.stays.find(s=>{const d=getStayDates(s);return !!(s.name&&d.start&&d.end&&day.date>=d.start&&day.date<d.end)}):null;
  const stayBanner=hotel?`<div class="trip-day-stay"><span>🏨 <strong>今晚住宿：${esc(hotel.name)}</strong><small>${esc(hotel.station||hotel.address||'住宿地址可在交通住宿資料中編輯')}</small></span><a href="${attr(maps(hotel.address||hotel.name+' 京都'))}" target="_blank" rel="noopener noreferrer">查看位置 ↗</a></div>`:'';
  const signInHint=firebaseConfigured&&!privateDataVisible()?'<div class="trip-readonly">🔒 航班、城際交通及住宿須登入 Google 才會出現。靈感、餐廳選擇及費用可直接編輯，儲存於這台裝置。</div>':'';
- $('dayPanel').innerHTML=`<div class="day-heading trip-merged-heading"><div><div class="flex"><span class="chip yellow">DAY ${String(currentDay+1).padStart(2,'0')}</span><span class="subtle">${esc(day.date)}（週${esc(DATES[currentDay][2])}）</span><span class="chip green">單一整合行程</span></div><h3>${esc(plan.title)}</h3><p class="description">${esc(plan.summary||'今天可以自由安排散步與用餐。')}</p></div></div>${signInHint}<div class="trip-legend" aria-label="行程分類"><span class="legend-idea">🌸 靈感抽屜</span><span class="legend-meal">🍽 要吃什麼</span><span class="legend-transport">🚆 交通住宿</span></div>${stayBanner}${rows.length?`<div class="timeline unified-timeline">${rows.map(x=>x.html).join('')}</div>`:'<div class="public-empty">今天暫時不排景點與餐廳；交通或飯店資訊一旦填寫便會顯示在此。</div>'}<p class="public-itinerary-foot">時間、營業日與跨年活動需以2026–2027官方公告為準；靈感、選餐及費用編輯存於這台裝置，須匯出 JSON 備份才能帶到另一台設備；只有交通與住宿經 Firebase 同步。</p>`;
+ $('dayPanel').innerHTML=`<div class="day-heading trip-merged-heading"><div><div class="flex"><span class="chip yellow">DAY ${String(currentDay+1).padStart(2,'0')}</span><span class="subtle">${esc(day.date)}（週${esc(DATES[currentDay][2])}）</span><span class="chip green">單一整合行程</span></div><h3>${esc(plan.title)}</h3><p class="description">${esc(plan.summary||'今天可以自由安排散步與用餐。')}</p></div></div>${signInHint}<div class="trip-legend" aria-label="行程分類"><span class="legend-idea">🌸 靈感抽屜</span><span class="legend-meal">🍽 要吃什麼</span><span class="legend-transport">🚆 交通住宿</span></div>${stayBanner}${rows.length?`<div class="timeline unified-timeline">${rows.map(x=>x.html).join('')}</div>`:'<div class="public-empty">今天暫時不排景點與餐廳；交通或飯店資訊一旦填寫便會顯示在此。</div>'}<p class="public-itinerary-foot">時間、營業日與跨年活動需以2026–2027官方公告為準；靈感、選餐及費用編輯存於這台裝置，須匯出 JSON 備份才能帶到另一台設備；只有交通、住宿與保險經 Firebase 同步。</p>`;
 }
 
 function clearOldFirebaseItinerary(){
@@ -1449,9 +1453,14 @@ function editCityTransfer(key){
 function renderStays(){
  $('stayCards').innerHTML=state.stays.map((s,i)=>{const d=getStayDates(s),h=evaluateCard('stay',s);return `<div class="card travel-card ${completenessClass(h)}"><div class="travel-top"><div><div class="eyebrow">${i===0?'STAY IN KYOTO':'STAY IN OSAKA'}</div><h3>${uiIcon("bed")} ${esc(s.city)}</h3>${completenessTag(h)}<div class="stay-tag">${esc(d.start&&d.end?d.start+' → '+d.end:s.dates||'住宿日期待補')}</div></div><button class="btn small ${i?'sky':'mint'}" data-editstay="${i}" type="button">✎ 編輯</button></div><div class="stay-name">${esc(s.name||'飯店名稱待補')}</div><div class="booking-details"><div class="row-kv"><span>最近車站</span><span>${esc(s.station||'待補')}</span></div><div class="row-kv"><span>飯店地址</span><span>${esc(s.address||'待補')}</span></div><div class="row-kv"><span>入住／退房</span><span>${esc((s.checkin||'待補')+' / '+(s.checkout||'待補'))}</span></div><div class="row-kv"><span>住宿費用</span><span>${esc(currencySummary(s))}</span></div></div>${missingSummary(h)}${s.note?`<p class="description">💌 ${esc(s.note)}</p>`:''}<div class="flex" style="margin-top:13px">${s.address?`<a class="btn small sun" href="${attr(maps(s.address))}" target="_blank" rel="noopener noreferrer">打開地圖 ↗</a>`:''}${urlSafe(s.url)?`<a class="btn small" href="${attr(urlSafe(s.url))}" target="_blank" rel="noopener noreferrer">訂房連結 ↗</a>`:''}</div></div>`}).join('')
 }
+function renderInsurance(){
+ const x=insuranceRecord(),visible=privateDataVisible();
+ $('insuranceCard').innerHTML=visible?`<div class="card travel-card"><div class="travel-top"><div><div class="eyebrow">TRAVEL INSURANCE</div><h3>🛡️ ${esc(x.company||'旅遊保險')}</h3></div><button class="btn small sky" type="button" data-editinsurance>✎ 編輯</button></div><div class="booking-details"><div class="row-kv"><span>保障期間</span><span>${esc(x.period||'待填')}</span></div><div class="row-kv"><span>保單編號</span><span>${esc(x.policy||'未填')}</span></div><div class="row-kv"><span>保險費用</span><span>${esc(currencySummary(x))}</span></div></div>${x.note?`<p class="description">${esc(x.note)}</p>`:''}</div>`:'<p class="description">登入 Google 後即可查看與編輯私人保險資料。</p>';
+ const p=$('logisticsProgress');p.textContent=p.textContent.replace(/ · 保險[^·]*/g,'')+' · 保險'+(visible&&anyCurrencyFilled(x)?'已填':'待填');
+}
 function renderTodos(){const done=state.todos.filter(t=>t.done).length,total=state.todos.length,percentage=total?Math.round(done/total*100):0;$('todoProgressLabel').textContent=`${done} / ${total} 完成`;$('todoProgressFill').style.width=percentage+'%';$('todoBar').setAttribute('aria-valuenow',percentage);$('todoList').innerHTML=state.todos.length?state.todos.map(t=>`<div class="todo ${t.done?'done':''}"><input type="checkbox" id="todo-${attr(t.id)}" data-todocheck="${attr(t.id)}" ${t.done?'checked':''}><label for="todo-${attr(t.id)}" class="todo-txt"><strong>${esc(t.text)}</strong></label><button class="link-btn" type="button" data-todoedit="${attr(t.id)}" aria-label="編輯待辦 ${attr(t.text)}">編輯</button><button class="link-btn" type="button" data-tododel="${attr(t.id)}" aria-label="刪除待辦 ${attr(t.text)}">刪除</button></div>`).join(''):`<div class="empty">沒有待辦啦，新增一項吧。</div>`}
 function renderBudget(){
- const keys=['機票','住宿','城際交通','活動／門票','市內交通','餐飲','購物','其他'];
+ const keys=['機票','住宿','保險','城際交通','活動／門票','市內交通','餐飲','購物','其他'];
  const rows=new Map(keys.map(k=>[k,{jpy:0,twd:0,converted:0,missingRate:0,missingAmount:0}]));
  for(const {category,item,factor=1} of ledgerRecords()){
   if(!rows.has(category))rows.set(category,{jpy:0,twd:0,converted:0,missingRate:0,missingAmount:0});
@@ -1470,7 +1479,7 @@ function renderBudget(){
  $('fxManualRate').value=state.fxManualRate??'';
  $('otherJPY').value=state.otherJPY??'';
  $('otherTWD').value=state.otherTWD??'';
- const links={機票:'#flights',住宿:'#stays',城際交通:'#intercity','活動／門票':'#itinerary',市內交通:'#city-transit',餐飲:'#restaurants',購物:'#shopping',其他:'#budget'};
+ const links={機票:'#flights',住宿:'#stays',保險:'#insurance',城際交通:'#intercity','活動／門票':'#itinerary',市內交通:'#city-transit',餐飲:'#restaurants',購物:'#shopping',其他:'#budget'};
  $('budgetRows').innerHTML=keys.map(k=>{const x=rows.get(k);return `<tr class="linked-expense"><td><a class="ledger-category" href="${links[k]}">${esc(k)} ↗</a>${x.missingRate?`<small class="expense-source">待匯率</small>`:''}</td><td class="numeric-cell">¥${x.jpy.toLocaleString('zh-TW',{maximumFractionDigits:2})}</td><td class="numeric-cell">${money(x.twd)}</td><td class="numeric-cell"><strong>${x.missingRate?'部分 '+money(x.converted):money(x.converted)}</strong></td></tr>`}).join('');
 }
 function renderMissing(){let arr=[];
@@ -1483,7 +1492,7 @@ function renderMissing(){let arr=[];
  if(!state.days.some(d=>d.events.some(x=>x.title.includes('交響')))&&!(window.KyotoPublicItinerary20261108||[]).some(d=>d.events.some(x=>x.title.includes('交響'))))arr.push(['🎻','年末第九交響曲','評估 12/25 晚間班機能否銜接音樂會','#ideas']);
  if(!state.todos.some(t=>t.text.includes('預約')&&t.done))arr.push(['🔔','跨年活動預約','檢查知恩院除夜鐘的開放預約資訊','#todos']);
  if(!anyCurrencyFilled(fareRecord())||state.stays.some(s=>!anyCurrencyFilled(s)))arr.push(['💰','機票與住宿費用待補','在航班或飯店卡片填入日圓或台幣其中一種金額，費用會自動納入旅費紀錄','#travel-logistics']);
- let sparse=state.days.filter(d=>d.events.length===0&&synchronizedItems(d.date).length===0&&!(publicPlanFor(d.date)?.events.length)&&!(mealPlanFor(d.date)?.slots.length)).length;
+ let sparse=state.days.filter(d=>d.events.length===0&&synchronizedItems(d.date).length===0&&!(publicPlanFor(d.date)?.events.length)&&!(mealPlanFor(d.date)?.slots.some(m=>mealOptionList(d.date,m).length))).length;
  if(sparse)arr.push(['📅','未排定的日期',`還有 ${sparse} 天沒有任何活動，之後可以慢慢添加`,'#itinerary']);
  $('missingCount').textContent=`待補 ${arr.length} 項`;
  $('missingList').innerHTML=arr.length?arr.map(x=>`<a class="missing-item" href="${x[3]}" style="text-decoration:none"><span class="missing-i">${x[0]}</span><div><strong>${esc(x[1])} ↗</strong><p>${esc(x[2])}</p></div></a>`).join(''):`<div class="empty">主要待補資料已完成！其他細節依喜好慢慢增加就好 🌷</div>`;
@@ -1738,7 +1747,7 @@ $('geoOpenRoute').addEventListener('click',()=>{
  if(!w)toast('請允許開啟 Google Maps 的新分頁');
 });
 
-function rerender(){renderOverview();renderFlights();renderIntercity();renderCityTransit();renderDay();renderIdeas();renderRestaurants();if($('mapDrawer')?.open)refreshGeoOverview();renderShoppingChecklist();renderStays();renderPurchases();renderTodos();renderBudget();renderMissing();$('freeNotes').value=state.notes||''}
+function rerender(){renderOverview();renderFlights();renderIntercity();renderCityTransit();renderDay();renderIdeas();renderRestaurants();if($('mapDrawer')?.open)refreshGeoOverview();renderShoppingChecklist();renderStays();renderInsurance();renderPurchases();renderTodos();renderBudget();renderMissing();$('freeNotes').value=state.notes||''}
 const inputField=(key,label,value='',type='text',extra='')=>`<label class="field-label">${esc(label)}<input class="field" name="${attr(key)}" type="${type}" value="${attr(value)}" ${extra}></label>`;
 const textareaField=(key,label,value='')=>`<label class="field-label">${esc(label)}<textarea class="field" name="${attr(key)}" rows="3">${esc(value)}</textarea></label>`;
 const selectField=(key,label,options,value)=>`<label class="field-label">${esc(label)}<select class="field" name="${attr(key)}">${options.map(o=>`<option value="${attr(o)}" ${o===value?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
@@ -1755,6 +1764,10 @@ function editFlight(i){
    if(o.date&&o.arriveDate&&o.arriveDate<o.date){alert('抵達日期不能早於起飛日期');return false}
    Object.assign(f,o);if(i===0){if(!saveMoney(f,o))return false;state.flights[1].price=''}return true
  });
+}
+function editInsurance(){
+ if(!privateDataVisible())return;
+ const x=insuranceRecord();openModal('🛡️ 編輯旅遊保險',`${inputField('company','保險公司',x.company)}${inputField('period','保障期間（選填）',x.period)}${inputField('policy','保單編號（選填）',x.policy)}${currencyInputs(x)}${textareaField('note','備註／緊急聯絡資訊（選填）',x.note)}`,o=>{const next={...x};if(!saveMoney(next,o))return false;Object.assign(next,{company:o.company,period:o.period,policy:o.policy,note:o.note});state.insurance=next;return true});
 }
 function editStay(i){
  const s=state.stays[i],dates=getStayDates(s);
@@ -1857,7 +1870,7 @@ function exportJSON(){download(JSON.stringify({app:'kyoto-winter-journal',versio
 function exportHTML(){
  // 重要：不可直接發布目前 DOM；其中已有私人航班、住宿、筆記內容。
  const safeDOM=document.documentElement.cloneNode(true);
- for(const id of ['overview','flightCards','cityTransitCards','dayTabs','dayPanel','ideaFilters','ideaGrid','stayCards','restaurantFilters','restaurantCards','shoppingChecklist','diningList','shoppingList','todoList','budgetRows','missingList','editorForm']){
+ for(const id of ['overview','flightCards','cityTransitCards','dayTabs','dayPanel','ideaFilters','ideaGrid','stayCards','insuranceCard','restaurantFilters','restaurantCards','shoppingChecklist','diningList','shoppingList','todoList','budgetRows','missingList','editorForm']){
    const el=safeDOM.querySelector('#'+id);if(el)el.replaceChildren();
  }
  for(const id of ['cloudAccount','cloudTopText','cloudTopDetail','cloudStatus','toast','modalTitle']){
@@ -1888,6 +1901,7 @@ $('resetBtn').addEventListener('click',()=>{if(!confirm('將所有行程、待�
 $('dayTabs').addEventListener('click',ev=>{const el=ev.target.closest('[data-day]');if(el)switchDay(Number(el.dataset.day))});$('prevDay').addEventListener('click',()=>switchDay(currentDay-1));$('nextDay').addEventListener('click',()=>switchDay(currentDay+1));$('addEvent').addEventListener('click',()=>editEvent());
 $('dayPanel').addEventListener('click',ev=>{if(ev.target.closest('#editDay'))return editDay();if(ev.target.closest('#emptyAdd'))return editEvent();const edit=ev.target.closest('[data-editevent]');if(edit)return editEvent(edit.dataset.editevent);const del=ev.target.closest('[data-delevent]');if(del&&confirm('確定刪除這筆行程？')){const day=state.days[currentDay];day.events=day.events.filter(x=>x.id!==del.dataset.delevent);save();renderDay();renderIdeas();toast('已移除行程')}});
 $('flightCards').addEventListener('click',ev=>{const b=ev.target.closest('[data-editflight]');if(b)editFlight(Number(b.dataset.editflight))});$('stayCards').addEventListener('click',ev=>{const b=ev.target.closest('[data-editstay]');if(b)editStay(Number(b.dataset.editstay))});
+$('insuranceCard').addEventListener('click',ev=>{if(ev.target.closest('[data-editinsurance]'))editInsurance()});
 $('cityTransitCards').addEventListener('click',ev=>{
  const add=ev.target.closest('[data-transit-add]');if(add)return editTransitLine(Number(add.dataset.transitAdd),null,'+');
  const sub=ev.target.closest('[data-transit-sub]');if(sub)return editTransitLine(Number(sub.dataset.transitSub),null,'-');
@@ -1944,7 +1958,7 @@ window.addEventListener('hashchange',()=>revealSectionForHash(location.hash,true
 // Firebase 模組介面：一般功能維持單檔離線瀏覽，連上 Firebase 才同步。
 /* Firebase receives only logistics: no meals, expenses, inspiration, tickets, or general notes. */
 function cloudReadOnly(){
- return {schema:cloudSchema,flights:clone(state.flights),stays:clone(state.stays),intercity:clone(state.intercity),dailyTransit:state.days.map(d=>({date:d.date,cityTransitLines:clone(d.cityTransitLines||[]),transfers:clone(d.transfers||{}),cityTransit:clone(d.cityTransit||{})}))};
+ return {schema:cloudSchema,flights:clone(state.flights),stays:clone(state.stays),insurance:clone(insuranceRecord()),intercity:clone(state.intercity),dailyTransit:state.days.map(d=>({date:d.date,cityTransitLines:clone(d.cityTransitLines||[]),transfers:clone(d.transfers||{}),cityTransit:clone(d.cityTransit||{})}))};
 }
 function cloudValidPayload(data){
  return verifyData(data)||!!(data&&data.schema===cloudSchema&&Array.isArray(data.flights)&&Array.isArray(data.stays)&&Array.isArray(data.intercity));
@@ -1984,6 +1998,7 @@ function cloudApplyPayload(data){
  }
  state.flights=clone(data.flights);
  state.stays=clone(data.stays);
+ state.insurance=data.insurance&&typeof data.insurance==='object'&&!Array.isArray(data.insurance)?clone(data.insurance):insuranceSeed();
  state.intercity=clone(data.intercity||intercitySeed());
  migrateTripCalendar();ensureIntercityData();
  const syncedTransit=oldFull?data.days.map(d=>({date:d.date,cityTransitLines:d.cityTransitLines,transfers:d.transfers,cityTransit:d.cityTransit})):data.dailyTransit;
@@ -1996,7 +2011,7 @@ function cloudApplyPayload(data){
 }
 
 function clearTransportDisplay(){
- state.flights=clone(seedData.flights);state.stays=clone(seedData.stays);
+ state.flights=clone(seedData.flights);state.stays=clone(seedData.stays);state.insurance=insuranceSeed();
  state.intercity=intercitySeed();state.days.forEach(d=>{d.cityTransitLines=[];d.transfers={};d.cityTransit={}});rerender();
 }
 window.KyotoPlanner={
@@ -2074,7 +2089,7 @@ if(config&&UI){
   if(!force&&signature===lastQueuedSignature)return;
   lastQueuedSignature=signature;dirty=true;changeCounter++;cache();
   UI.noteStatus('● 交通住宿待同步');
-  setStatus('☁ 等待交通住宿同步','靈感、餐廳與旅費不會上傳','');retry.hidden=false;
+  setStatus('☁ 等待交通住宿同步','靈感、餐廳與其他旅費不會上傳','');retry.hidden=false;
   schedule();
  }
  function adopt(remote){
@@ -2184,12 +2199,12 @@ if(config&&UI){
    if(!uid){
     UI.resetTransport();UI.setLock(true);
     setStatus('🔒 交通住宿未登入','靈感、餐廳與費用仍可在本機編輯');
-    account.textContent='未登入；只有交通與住宿需要 Google 帳號';
+    account.textContent='未登入；只有交通、住宿與保險需要 Google 帳號';
     login.hidden=false;login.disabled=false;logout.hidden=true;retry.hidden=true;
     UI.noteStatus('● 一般資料本機編輯');return;
    }
    login.hidden=true;logout.hidden=false;UI.setLock(false);
-   account.textContent='目前登入：'+(user.email||'Google 帳號')+'｜僅交通住宿存於 Firebase';
+   account.textContent='目前登入：'+(user.email||'Google 帳號')+'｜僅交通、住宿與保險存於 Firebase';
    setStatus('☁ 讀取交通住宿…','本機行程與餐廳不會被雲端覆蓋');
    const cached=readCache(uid);
    if(cached&&UI.cloudValid(cached.payload)){
