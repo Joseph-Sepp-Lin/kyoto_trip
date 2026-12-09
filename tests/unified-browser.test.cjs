@@ -294,6 +294,22 @@ async function main(){
         await following.click({timeout:6000});
         await ext.waitForTimeout(2000);
         console.log('SAGANO_SEAT_SCREEN '+JSON.stringify(await stationUI())+' END_SEAT_SCREEN');
+        await ext.getByRole('button',{name:'5号車',exact:true}).click({timeout:5500});
+        await ext.waitForTimeout(950);
+        console.log('SAGANO_CAR5_SEATS '+JSON.stringify({
+         url:ext.url(),text:(await ext.locator('body').innerText()).slice(-5600),
+         buttons:await ext.locator('button').evaluateAll(nodes=>nodes.map(n=>({
+          text:n.innerText.slice(0,60),disabled:n.disabled,attrTitle:n.getAttribute('title'),
+          aria:n.getAttribute('aria-label'),cls:n.className,
+          html:n.outerHTML.slice(0,380)
+         })).slice(0,180)),
+         candidates:await ext.evaluate(()=>[...document.querySelectorAll('button,[role="button"],[data-seat]')].filter(n=>/^[0-9]{1,2}[A-D]$|^[A-D][0-9]{1,2}$/.test((n.innerText||'').trim())||/seat/i.test(n.className||'')).slice(0,125).map(n=>({
+          text:(n.innerText||'').slice(0,40),disabled:n.disabled,cls:String(n.className||'').slice(0,180),
+          title:n.title,aria:n.getAttribute('aria-label'),html:n.outerHTML.slice(0,340)
+         }))),
+         issues:[...new Set(netIssues)].slice(-18)
+        })+' END_CAR5_SEATS');
+
        }
       }
 
