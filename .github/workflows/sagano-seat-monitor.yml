@@ -1,0 +1,38 @@
+name: Sagano carriage 5 seat watch
+on:
+  schedule:
+    # UTC 23:17 on Dec 9-25 = 07:17 Taiwan time on Dec 10-26.
+    - cron: '17 23 9-25 12 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/sagano-seat-monitor.cjs'
+      - '.github/workflows/sagano-seat-monitor.yml'
+permissions:
+  contents: read
+jobs:
+  check-seats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restrict monitoring to December 2026
+        id: travel-window
+        shell: bash
+        run: |
+          if [[ "$(date -u +%Y)" == "2026" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Trip completed; no further Sagano checks."
+          fi
+      - name: Install Playwright
+        if: steps.travel-window.outputs.enabled == 'true'
+        run: npm install --no-save playwright@1.56.1
+      - name: Inspect public seat map without booking
+        if: steps.travel-window.outputs.enabled == 'true'
+        run: node scripts/sagano-seat-monitor.cjs
