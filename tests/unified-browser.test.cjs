@@ -185,6 +185,10 @@ async function main(){
   try{
    const ext=await browser.newPage({viewport:{width:1280,height:900}});
    const xhr=[];
+   const netIssues=[];
+   ext.on('requestfailed',req=>{try{netIssues.push(req.url().split('?')[0]+':'+String(req.failure()?.errorText||''))}catch{}});
+   ext.on('response',res=>{if(res.status()>=400)try{netIssues.push(res.status()+':'+new URL(res.url()).pathname)}catch{}});
+
    ext.on('request',req=>{
     if(['xhr','fetch'].includes(req.resourceType())){
      try{const u=new URL(req.url());if(u.hostname.includes('triplabo.jp'))xhr.push(req.method()+' '+u.pathname)}catch{}
@@ -263,9 +267,22 @@ async function main(){
       await ext.getByRole('button',{name:'トロッコ嵐山',exact:true}).click({timeout:5500});
       await ext.waitForTimeout(300);
       console.log('SAGANO_STATION_BOTH '+JSON.stringify(await stationUI())+' END_BOTH');
-      await ext.getByRole('button',{name:'次へ',exact:true}).click({timeout:7000});
-      await ext.waitForTimeout(1600);
-      console.log('SAGANO_TRAIN_SCREEN '+JSON.stringify(await stationUI())+' END_TRAIN_SCREEN');
+      const nextStation=ext.getByRole('button',{name:'次へ',exact:true});
+      await ext.waitForTimeout(1200);
+      console.log('SAGANO_NEXT_STATION '+JSON.stringify({enabled:await nextStation.isEnabled(),issues:[...new Set(netIssues)].slice(-20)})+' END_NEXT_STATION');
+      if(!await nextStation.isEnabled()){
+       await ext.getByRole('combobox').last().click({timeout:4500});
+       await ext.getByRole('button',{name:'トロッコ嵯峨',exact:true}).click({timeout:4500});
+       await ext.waitForTimeout(1200);
+       console.log('SAGANO_SAGA_ROUTE '+JSON.stringify({enabled:await nextStation.isEnabled(),...(await stationUI())})+' END_SAGA_ROUTE');
+      }
+      if(await nextStation.isEnabled()){
+       await nextStation.click({timeout:7000});
+       await ext.waitForTimeout(1600);
+       console.log('SAGANO_TRAIN_SCREEN '+JSON.stringify(await stationUI())+' END_TRAIN_SCREEN');
+      }else{
+       console.log('SAGANO_STATION_BLOCKED '+JSON.stringify({issues:[...new Set(netIssues)].slice(-30),state:await stationUI()})+' END_STATION_BLOCKED');
+      }
       const trainText=ext.getByText('13:30',{exact:true});
       console.log('SAGANO_1330_COUNT '+await trainText.count());
       if(await trainText.count()){
