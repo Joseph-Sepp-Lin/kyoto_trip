@@ -32,9 +32,18 @@ assert.ok(onTime.events.some(e=>e.title.includes('大原至貴船')&&e.time.incl
 for(const src of ['food-expansion-seeds.js','public-itinerary.js','meal-recommendations.js','unified-controls.js'])
  assert.ok(index.includes('<script src="'+src+'"></script>'),'Script linked: '+src);
 assert.ok(index.includes('function clearOldFirebaseItinerary()'));
-assert.ok(index.includes('window.KyotoCloud.localChange(UI.read())'));
+assert.ok(index.includes('function cloudReadOnly()'));
+assert.ok(index.includes('schema:cloudSchema'));
+assert.ok(index.includes('dailyTransit:state.days.map'));
+assert.ok(index.includes('function storePublicLocal()'));
+assert.ok(index.includes('function cloudApplyPayload(data)'));
+assert.ok(!index.includes('const payload=UI.read()'));
+assert.ok(index.includes('靈感抽屜'));
+assert.ok(index.includes('為什麼推薦'));
+assert.ok(index.includes('data-edit-activity-expense='));
 assert.ok(index.includes('data-editsource='));
 assert.ok(index.includes('data-meal-select='));
+assert.ok(index.includes('🚆 交通住宿'));
 assert.ok(index.includes('state.privateBookings'));
 assert.ok(!index.includes('公開行程由 GitHub 直接更新；私人加排行程'));
 console.log('PASS: JS parses; 11 trip dates; 9 meal days; 50 distinct restaurant candidates; integrated travel; one-time Firebase migration wired');
