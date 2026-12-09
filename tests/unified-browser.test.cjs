@@ -244,6 +244,23 @@ async function main(){
     if(await next.isEnabled()){
      await next.click({timeout:8000});await ext.waitForTimeout(2800);
      console.log('SAGANO_FORM_NEXT '+JSON.stringify({url:ext.url(),...(await snap())})+' END_FORM_NEXT');
+     const stationUI=async()=>({url:ext.url(),tail:(await ext.locator('body').innerText()).slice(-3400),
+      inputs:await ext.locator('input').evaluateAll(nodes=>nodes.map(n=>n.outerHTML.slice(0,600))),
+      buttons:await ext.locator('button').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText,html:n.outerHTML.slice(0,450)})).slice(0,55)),
+      selects:await ext.locator('[role="combobox"],[role="listbox"],[role="option"]').evaluateAll(nodes=>nodes.map(n=>n.outerHTML.slice(0,650)).slice(0,45)),
+      stationHTML:await ext.evaluate(()=>{const n=[...document.querySelectorAll('*')].find(n=>n.textContent?.trim()==='乗車駅を選択してください');return n?.parentElement?.outerHTML.slice(0,1400)||''})
+     });
+     console.log('SAGANO_STATION_INITIAL '+JSON.stringify(await stationUI())+' END_STATION_INITIAL');
+     try{
+      await ext.getByText('乗車駅を選択してください',{exact:true}).first().click({timeout:6500});
+      await ext.waitForTimeout(450);
+      console.log('SAGANO_STATION_DROPDOWN '+JSON.stringify(await stationUI())+' END_STATION_DROPDOWN');
+      const hasKameoka=await ext.getByText('トロッコ亀岡',{exact:true}).count();
+      console.log('SAGANO_KAMEOKA_TEXT_COUNT '+hasKameoka);
+      if(hasKameoka){await ext.getByText('トロッコ亀岡',{exact:true}).last().click({timeout:6500});await ext.waitForTimeout(500);}
+      console.log('SAGANO_AFTER_BOARDING '+JSON.stringify(await stationUI())+' END_AFTER_BOARDING');
+     }catch(stationErr){console.log('SAGANO_STATION_PROBE_FAILED '+String(stationErr.message||stationErr).slice(0,500))}
+
     }
    }catch(stepErr){console.log('SAGANO_SELECT_FAILED '+String(stepErr.message||stepErr).slice(0,1100))}
    await ext.close();
