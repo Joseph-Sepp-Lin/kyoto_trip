@@ -762,7 +762,7 @@ const publicLocalKey=namespace+'-local-nontransport-v1';
 const legacyBackupKey=namespace+'-firebase-before-split-v1';
 const cloudSchema='transport-stays-v1';
 let publicLocalExists=false;
-function pickNonTransport(data){const p=clone(data);delete p.flights;delete p.stays;delete p.intercity;return p}
+function pickNonTransport(data){const p=clone(data);delete p.flights;delete p.stays;delete p.intercity;(p.days||[]).forEach(d=>{delete d.cityTransitLines;delete d.transfers;delete d.cityTransit});return p}
 function storePublicLocal(){
  if(!canStore)return false;
  try{localStorage.setItem(publicLocalKey,JSON.stringify(pickNonTransport(state)));publicLocalExists=true;return true}catch{return false}
@@ -1933,7 +1933,7 @@ window.addEventListener('hashchange',()=>revealSectionForHash(location.hash,true
 // Firebase 模組介面：一般功能維持單檔離線瀏覽，連上 Firebase 才同步。
 /* Firebase receives only logistics: no meals, expenses, inspiration, tickets, or general notes. */
 function cloudReadOnly(){
- return {schema:cloudSchema,flights:clone(state.flights),stays:clone(state.stays),intercity:clone(state.intercity)};
+ return {schema:cloudSchema,flights:clone(state.flights),stays:clone(state.stays),intercity:clone(state.intercity),dailyTransit:state.days.map(d=>({date:d.date,cityTransitLines:clone(d.cityTransitLines||[]),transfers:clone(d.transfers||{}),cityTransit:clone(d.cityTransit||{})}))};
 }
 function cloudValidPayload(data){
  return verifyData(data)||!!(data&&data.schema===cloudSchema&&Array.isArray(data.flights)&&Array.isArray(data.stays)&&Array.isArray(data.intercity));
@@ -1956,12 +1956,15 @@ function cloudApplyPayload(data){
  state.flights=clone(data.flights);
  state.stays=clone(data.stays);
  state.intercity=clone(data.intercity||intercitySeed());
- migrateTripCalendar();ensureIntercityData();rerender();
- return oldFull;
+ migrateTripCalendar();ensureIntercityData();
+ const syncedTransit=oldFull?data.days.map(d=>({date:d.date,cityTransitLines:d.cityTransitLines,transfers:d.transfers,cityTransit:d.cityTransit})):data.dailyTransit;
+ if(Array.isArray(syncedTransit))for(const d of state.days){const t=syncedTransit.find(t=>t?.date===d.date);if(t){d.cityTransitLines=clone(t.cityTransitLines||[]);d.transfers=clone(t.transfers||{});d.cityTransit=clone(t.cityTransit||{})}}
+ migrateCityTransitLines();rerender();
+ return oldFull||!Array.isArray(data.dailyTransit);
 }
 function clearTransportDisplay(){
  state.flights=clone(seedData.flights);state.stays=clone(seedData.stays);
- state.intercity=intercitySeed();rerender();
+ state.intercity=intercitySeed();state.days.forEach(d=>{d.cityTransitLines=[];d.transfers={};d.cityTransit={}});rerender();
 }
 window.KyotoPlanner={
  read:()=>clone(state),
