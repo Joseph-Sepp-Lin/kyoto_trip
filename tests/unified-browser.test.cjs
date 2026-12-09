@@ -139,13 +139,50 @@ async function main(){
   await page.locator('#dayTabs [data-day="1"]').click();
   const reloaded=await page.evaluate(()=>window.KyotoPlanner.read().privateBookings.find(x=>x.title.includes('teamLab')));
   assert.equal(reloaded.twd,'990','Ticket payment persisted after reload');
+  // Legacy Firebase contains full public + transport data. The migration must back it
+  // up before rewriting Firestore to the strictly transport-only schema.
+  const migration=await page.evaluate(()=>{
+   const ui=window.KyotoPlanner,legacy=ui.read();
+   legacy.purchases.push({id:'cloud-historic-gift',kind:'購物',title:'舊版紀念品保留測試',date:'2026-12-27',jpy:'1250',twd:''});
+   legacy.privateBookings.push({id:'cloud-historic-booking',date:'2026-12-28',time:'09:00',title:'歷史活動費',jpy:'2500',twd:'',note:'已付款'});
+   legacy.stays[0].name='PRIVATE-TEST-KYOTO-LODGING';
+   legacy.days[0].cityTransitLines=[{id:'legacy-ride',op:'+',jpy:'330',twd:'',memo:'JR'}];
+   const legacyMoved=ui.cloudApply(legacy);
+   const current=ui.read(),cloud=ui.cloudRead();
+   const publicKey=Object.keys(localStorage).find(k=>k.endsWith('local-nontransport-v1'));
+   const backupKey=Object.keys(localStorage).find(k=>k.includes('firebase-before-split-v1'));
+   const local=JSON.parse(localStorage.getItem(publicKey));
+   const backup=JSON.parse(localStorage.getItem(backupKey));
+   return {
+    legacyMoved,
+    backupHasHistory:backup.purchases.some(x=>x.id==='cloud-historic-gift'),
+    restoredHistory:current.purchases.some(x=>x.id==='cloud-historic-gift'),
+    retainedLocalSouvenir:current.activityExpenses.some(x=>x.title==='teamLab 紀念品'),
+    preservedTravel:cloud.stays[0].name==='PRIVATE-TEST-KYOTO-LODGING',
+    cityTransit:cloud.dailyTransit[0].cityTransitLines.some(x=>x.id==='legacy-ride'),
+    cloudKeys:Object.keys(cloud).sort(),
+    cloudNonTransportLeak:JSON.stringify(cloud).includes('舊版紀念品保留測試'),
+    localTransportLeak:'flights' in local||'stays' in local||'intercity' in local||!!local.days[0].cityTransitLines,
+    legacyBackupButton:!document.getElementById('exportLegacyBackup').hidden
+   };
+  });
+  assert.equal(migration.legacyMoved,true);
+  assert.equal(migration.backupHasHistory,true);
+  assert.equal(migration.restoredHistory,true);
+  assert.equal(migration.retainedLocalSouvenir,true);
+  assert.equal(migration.preservedTravel,true);
+  assert.equal(migration.cityTransit,true);
+  assert.deepEqual(migration.cloudKeys,['dailyTransit','flights','intercity','schema','stays']);
+  assert.equal(migration.cloudNonTransportLeak,false);
+  assert.equal(migration.localTransportLeak,false);
+  assert.equal(migration.legacyBackupButton,true);
   for(const width of [320,375,768]){
    await page.setViewportSize({width,height:820});
    const size=await page.evaluate(()=>document.documentElement.scrollWidth);
    assert.ok(size<=width+2,'No horizontal overflow at '+width+'px: '+size);
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS unified itinerary browser: meal options, travel integration, safe Firebase migration, private teamLab ticket price and TWD-first accounting');
+  console.log('PASS unified itinerary browser: meal/idea/logistics colors, on-site expenses, legacy cloud backup and migration, transport-only Firestore schema');
  }finally{await browser.close();await new Promise(ok=>server.close(ok))}
 }
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1});
