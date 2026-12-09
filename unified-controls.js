@@ -78,7 +78,7 @@ function editPublicTicket(date,index){
  const ticket=existing||{status:event.status==='已購票'?'已購票':'待購票',jpy:'',twd:'',booking:'',url:'',note:''};
  const ticketStatuses=['待購票','考慮中','已預約','已購票','已確認','已付款','已完成'];
  if(ticket.status&&!ticketStatuses.includes(ticket.status))ticketStatuses.push(ticket.status);
- const intro='<p class="trip-subnote">此處是私人門票紀錄，只會保存在登入帳號的 Firebase，不會寫進公開行程。<strong>實際支付費用</strong>才填入金額；尚未購票可先留白。若同時填日幣和台幣，旅費統計只會計入台幣，不會重複計算。</p>';
+ const intro='<p class="trip-subnote">票務、訂位代碼與實際支付費用只存在這台裝置的瀏覽器，不會寫入 Firebase 或公開 GitHub。<strong>實際支付費用</strong>才填入金額；尚未購票可先留白。若同時填日幣和台幣，旅費統計只會計入台幣，不會重複計算。</p>';
  const form=intro+'<p class="strong">'+esc(date+'｜'+event.title)+'</p>'+
   selectField('status','購票／預約狀態',ticketStatuses,ticket.status||'待購票')+
   currencyInputs(ticket)+
