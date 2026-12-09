@@ -506,8 +506,8 @@ html{scroll-padding-top:126px}body{background:#EEF2F0!important;background-image
  </details>
 </section>
 <div id="during-trip" class="journey-phase-heading"><span class="phase-no">02 / ON THE JOURNEY</span><h2>旅行中</h2></div>
-<section id="itinerary" class="section"><div class="sect-head"><div><p class="eyebrow">01 / EVERYDAY</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-calendar"></use></svg> 每日散策</h2><p class="description">景點、當天餐食候選、機票、城際交通、飯店入住退房整合在同一條時間軸；私人訂位與費用仍只儲存在登入帳號下。</p></div><div class="flex curated-entry-actions"><button class="btn sky" id="previewCuratedItinerary" type="button" hidden style="display:none">舊版推薦行程（已停用）</button><button class="btn primary" id="addEvent">＋ 自訂活動</button></div></div><details class="session-drawer" id="itineraryDrawer" data-session="itinerary">
- <summary class="session-toggle"><span class="session-toggle-icon" aria-hidden="true">🗓️</span><span class="session-summary-text"><strong>每日完整時間軸</strong><small>景點＋餐廳候選＋私人交通住宿，一次查看</small></span><span class="session-cta"><span class="session-cta-label">展開查閱</span><span class="session-chevron" aria-hidden="true">⌄</span></span></summary>
+<section id="itinerary" class="section"><div class="sect-head"><div><p class="eyebrow">01 / EVERYDAY</p><h2><svg class="ui-line  ink-blue" aria-hidden="true"><use href="#u-calendar"></use></svg> 每日散策</h2><p class="description">景點、餐廳、交通住宿整合為一條時間軸，分成三色區塊。只有交通與住宿同步 Firebase；景點花費、票務與餐廳選擇儲存在本機。</p></div><div class="flex curated-entry-actions"><button class="btn sky" id="previewCuratedItinerary" type="button" hidden style="display:none">舊版推薦行程（已停用）</button><button class="btn primary" id="addEvent">＋ 自訂活動</button></div></div><details class="session-drawer" id="itineraryDrawer" data-session="itinerary">
+ <summary class="session-toggle"><span class="session-toggle-icon" aria-hidden="true">🗓️</span><span class="session-summary-text"><strong>每日完整時間軸</strong><small>靈感抽屜＋要吃什麼＋交通住宿，三色查看</small></span><span class="session-cta"><span class="session-cta-label">展開查閱</span><span class="session-chevron" aria-hidden="true">⌄</span></span></summary>
  <div class="session-inner">
  <details class="spending-fold"><summary>🎍 歲末年始・年貨文化與參拜提醒 <span class="subtle">12/29–1/1／展開看重點</span></summary>
  <div class="curated-tip">
@@ -1127,7 +1127,7 @@ function renderBookingDetail(items){
  return `<details class="trip-booking"><summary>🧾 本機票券、訂位與費用紀錄（${items.length}）</summary>${items.map(b=>`<p><strong>${esc(b.title)}</strong>　${esc(b.status||'')}</p>${b.booking?`<p>訂單編號：${esc(b.booking)}</p>`:''}${b.note?`<p>${esc(b.note)}</p>`:''}${anyCurrencyFilled(b)?`<p>費用：${esc(currencySummary(b))}</p>`:''}${urlSafe(b.url)?`<p><a href="${attr(urlSafe(b.url))}" target="_blank" rel="noopener noreferrer">票券／訂位連結 ↗</a></p>`:''}`).join('')}</details>`;
 }
 
-/* A stable, private cost/booking record for each public itinerary activity. */
+/* Stable browser-local cost/booking record for each published activity. */
 function publicTicketKey(date,index){return date+'|'+index}
 function publicTicketFor(date,index){
  const event=publicPlanFor(date)?.events?.[index];if(!event)return null;
