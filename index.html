@@ -683,7 +683,7 @@ service cloud.firestore {
 <script id="firebase-config" type="application/json">{"apiKey":"AIzaSyDi2ow_RlMEuNphL4snd6w_QSyKOM75j2E","authDomain":"kyoto-trip-80462.firebaseapp.com","projectId":"kyoto-trip-80462","storageBucket":"kyoto-trip-80462.firebasestorage.app","messagingSenderId":"269850432674","appId":"1:269850432674:web:fc8e91f5824ed621b973fb","measurementId":"G-EXX83XHM83"}</script>
 <script src="food-expansion-seeds.js"></script>
 <script src="public-itinerary.js"></script>
-<script src="meal-recommendations.js"></script>
+<script src="meal-recommendations.js?v=20261210-3"></script>
 <script>
 'use strict';
 // ════════════════════════════════════════════════════════════════
@@ -973,14 +973,20 @@ function ensureTravelWishlists(){
   state.kyotoFoodExpansionVersion='2026-11-food-v1';
  }
  // One-time dining metadata merge; preserve existing notes and local edits.
- if(state.kyotoDiningDetailsVersion!=='2026-12-10-v2'){
+ if(state.kyotoDiningDetailsVersion!=='2026-12-10-v3'){
   const key=s=>String(s||'').normalize('NFKC').replace(/[\s・･（）()]/g,'').toLowerCase();
   for(const seed of (window.KyotoDiningDetails20261210||[])){
    const old=state.restaurants.find(r=>r.id===seed.id||key(r.name)===key(seed.name)||(r.tabelogUrl&&!seed.tabelogSearchOnly&&r.tabelogUrl===seed.tabelogUrl));
-   if(old){for(const f of ['hours','reservationStatus','reservationNote','budget','payment','description','verification'])if(!old[f]&&seed[f])old[f]=seed[f];if(!old.googleUrl)old.googleUrl=seed.googleUrl;if(!old.tabelogUrl||(old.tabelogSearchOnly&&!seed.tabelogSearchOnly)){old.tabelogUrl=seed.tabelogUrl;old.tabelogSearchOnly=seed.tabelogSearchOnly;}if(!old.url)old.url=seed.url;}
+   if(old){
+    const previous=(window.KyotoDiningPrevious20261210||{})[seed.id]||{};
+    for(const f of ['hours','reservationStatus','reservationNote','budget','payment','description','verification','googleUrl','url']){
+     if(seed[f]&&(!old[f]||(Object.prototype.hasOwnProperty.call(previous,f)&&old[f]===previous[f])))old[f]=seed[f];
+    }
+    if(!old.tabelogUrl||(old.tabelogSearchOnly&&!seed.tabelogSearchOnly)||old.tabelogUrl===previous.tabelogUrl){old.tabelogUrl=seed.tabelogUrl;old.tabelogSearchOnly=seed.tabelogSearchOnly;}
+   }
    else state.restaurants.push({...seed});
   }
-  state.kyotoDiningDetailsVersion='2026-12-10-v2';
+  state.kyotoDiningDetailsVersion='2026-12-10-v3';
  }
  // 額外兩家特色拉麵，只導入一次，不覆蓋既有餐廳的修改與刪除。
  if(state.ramenSpecialsVersion!=='2026-11-two-specials-v1'){
@@ -1129,12 +1135,12 @@ function renderMealCard(date,slot){
  const options=mealOptionList(date,slot);
  const list=options.map((o,i)=>{
   const r=state.restaurants.find(r=>r.id===o.id||normalizePlace(r.name)===normalizePlace(o.name));
-  const detail={...o,...(r||{})};
+  const detail=o.extra?{...o,...(r||{})}:{...(r||{}),...o}; // published itinerary metadata must not be masked by old local catalog entries
   const gmaps=urlSafe(detail.googleUrl)||maps(o.name+' 京都 日本');
   const tabelog=urlSafe(detail.tabelogUrl);
   const checked=choice.selected===o.name;
-  const links=`<span class="meal-choice-links"><a href="${attr(gmaps)}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>${tabelog?`<a href="${attr(tabelog)}" target="_blank" rel="noopener noreferrer">${detail.tabelogSearchOnly?'Tabelog 搜尋':'Tabelog'} ↗</a>`:''}${urlSafe(detail.url)?`<a href="${attr(urlSafe(detail.url))}" target="_blank" rel="noopener noreferrer">官網／預約 ↗</a>`:''}</span>`;
-  return `<div class="meal-option ${checked?'chosen':''}"><label class="meal-choice">${slot.tasting?'':`<input type="radio" data-meal-select="${attr(key)}" name="${attr('meal_'+key)}" value="${attr(o.name)}" ${checked?'checked':''} ${editable?'':'disabled'}>`}<span class="meal-choice-txt"><strong>${esc(o.name)} ${i===0&&!o.extra&&!slot.tasting?'<span class="meal-mini">首推</span>':''}${o.extra?'<span class="meal-mini">額外加入</span>':''}</strong><small>${esc(o.dish||'請參考餐廳收藏')}</small>${links}</span></label>${renderDiningDetails(detail)}${o.extra&&editable?`<button type="button" class="btn small ghost" data-meal-remove="${attr(key)}" data-meal-restid="${attr(o.id)}" aria-label="移除${attr(o.name)}">移除</button>`:''}</div>`;
+  const links=`<span class="meal-choice-links"><a href="${attr(gmaps)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>${tabelog?`<a href="${attr(tabelog)}" target="_blank" rel="noopener noreferrer">${detail.tabelogSearchOnly?'Tabelog 搜尋':'Tabelog'} ↗</a>`:''}${urlSafe(detail.url)?`<a href="${attr(urlSafe(detail.url))}" target="_blank" rel="noopener noreferrer">官網／預約 ↗</a>`:''}</span>`;
+  return `<div class="meal-option ${checked?'chosen':''}"><label class="meal-choice">${slot.tasting?'':`<input type="radio" data-meal-select="${attr(key)}" name="${attr('meal_'+key)}" value="${attr(o.name)}" ${checked?'checked':''} ${editable?'':'disabled'}>`}<span class="meal-choice-txt"><strong>${esc(o.name)} ${i===0&&!o.extra&&!slot.tasting?'<span class="meal-mini">首推</span>':''}${o.extra?'<span class="meal-mini">額外加入</span>':''}</strong><small>推薦菜：${esc(detail.dish||'請參考餐廳收藏')}</small>${links}</span></label>${renderDiningDetails(detail)}${o.extra&&editable?`<button type="button" class="btn small ghost" data-meal-remove="${attr(key)}" data-meal-restid="${attr(o.id)}" aria-label="移除${attr(o.name)}">移除</button>`:''}</div>`;
  }).join('');
  return `<article class="event unified-event trip-meal"><div class="event-t">${esc(slot.time||'時間彈性')}</div><div class="event-block"><div class="trip-headline"><span class="trip-type">🍽 要吃什麼</span><span class="chip ${choice.selected?'green':'yellow'}">${slot.tasting?'多家可品嚐':choice.selected?'已選餐廳':'尚未決定'}</span></div><h4 class="event-title">${esc(slot.title)}</h4><div class="meal-options">${list}</div>${slot.hint?`<p class="trip-subnote">${esc(slot.hint)}</p>`:''}<div class="meal-add"><button type="button" class="btn small sky" data-meal-add="${attr(key)}" ${editable?'':'disabled'}>＋ 從完整餐廳清單加入</button><a class="subtle" href="#restaurants">查看餐廳收藏 ↗</a>${choice.selected?`<span class="meal-selected-status">✓ ${esc(choice.selected)}</span>`:''}</div></div></article>`;
 }
