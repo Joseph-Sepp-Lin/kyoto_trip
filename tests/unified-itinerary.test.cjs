@@ -29,6 +29,11 @@ assert.ok(details.length>=45,'Dining catalogue populated');
 assert.equal(new Set(details.map(x=>x.id)).size,details.length,'Unique catalogue IDs');
 assert.ok(all.length>=details.length-5,'Daily options populated');
 for(const r of details){assert.ok(r.googleUrl&&r.tabelogUrl&&r.hours&&r.reservationStatus&&r.dish&&r.description.length>=170&&/^https:\/\/tabelog\.com\/kyoto\/A\d+\/A\d+\/\d+\/$/.test(r.tabelogUrl)&&!r.tabelogSearchOnly,'Complete dining fields: '+r.name);}
+assert.equal(new Set(details.map(x=>x.description)).size,details.length,'Every restaurant has its own introduction');
+assert.ok(details.every(x=>x.payment&&x.paymentSource&&x.paymentSource.includes('Tabelog')),'All restaurant payment methods have a source');
+assert.ok(details.every(x=>!x.verification),'No repeated generic verification message in dining data');
+assert.ok(index.includes('#dayPanel .meal-option{min-width:0;overflow-wrap:anywhere;flex-direction:column;align-items:stretch}'),'Dining cards use a vertical layout with sufficient selector specificity');
+assert.ok(!index.includes('esc(r.verification)'),'No repeated verification message rendered');
 assert.equal(details.find(x=>x.name.includes('いまり')).reservationStatus,'已預約');
 for(const day of meals)for(const slot of day.slots)for(const option of slot.options){const detail=details.find(r=>r.id===option.id);assert.ok(detail,'Option has matching catalogue entry');for(const key of ['googleUrl','tabelogUrl','hours','reservationStatus','dish','description'])assert.equal(option[key],detail[key],'Daily and catalogue metadata match: '+option.name+' '+key);}
 assert.equal(details.find(x=>x.name.includes('茶房 半兵衛')).reservationStatus,'已預約');
