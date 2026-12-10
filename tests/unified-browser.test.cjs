@@ -30,9 +30,13 @@ async function main(){
   await page.waitForFunction(()=>document.querySelectorAll('#dayPanel .trip-idea').length>0,null,{timeout:15000});
   await page.locator('#itineraryDrawer > summary').click();
   assert.match(await page.locator('#dayPanel').innerText(),/單一整合行程/);
-  assert.equal(await page.locator('#dayPanel .trip-meal').count(),0,'Initial meals are cleared');
+  assert.ok(await page.locator('#dayPanel .trip-meal').count()>0,'Initial Kyoto meals populated');
+  assert.match(await page.locator('#dayPanel').innerText(),/營業時間/);
+  assert.match(await page.locator('#dayPanel').innerText(),/預約狀態/);
+  assert.ok(await page.locator('#dayPanel .dining-description').count()>0);
   await page.evaluate(()=>{
-   const r=state.restaurants[0];
+   const used=new Set(mealPlanFor('2026-12-25').slots.find(s=>s.id==='fresh-breakfast').options.map(x=>normalizePlace(x.name)));
+   const r=state.restaurants.find(x=>!used.has(normalizePlace(x.name)));
    if(!r)throw Error('Restaurant catalogue missing');
    if(!addRestToMeal(r.id,'2026-12-25|fresh-breakfast'))throw Error('Cannot replan meal');
   });
@@ -43,7 +47,8 @@ async function main(){
   await page.locator('#editorForm select[name="restaurant"]').selectOption({index:1});
   await page.locator('#editorForm button[type="submit"]').click();
   await page.locator('#dayTabs [data-day="4"]').click();
-  assert.equal(await page.locator('#dayPanel .trip-meal').count(),0);
+  assert.ok(await page.locator('#dayPanel .trip-meal').count()>0);
+  assert.match(await page.locator('#dayPanel').innerText(),/志野/);
   assert.match(await page.locator('#dayPanel').innerText(),/大原至貴船/);
   await page.evaluate(()=>{location.hash='#insurance'});
   await page.waitForFunction(()=>document.querySelector('#insurancePanel').open);

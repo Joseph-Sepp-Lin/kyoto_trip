@@ -16,19 +16,25 @@ for(const file of ['public-itinerary.js','meal-recommendations.js'])
 const plans=sandbox.window.KyotoPublicItinerary20261108;
 const meals=sandbox.window.KyotoMealRecommendations20261109;
 assert.equal(plans.length,11,'December 25 through January 4');
-assert.equal(meals.length,10,'Blank planning slots December 25 through January 3');
+assert.equal(meals.length,10,'Planning slots December 25 through January 3');
 for(const day of meals){
  assert.ok(plans.some(p=>p.date===day.date),'Meals belong to a trip date');
  assert.equal(new Set(day.slots.map(s=>s.id)).size,day.slots.length,'Unique meal slot ids');
- assert.ok(day.slots.every(s=>s.time&&s.title&&s.options.length===0&&s.id.startsWith('fresh-')),'Blank new meal slots');
+ assert.ok(day.slots.every(s=>s.time&&s.title&&Array.isArray(s.options)),'Valid meal slots');
+ assert.ok(day.slots.every(s=>day.date<'2027-01-02'?s.options.length>0:s.options.length===0),'Kyoto populated; Osaka not yet planned');
 }
 const all=meals.flatMap(d=>d.slots.flatMap(s=>s.options.map(x=>x.name)));
-assert.equal(all.length,new Set(all).size,'No repeated restaurant suggestions across days');
-assert.equal(all.length,0,'No preassigned restaurant recommendations');
+const details=sandbox.window.KyotoDiningDetails20261210;
+assert.ok(details.length>=45,'Dining catalogue populated');
+assert.equal(new Set(details.map(x=>x.id)).size,details.length,'Unique catalogue IDs');
+assert.ok(all.length>=details.length-5,'Daily options populated');
+for(const r of details){assert.ok(r.googleUrl&&r.tabelogUrl&&r.hours&&r.reservationStatus&&r.dish&&r.description.length>=100,'Complete dining fields: '+r.name);}
+assert.equal(details.find(x=>x.name.includes('いまり')).reservationStatus,'已預約');
+assert.equal(details.find(x=>x.name.includes('茶房 半兵衛')).reservationStatus,'已預約');
 const ohara=meals.find(d=>d.date==='2026-12-29');
-assert.ok(ohara.slots.some(s=>s.id==='fresh-lunch'&&s.options.length===0));
+assert.ok(ohara.slots.some(s=>s.id==='fresh-lunch'&&s.options[0].name.includes('志野')));
 const onTime=plans.find(d=>d.date==='2026-12-29');
-assert.ok(onTime.events.some(e=>e.title.includes('大原至貴船')&&e.time.includes('12:00')));
+assert.ok(onTime.events.some(e=>e.title.includes('大原至貴船')&&e.time.includes('12:20')));
 for(const src of ['food-expansion-seeds.js','public-itinerary.js','meal-recommendations.js','unified-controls.js'])
  assert.ok(index.includes('<script src="'+src+'"></script>'),'Script linked: '+src);
 assert.ok(index.includes('function clearOldFirebaseItinerary()'));
@@ -46,4 +52,4 @@ assert.ok(index.includes('data-meal-select='));
 assert.ok(index.includes('🚆 交通住宿'));
 assert.ok(index.includes('state.privateBookings'));
 assert.ok(!index.includes('公開行程由 GitHub 直接更新；私人加排行程'));
-console.log('PASS: JS parses; 11 trip dates; 10 blank meal days; no preset restaurants; integrated travel; one-time Firebase migration wired');
+console.log('PASS: JS parses; 11 trip dates; 8 populated Kyoto meal days; 2 blank Osaka days; integrated travel; one-time Firebase migration wired');

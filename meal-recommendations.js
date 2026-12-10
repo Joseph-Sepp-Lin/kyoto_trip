@@ -1,4 +1,4 @@
-/* Public dining plan. No private payment records or booking numbers. */
+/* Public dining plan; no private actual payment records or booking numbers. */
 window.KyotoDiningDetails20261210=[
   {
     "id": "kyoto-food-expansion-20261108-071",
@@ -46,8 +46,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "現金",
     "description": "北野天滿宮門前傳統粟餅老舖，以小米製成帶微粒感的柔軟餅身，再分別裹上紅豆餡與黃豆粉。與一般糯米麻糬相比，粟餅的穀物香和顆粒口感更有辨識度；現做時的溫度和粉料香氣也是特色。兩種口味都值得試，可以比較紅豆的細緻甜味與黃豆粉的烘焙香。這類門前菓子反映參拜文化與穀物飲食的連結，也能和後續御手洗糰子、白味噌炙餅形成口感及風味對照。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E7%B2%9F%E9%A4%85%E6%89%80%E3%83%BB%E6%BE%A4%E5%B1%8B%20%E5%8C%97%E9%87%8E%E5%A4%A9%E6%BB%BF%E5%AE%AE%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E7%B2%9F%E9%A4%85%E6%89%80%E3%83%BB%E6%BE%A4%E5%B1%8B",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260501/26001539/",
+    "tabelogSearchOnly": false,
     "url": "",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -149,8 +149,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "以豚骨湯為特色的京都拉麵店，濃郁湯汁配細麵，叉燒及半熟蛋增加肉香和柔滑口感。與京都傳統背脂醬油拉麵相比，更著重豬骨湯本身的乳化感及濃厚度。建議從半熟蛋拉麵開始，避免一次加入太多調味，以便理解湯底原始風味。可留意細麵如何掛住湯汁，以及叉燒脂肪和蛋黃如何改變每一口的口感。喜歡濃湯者值得比較這個不同的拉麵風格。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%93%E3%81%A4%E3%82%89%E3%81%81%E9%BA%BA%20%E5%98%89%E6%99%B4%20%E5%A3%AC%E7%94%9F%EF%BC%8F%E4%BA%8C%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E3%81%A8%E3%82%93%E3%81%93%E3%81%A4%E3%82%89%E3%81%81%E9%BA%BA%20%E5%98%89%E6%99%B4",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260203/26021908/",
+    "tabelogSearchOnly": false,
     "url": "",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -218,8 +218,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "宇治茶老舖的餐飲分店，除了抹茶甜點，也將茶融入蕎麥、咖哩等鹹食。牛肉九條蔥抹茶蕎麥結合茶香、蔥香與肉汁，適合探索茶料理而不只吃奶油甜點的人。若對抹茶咖哩有興趣，可觀察茶的微苦與香料如何取得平衡。這種較現代的茶餐飲和傳統手打茶蕎麥各有特色，前者著重創意及茶品牌的完整體驗。當日菜色與過敏原仍需以店家為準。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E8%97%A4%E4%B9%85%E5%8F%B3%E8%A1%9B%E9%96%80%20JR%E5%AE%87%E6%B2%BB%E9%A7%85%E5%89%8D%E5%BA%97%20JR%E5%AE%87%E6%B2%BB%E7%AB%99%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E4%BC%8A%E8%97%A4%E4%B9%85%E5%8F%B3%E8%A1%9B%E9%96%80%20JR%E5%AE%87%E6%B2%BB%E9%A7%85%E5%89%8D%E5%BA%97",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2607/A260701/26029818/",
+    "tabelogSearchOnly": false,
     "url": "",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -286,8 +286,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "宇治代表茶品牌的平等院分店，以生茶凍及茶甜點展現茶香、苦味與甜味的平衡。生茶ゼリイ的滑嫩茶凍和紅豆、糯米配料形成不同口感，適合不想只吃奶油抹茶甜點的人。河畔町家空間也是特色，但料理仍以茶的風味為重點。可先嚐茶凍本身再加入其他配料，比較茶的清苦如何與紅豆及米餅取得平衡，是宇治茶作為甜食的另一種表現方式。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E5%B9%B3%E7%AD%89%E9%99%A2%E5%BA%97%20%E5%AE%87%E6%B2%BB%E5%B7%9D%E8%A5%BF%E5%B2%B8%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E5%B9%B3%E7%AD%89%E9%99%A2%E5%BA%97",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2607/A260701/26002793/",
+    "tabelogSearchOnly": false,
     "url": "",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -354,8 +354,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "京都歷史悠久的麵包品牌，將歐式烘焙技術融入日本家庭日常飲食。府廳前店可品嚐吐司、餐包及不同鹹甜麵包，重點在麵粉香、烘烤外皮及內部柔軟度。相比純喫茶的玉子三明治，進々堂更能體驗京都本地麵包文化的廣度。推薦簡單早餐套餐，再依喜好挑選惣菜麵包，藉由不同麵包的形狀、發酵和餡料理解京都不只有傳統和食的一面。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E9%80%B2%E3%80%85%E5%A0%82%20%E5%BA%9C%E5%BA%81%E5%89%8D%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%BB%B3%E5%89%8D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E9%80%B2%E3%80%85%E5%A0%82%20%E5%BA%9C%E5%BA%81%E5%89%8D%E5%BA%97",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260202/26005002/",
+    "tabelogSearchOnly": false,
     "url": "https://www.shinshindo.jp/branches/fucho.html",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -422,8 +422,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "現金備用",
     "description": "嵐山傳統櫻餅老舖，以兩種造型及風味的櫻餅著稱。其中白色道明寺餅不包紅豆餡，以鹽漬櫻葉包裹柔軟糯米，突出櫻葉淡淡鹹香；另一種可感受紅豆餡甜味。兩款一起品嚐，容易理解京都和菓子不單靠糖分，也講究香氣、季節素材及口感。櫻餅在此不只是春季意象，亦是長期傳承的地方名物。比較時可先吃無餡版本，再吃甜味較濃的版本。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E7%90%B4%E3%81%8D%E3%81%8D%E8%8C%B6%E5%B1%8B%20%E5%B5%90%E5%B1%B1%E6%B8%A1%E6%9C%88%E6%A9%8B%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E7%90%B4%E3%81%8D%E3%81%8D%E8%8C%B6%E5%B1%8B",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260403/26000715/",
+    "tabelogSearchOnly": false,
     "url": "https://www.kotokikichaya.co.jp/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -562,8 +562,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "半兵衛麸經營的現代咖啡餐飲空間，將京都傳統生麩、湯葉及豆乳融入較輕鬆的日常料理。弁慶套餐以生麩及湯葉勾芡飯為核心，搭配小份豆製品和甜點，可用較低預算認識傳統食材。相比完整茶房套餐，料理形式更接近日常午餐，仍保留麩的柔韌及湯葉豆香。若正式套餐不適合過敏或時間需求，可作替代，也能理解老舖如何將傳統食材轉為現代餐飲。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=Cafe%20%E3%81%B5%E3%81%B5%E3%81%B5%E3%81%82%E3%82%93%20%E4%BA%94%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=Cafe%20%E3%81%B5%E3%81%B5%E3%81%B5%E3%81%82%E3%82%93",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26037471/",
+    "tabelogSearchOnly": false,
     "url": "https://fufufuand.jp/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -596,8 +596,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "可刷卡紀錄",
     "description": "梅園自1927年創業，是京都代表性甘味處。招牌御手洗糰子採少見的俵型小長方形，炙烤後裹上甜鹹醬汁，形狀與口感皆和一般圓糰子不同。先選經典糰子，感受外層焦香、柔軟米餅及醬油甜味，再依胃口加紅豆善哉。這種以簡單米製甜點搭配茶飲的方式是京都甘味文化特色，不必追求大型華麗甜品。也可和大玉糰子及下鴨五顆糰子比較大小、焦香和醬汁比例。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E5%9C%92%20%E6%B8%85%E6%B0%B4%E5%BA%97%20%E6%B8%85%E6%B0%B4%E5%9D%82%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E6%A2%85%E5%9C%92%20%E6%B8%85%E6%B0%B4%E5%BA%97",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26001861/",
+    "tabelogSearchOnly": false,
     "url": "https://umezono-kyoto.pro/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -613,8 +613,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "半兵衛麸販售空間以京都傳統麩製品為核心。笹巻麸將柔軟生麩包裹紅豆餡，再以竹葉包覆，與糯米饅頭相比帶有不同彈性及小麥麩質口感，竹葉香使甜味更清雅。品嚐時可留意餅皮和餡料的平衡，也可認識生麩在鹹食之外作為甜點的應用。這種材料與調理方式的變化，是京麩老舖長期形成的飲食文化。商品保存方式和季節口味依店家說明。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%8A%E5%85%B5%E8%A1%9B%E9%BA%B8%20%E6%9C%AC%E5%BA%97%20%E4%BA%94%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%8D%8A%E5%85%B5%E8%A1%9B%E9%BA%B8%20%E6%9C%AC%E5%BA%97",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26037481/",
+    "tabelogSearchOnly": false,
     "url": "https://hanbey.co.jp/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -717,8 +717,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "現金備用",
     "description": "大原參道山間茶屋，提供烤糰子、山菜麵食及地方漬物等樸素料理。現烤米餅焦香、山菜自然風味和赤紫蘇漬物酸香，呈現不同於京都市區甘味處的鄉間風格。可先買一串烤糰子，再視胃口選山菜料理或漬物，觀察山里食材如何用簡單方式保存及烹調。與城市老舖精緻甜點相比，這裡的食材與山村生活更加接近。當日供應及調味成分以店家為準。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%91%82%E5%B7%9D%E8%8C%B6%E5%B1%8B%20%E5%A4%A7%E5%8E%9F%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%91%82%E5%B7%9D%E8%8C%B6%E5%B1%8B",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26001065/",
+    "tabelogSearchOnly": false,
     "url": "https://kyoto-ohara-kankouhosyoukai.net/detail/5001/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -751,8 +751,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "待確認",
     "description": "貴船料理旅館經營的山間咖啡館，將日本酒釀造過程產生的酒粕用於起司蛋糕與最中等現代甜點。酒粕具有特殊發酵香氣，和乳製品濃郁及酥脆最中皮形成對比，可認識京都釀造文化在甜食上的延伸。冬季不以川床料理為主，可選熱飲配甜點，感受山間茶屋氛圍。酒粕可能殘留酒精，需避免酒精應先詢問；實際品項及營業以店家公告為準。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E8%A1%9B%20Cafe%20%E8%B2%B4%E8%88%B9%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%85%B5%E8%A1%9B%20Cafe",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260502/26031572/",
+    "tabelogSearchOnly": false,
     "url": "https://hyoue.com/cafe/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -838,8 +838,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "可刷卡／部分預付",
     "description": "1873年創業京都高級壽喜燒老舖，保有明治建築氛圍、八角形鐵鍋、和牛熟成及仲居桌邊烹煮傳統。料理重點是牛肉品質、火候、砂糖醬油調味及生蛋搭配，可觀察店員如何分階段呈現肉和蔬菜。與庶民壽喜燒店相比，更像近代日本牛肉料亭文化體驗。原訂12/30 11:00，店家已回覆全天客滿；僅保留收藏，不排入當日餐次。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%B6%8B%E4%BA%AD%20%E6%9C%AC%E5%BA%97%20%E5%AF%BA%E7%94%BA%E4%B8%89%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E4%B8%89%E5%B6%8B%E4%BA%AD%20%E6%9C%AC%E5%BA%97",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26000646/",
+    "tabelogSearchOnly": false,
     "url": "https://www.mishima-tei.co.jp/",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。",
     "reservationNote": "12/30全天客滿，保留收藏"
@@ -890,8 +890,8 @@ window.KyotoDiningDetails20261210=[
     "payment": "現金備用",
     "description": "京都豆腐品牌京とうふ藤野的市場小吃店，以豆乳甜甜圈把豆製品文化轉為方便食用的甜點。現炸小圈外層略帶酥香，內部柔軟，淡淡豆香讓甜味不必過濃。相比大型甜甜圈，小份點心適合比較豆乳對口感及香氣的影響，也呈現京都豆腐食材在日常零食中的應用。這類市場小吃可以與湯葉、生麩料理形成豆製品和穀物食材的對照。須確認共用油鍋過敏原。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%93%E3%82%93%E3%81%AA%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E9%8C%A6%E5%B8%82%E5%A0%B4%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-    "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E3%81%93%E3%82%93%E3%81%AA%E3%82%82%E3%82%93%E3%81%98%E3%82%83",
-    "tabelogSearchOnly": true,
+    "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26000440/",
+    "tabelogSearchOnly": false,
     "url": "",
     "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
   },
@@ -1201,8 +1201,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "現金",
             "description": "北野天滿宮門前傳統粟餅老舖，以小米製成帶微粒感的柔軟餅身，再分別裹上紅豆餡與黃豆粉。與一般糯米麻糬相比，粟餅的穀物香和顆粒口感更有辨識度；現做時的溫度和粉料香氣也是特色。兩種口味都值得試，可以比較紅豆的細緻甜味與黃豆粉的烘焙香。這類門前菓子反映參拜文化與穀物飲食的連結，也能和後續御手洗糰子、白味噌炙餅形成口感及風味對照。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E7%B2%9F%E9%A4%85%E6%89%80%E3%83%BB%E6%BE%A4%E5%B1%8B%20%E5%8C%97%E9%87%8E%E5%A4%A9%E6%BB%BF%E5%AE%AE%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E7%B2%9F%E9%A4%85%E6%89%80%E3%83%BB%E6%BE%A4%E5%B1%8B",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260501/26001539/",
+            "tabelogSearchOnly": false,
             "url": "",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
@@ -1348,8 +1348,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "以豚骨湯為特色的京都拉麵店，濃郁湯汁配細麵，叉燒及半熟蛋增加肉香和柔滑口感。與京都傳統背脂醬油拉麵相比，更著重豬骨湯本身的乳化感及濃厚度。建議從半熟蛋拉麵開始，避免一次加入太多調味，以便理解湯底原始風味。可留意細麵如何掛住湯汁，以及叉燒脂肪和蛋黃如何改變每一口的口感。喜歡濃湯者值得比較這個不同的拉麵風格。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%93%E3%81%A4%E3%82%89%E3%81%81%E9%BA%BA%20%E5%98%89%E6%99%B4%20%E5%A3%AC%E7%94%9F%EF%BC%8F%E4%BA%8C%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E3%81%A8%E3%82%93%E3%81%93%E3%81%A4%E3%82%89%E3%81%81%E9%BA%BA%20%E5%98%89%E6%99%B4",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260203/26021908/",
+            "tabelogSearchOnly": false,
             "url": "",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
@@ -1474,8 +1474,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "宇治茶老舖的餐飲分店，除了抹茶甜點，也將茶融入蕎麥、咖哩等鹹食。牛肉九條蔥抹茶蕎麥結合茶香、蔥香與肉汁，適合探索茶料理而不只吃奶油甜點的人。若對抹茶咖哩有興趣，可觀察茶的微苦與香料如何取得平衡。這種較現代的茶餐飲和傳統手打茶蕎麥各有特色，前者著重創意及茶品牌的完整體驗。當日菜色與過敏原仍需以店家為準。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E8%97%A4%E4%B9%85%E5%8F%B3%E8%A1%9B%E9%96%80%20JR%E5%AE%87%E6%B2%BB%E9%A7%85%E5%89%8D%E5%BA%97%20JR%E5%AE%87%E6%B2%BB%E7%AB%99%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E4%BC%8A%E8%97%A4%E4%B9%85%E5%8F%B3%E8%A1%9B%E9%96%80%20JR%E5%AE%87%E6%B2%BB%E9%A7%85%E5%89%8D%E5%BA%97",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2607/A260701/26029818/",
+            "tabelogSearchOnly": false,
             "url": "",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -1551,8 +1551,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "宇治代表茶品牌的平等院分店，以生茶凍及茶甜點展現茶香、苦味與甜味的平衡。生茶ゼリイ的滑嫩茶凍和紅豆、糯米配料形成不同口感，適合不想只吃奶油抹茶甜點的人。河畔町家空間也是特色，但料理仍以茶的風味為重點。可先嚐茶凍本身再加入其他配料，比較茶的清苦如何與紅豆及米餅取得平衡，是宇治茶作為甜食的另一種表現方式。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E5%B9%B3%E7%AD%89%E9%99%A2%E5%BA%97%20%E5%AE%87%E6%B2%BB%E5%B7%9D%E8%A5%BF%E5%B2%B8%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%20%E5%B9%B3%E7%AD%89%E9%99%A2%E5%BA%97",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2607/A260701/26002793/",
+            "tabelogSearchOnly": false,
             "url": "",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -1642,8 +1642,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "京都歷史悠久的麵包品牌，將歐式烘焙技術融入日本家庭日常飲食。府廳前店可品嚐吐司、餐包及不同鹹甜麵包，重點在麵粉香、烘烤外皮及內部柔軟度。相比純喫茶的玉子三明治，進々堂更能體驗京都本地麵包文化的廣度。推薦簡單早餐套餐，再依喜好挑選惣菜麵包，藉由不同麵包的形狀、發酵和餡料理解京都不只有傳統和食的一面。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E9%80%B2%E3%80%85%E5%A0%82%20%E5%BA%9C%E5%BA%81%E5%89%8D%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%BB%B3%E5%89%8D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E9%80%B2%E3%80%85%E5%A0%82%20%E5%BA%9C%E5%BA%81%E5%89%8D%E5%BA%97",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260202/26005002/",
+            "tabelogSearchOnly": false,
             "url": "https://www.shinshindo.jp/branches/fucho.html",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -1702,8 +1702,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "京都歷史悠久的麵包品牌，將歐式烘焙技術融入日本家庭日常飲食。府廳前店可品嚐吐司、餐包及不同鹹甜麵包，重點在麵粉香、烘烤外皮及內部柔軟度。相比純喫茶的玉子三明治，進々堂更能體驗京都本地麵包文化的廣度。推薦簡單早餐套餐，再依喜好挑選惣菜麵包，藉由不同麵包的形狀、發酵和餡料理解京都不只有傳統和食的一面。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E9%80%B2%E3%80%85%E5%A0%82%20%E5%BA%9C%E5%BA%81%E5%89%8D%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%BB%B3%E5%89%8D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E9%80%B2%E3%80%85%E5%A0%82%20%E5%BA%9C%E5%BA%81%E5%89%8D%E5%BA%97",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260202/26005002/",
+            "tabelogSearchOnly": false,
             "url": "https://www.shinshindo.jp/branches/fucho.html",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -1745,8 +1745,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "現金備用",
             "description": "嵐山傳統櫻餅老舖，以兩種造型及風味的櫻餅著稱。其中白色道明寺餅不包紅豆餡，以鹽漬櫻葉包裹柔軟糯米，突出櫻葉淡淡鹹香；另一種可感受紅豆餡甜味。兩款一起品嚐，容易理解京都和菓子不單靠糖分，也講究香氣、季節素材及口感。櫻餅在此不只是春季意象，亦是長期傳承的地方名物。比較時可先吃無餡版本，再吃甜味較濃的版本。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E7%90%B4%E3%81%8D%E3%81%8D%E8%8C%B6%E5%B1%8B%20%E5%B5%90%E5%B1%B1%E6%B8%A1%E6%9C%88%E6%A9%8B%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E7%90%B4%E3%81%8D%E3%81%8D%E8%8C%B6%E5%B1%8B",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260403/26000715/",
+            "tabelogSearchOnly": false,
             "url": "https://www.kotokikichaya.co.jp/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
@@ -1934,8 +1934,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "半兵衛麸經營的現代咖啡餐飲空間，將京都傳統生麩、湯葉及豆乳融入較輕鬆的日常料理。弁慶套餐以生麩及湯葉勾芡飯為核心，搭配小份豆製品和甜點，可用較低預算認識傳統食材。相比完整茶房套餐，料理形式更接近日常午餐，仍保留麩的柔韌及湯葉豆香。若正式套餐不適合過敏或時間需求，可作替代，也能理解老舖如何將傳統食材轉為現代餐飲。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=Cafe%20%E3%81%B5%E3%81%B5%E3%81%B5%E3%81%82%E3%82%93%20%E4%BA%94%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=Cafe%20%E3%81%B5%E3%81%B5%E3%81%B5%E3%81%82%E3%82%93",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26037471/",
+            "tabelogSearchOnly": false,
             "url": "https://fufufuand.jp/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
@@ -1977,8 +1977,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "可刷卡紀錄",
             "description": "梅園自1927年創業，是京都代表性甘味處。招牌御手洗糰子採少見的俵型小長方形，炙烤後裹上甜鹹醬汁，形狀與口感皆和一般圓糰子不同。先選經典糰子，感受外層焦香、柔軟米餅及醬油甜味，再依胃口加紅豆善哉。這種以簡單米製甜點搭配茶飲的方式是京都甘味文化特色，不必追求大型華麗甜品。也可和大玉糰子及下鴨五顆糰子比較大小、焦香和醬汁比例。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E5%9C%92%20%E6%B8%85%E6%B0%B4%E5%BA%97%20%E6%B8%85%E6%B0%B4%E5%9D%82%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E6%A2%85%E5%9C%92%20%E6%B8%85%E6%B0%B4%E5%BA%97",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26001861/",
+            "tabelogSearchOnly": false,
             "url": "https://umezono-kyoto.pro/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
@@ -1994,8 +1994,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "半兵衛麸販售空間以京都傳統麩製品為核心。笹巻麸將柔軟生麩包裹紅豆餡，再以竹葉包覆，與糯米饅頭相比帶有不同彈性及小麥麩質口感，竹葉香使甜味更清雅。品嚐時可留意餅皮和餡料的平衡，也可認識生麩在鹹食之外作為甜點的應用。這種材料與調理方式的變化，是京麩老舖長期形成的飲食文化。商品保存方式和季節口味依店家說明。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%8A%E5%85%B5%E8%A1%9B%E9%BA%B8%20%E6%9C%AC%E5%BA%97%20%E4%BA%94%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%8D%8A%E5%85%B5%E8%A1%9B%E9%BA%B8%20%E6%9C%AC%E5%BA%97",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26037481/",
+            "tabelogSearchOnly": false,
             "url": "https://hanbey.co.jp/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -2156,8 +2156,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "現金備用",
             "description": "大原參道山間茶屋，提供烤糰子、山菜麵食及地方漬物等樸素料理。現烤米餅焦香、山菜自然風味和赤紫蘇漬物酸香，呈現不同於京都市區甘味處的鄉間風格。可先買一串烤糰子，再視胃口選山菜料理或漬物，觀察山里食材如何用簡單方式保存及烹調。與城市老舖精緻甜點相比，這裡的食材與山村生活更加接近。當日供應及調味成分以店家為準。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%91%82%E5%B7%9D%E8%8C%B6%E5%B1%8B%20%E5%A4%A7%E5%8E%9F%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%91%82%E5%B7%9D%E8%8C%B6%E5%B1%8B",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26001065/",
+            "tabelogSearchOnly": false,
             "url": "https://kyoto-ohara-kankouhosyoukai.net/detail/5001/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
@@ -2234,8 +2234,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "現金備用",
             "description": "大原參道山間茶屋，提供烤糰子、山菜麵食及地方漬物等樸素料理。現烤米餅焦香、山菜自然風味和赤紫蘇漬物酸香，呈現不同於京都市區甘味處的鄉間風格。可先買一串烤糰子，再視胃口選山菜料理或漬物，觀察山里食材如何用簡單方式保存及烹調。與城市老舖精緻甜點相比，這裡的食材與山村生活更加接近。當日供應及調味成分以店家為準。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%91%82%E5%B7%9D%E8%8C%B6%E5%B1%8B%20%E5%A4%A7%E5%8E%9F%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%91%82%E5%B7%9D%E8%8C%B6%E5%B1%8B",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26001065/",
+            "tabelogSearchOnly": false,
             "url": "https://kyoto-ohara-kankouhosyoukai.net/detail/5001/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -2260,8 +2260,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "待確認",
             "description": "貴船料理旅館經營的山間咖啡館，將日本酒釀造過程產生的酒粕用於起司蛋糕與最中等現代甜點。酒粕具有特殊發酵香氣，和乳製品濃郁及酥脆最中皮形成對比，可認識京都釀造文化在甜食上的延伸。冬季不以川床料理為主，可選熱飲配甜點，感受山間茶屋氛圍。酒粕可能殘留酒精，需避免酒精應先詢問；實際品項及營業以店家公告為準。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E8%A1%9B%20Cafe%20%E8%B2%B4%E8%88%B9%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E5%85%B5%E8%A1%9B%20Cafe",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260502/26031572/",
+            "tabelogSearchOnly": false,
             "url": "https://hyoue.com/cafe/",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           }
@@ -2456,8 +2456,8 @@ window.KyotoMealRecommendations20261109=[
             "payment": "現金備用",
             "description": "京都豆腐品牌京とうふ藤野的市場小吃店，以豆乳甜甜圈把豆製品文化轉為方便食用的甜點。現炸小圈外層略帶酥香，內部柔軟，淡淡豆香讓甜味不必過濃。相比大型甜甜圈，小份點心適合比較豆乳對口感及香氣的影響，也呈現京都豆腐食材在日常零食中的應用。這類市場小吃可以與湯葉、生麩料理形成豆製品和穀物食材的對照。須確認共用油鍋過敏原。",
             "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%93%E3%82%93%E3%81%AA%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E9%8C%A6%E5%B8%82%E5%A0%B4%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/rstLst/?vs=1&sa=%E4%BA%AC%E9%83%BD&sk=%E3%81%93%E3%82%93%E3%81%AA%E3%82%82%E3%82%93%E3%81%98%E3%82%83",
-            "tabelogSearchOnly": true,
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26000440/",
+            "tabelogSearchOnly": false,
             "url": "",
             "verification": "一般營業與付款方式供規劃參考；2026–27年末年始、最後點餐及實際供應未明示者待確認。餐飲過敏原及交叉接觸需向店家確認。"
           },
