@@ -28,15 +28,16 @@ const details=sandbox.window.KyotoDiningDetails20261210;
 assert.ok(details.length>=45,'Dining catalogue populated');
 assert.equal(new Set(details.map(x=>x.id)).size,details.length,'Unique catalogue IDs');
 assert.ok(all.length>=details.length-5,'Daily options populated');
-for(const r of details){assert.ok(r.googleUrl&&r.tabelogUrl&&r.hours&&r.reservationStatus&&r.dish&&r.description.length>=100,'Complete dining fields: '+r.name);}
+for(const r of details){assert.ok(r.googleUrl&&r.tabelogUrl&&r.hours&&r.reservationStatus&&r.dish&&r.description.length>=170&&/^https:\/\/tabelog\.com\/kyoto\/A\d+\/A\d+\/\d+\/$/.test(r.tabelogUrl)&&!r.tabelogSearchOnly,'Complete dining fields: '+r.name);}
 assert.equal(details.find(x=>x.name.includes('いまり')).reservationStatus,'已預約');
+for(const day of meals)for(const slot of day.slots)for(const option of slot.options){const detail=details.find(r=>r.id===option.id);assert.ok(detail,'Option has matching catalogue entry');for(const key of ['googleUrl','tabelogUrl','hours','reservationStatus','dish','description'])assert.equal(option[key],detail[key],'Daily and catalogue metadata match: '+option.name+' '+key);}
 assert.equal(details.find(x=>x.name.includes('茶房 半兵衛')).reservationStatus,'已預約');
 const ohara=meals.find(d=>d.date==='2026-12-29');
 assert.ok(ohara.slots.some(s=>s.id==='fresh-lunch'&&s.options[0].name.includes('志野')));
 const onTime=plans.find(d=>d.date==='2026-12-29');
 assert.ok(onTime.events.some(e=>e.title.includes('大原至貴船')&&e.time.includes('12:20')));
 for(const src of ['food-expansion-seeds.js','public-itinerary.js','meal-recommendations.js','unified-controls.js'])
- assert.ok(index.includes('<script src="'+src+'"></script>'),'Script linked: '+src);
+ assert.ok(index.includes('<script src="'+src+'"></script>')||index.includes('<script src="'+src+'?'),'Script linked: '+src);
 assert.ok(index.includes('function clearOldFirebaseItinerary()'));
 assert.ok(index.includes('function cloudReadOnly()'));
 assert.ok(index.includes('schema:cloudSchema'));
