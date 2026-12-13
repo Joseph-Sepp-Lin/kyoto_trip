@@ -498,12 +498,12 @@ window.KyotoDiningDetails20261210=[
   },
   {
     "id": "kyoto-food-expansion-20261108-020",
-    "name": "おうちごはん 中島家",
+    "name": "おうちごはん 中島家 本家",
     "category": "居酒屋／京家常",
     "area": "京都府京都市下京区仏光寺東町115",
     "dish": "おばんざい盛合せ、せせりと九条葱の黒七味焼",
     "hours": "17:00–24:00；料理L.O.23:00參考",
-    "reservationStatus": "待預約",
+    "reservationStatus": "已預約",
     "budget": "¥3,000–4,500",
     "payment": "Visa、Mastercard、JCB、AMEX、Diners、銀聯｜交通IC、楽天Edy、nanaco、WAON、iD、QUICPay｜PayPay、楽天Pay、au PAY、Alipay、WeChat Pay",
     "description": "以京都町家氛圍和家庭小菜おばんざい為特色，透過少量多樣的蔬菜、燉煮小菜及烤物認識京都家常風味。九條蔥黑七味雞頸肉結合地方蔥香、雞肉油脂及原了郭傳統辛香調味。先點小菜拼盤，再依胃口加玉子燒、肉料理或茶泡飯。與精緻料亭相比，更重視日常食材和家常烹調，適合比較不同小菜的出汁、醬油和味噌風味，理解京料理並非只有高級餐廳才有。 可以少量選擇不同小菜，搭配玉子燒或九條蔥雞頸肉，讓黑七味的香氣成為餐桌重點。",
@@ -511,7 +511,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26022558/",
     "tabelogSearchOnly": false,
     "url": "https://yoyaku.toreta.in/ouchinakashimaya/",
-    "reservationNote": "12/29 19:00 網路待預約；其他日期僅備選",
+    "reservationNote": "12/30 17:15 已預約（僅訂座位）",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -529,7 +529,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26021795/",
     "tabelogSearchOnly": false,
     "url": "https://rojiusagi.com/reserve/",
-    "reservationNote": "12/28 08:00 網路待預約",
+    "reservationNote": "12/28 08:00 已寄 Email，待回覆｜rojiusagi@gmail.com",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -685,7 +685,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26026116/",
     "tabelogSearchOnly": false,
     "url": "https://sino-shoumon.com/",
-    "reservationNote": "12/29 11:20 Email待預約；無則11:00",
+    "reservationNote": "12/29 11:20 已寄 Email，待回覆｜sino.shoumon@gmail.com",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -797,15 +797,15 @@ window.KyotoDiningDetails20261210=[
     "area": "四條大宮",
     "dish": "すき焼き（黑毛和牛午餐套餐）",
     "hours": "11:30–15:30 L.O.14:30；17:00–22:00 L.O.21:00；12/31、1/1休參考",
-    "reservationStatus": "待預約",
+    "reservationStatus": "不可預約",
     "budget": "依午餐套餐",
     "payment": "Visa、Mastercard、JCB、AMEX｜PayPay｜不收電子錢包",
-    "description": "1869年創業京都牛肉專門老舖，見證明治時代日本牛肉飲食文化發展。關西風壽喜燒透過鐵鍋直接烹調牛肉，配糖、醬油及蔬菜，店員協助料理，可比較肉脂、醬香與生蛋搭配。四條猪熊本店的歷史背景及傳統座席也是體驗的一部分。與自行烹煮的キムラ相比，更著重黑毛和牛品質及桌邊服務；午餐套餐及單人接受情形須確認。這是三嶋亭客滿後保留百年老舖體驗的首選。 桌邊服務也讓食客觀察關西壽喜燒的糖、醬油及肉脂如何調和，這是老舖文化的一部分。",
+    "description": "1869年創業京都牛肉專門老舖，見證明治時代日本牛肉飲食文化發展。關西風壽喜燒透過鐵鍋直接烹調牛肉，配糖、醬油及蔬菜，店員協助料理，可比較肉脂、醬香與生蛋搭配。四條猪熊本店的歷史背景及傳統座席也是體驗的一部分。與自行烹煮的キムラ相比，更著重黑毛和牛品質及桌邊服務；午餐套餐及單人接受情形須確認。本次指定日期客滿，保留收藏。 桌邊服務也讓食客觀察關西壽喜燒的糖、醬油及肉脂如何調和，這是老舖文化的一部分。",
     "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%AA%E3%82%BF%E5%B1%8B%20%E5%9B%9B%E6%9D%A1%E7%8C%AA%E7%86%8A%E6%9C%AC%E5%BA%97%20%E5%9B%9B%E6%A2%9D%E5%A4%A7%E5%AE%AE%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260203/26000409/",
     "tabelogSearchOnly": false,
     "url": "https://moritaya-kyoto.co.jp/restaurant/honten/",
-    "reservationNote": "12/30 11:30 網路待預約；暫定方案",
+    "reservationNote": "12/30 客滿，保留收藏",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -823,7 +823,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26000648/",
     "tabelogSearchOnly": false,
     "url": "https://www.kimura-sukiyakiten-kyoto.com/",
-    "reservationNote": "若モリタ屋不成，改晚餐Walk-in",
+    "reservationNote": "壽喜燒備選，日期及餐次待調整；12/30晚餐已另訂。",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -1046,7 +1046,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26002347/",
     "tabelogSearchOnly": false,
     "url": "https://www.imobou.com/contact",
-    "reservationNote": "12/31 17:00 網路待預約",
+    "reservationNote": "12/31 17:00 已寄 Email，待回覆｜info@imobou.com",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -1828,24 +1828,6 @@ window.KyotoMealRecommendations20261109=[
             "tabelogSearchOnly": false,
             "url": "",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
-          },
-          {
-            "id": "kyoto-food-expansion-20261108-020",
-            "name": "おうちごはん 中島家",
-            "category": "居酒屋／京家常",
-            "area": "京都府京都市下京区仏光寺東町115",
-            "dish": "おばんざい盛合せ、せせりと九条葱の黒七味焼",
-            "hours": "17:00–24:00；料理L.O.23:00參考",
-            "reservationStatus": "待預約",
-            "budget": "¥3,000–4,500",
-            "payment": "Visa、Mastercard、JCB、AMEX、Diners、銀聯｜交通IC、楽天Edy、nanaco、WAON、iD、QUICPay｜PayPay、楽天Pay、au PAY、Alipay、WeChat Pay",
-            "description": "以京都町家氛圍和家庭小菜おばんざい為特色，透過少量多樣的蔬菜、燉煮小菜及烤物認識京都家常風味。九條蔥黑七味雞頸肉結合地方蔥香、雞肉油脂及原了郭傳統辛香調味。先點小菜拼盤，再依胃口加玉子燒、肉料理或茶泡飯。與精緻料亭相比，更重視日常食材和家常烹調，適合比較不同小菜的出汁、醬油和味噌風味，理解京料理並非只有高級餐廳才有。 可以少量選擇不同小菜，搭配玉子燒或九條蔥雞頸肉，讓黑七味的香氣成為餐桌重點。",
-            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%86%E3%81%A1%E3%81%94%E3%81%AF%E3%82%93%20%E4%B8%AD%E5%B3%B6%E5%AE%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BB%8F%E5%85%89%E5%AF%BA%E6%9D%B1%E7%94%BA115",
-            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26022558/",
-            "tabelogSearchOnly": false,
-            "url": "https://yoyaku.toreta.in/ouchinakashimaya/",
-            "reservationNote": "12/29 19:00 網路待預約；其他日期僅備選",
-            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           }
         ]
       }
@@ -1858,7 +1840,7 @@ window.KyotoMealRecommendations20261109=[
         "id": "fresh-breakfast",
         "time": "08:00",
         "title": "京町家早餐",
-        "hint": "待網路預約",
+        "hint": "已寄 Email，待回覆",
         "tasting": false,
         "options": [
           {
@@ -1876,7 +1858,7 @@ window.KyotoMealRecommendations20261109=[
             "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26021795/",
             "tabelogSearchOnly": false,
             "url": "https://rojiusagi.com/reserve/",
-            "reservationNote": "12/28 08:00 網路待預約",
+            "reservationNote": "12/28 08:00 已寄 Email，待回覆｜rojiusagi@gmail.com",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           },
           {
@@ -2026,24 +2008,6 @@ window.KyotoMealRecommendations20261109=[
             "url": "",
             "reservationNote": "原電話預約，本次Walk-in",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
-          },
-          {
-            "id": "kyoto-food-expansion-20261108-020",
-            "name": "おうちごはん 中島家",
-            "category": "居酒屋／京家常",
-            "area": "京都府京都市下京区仏光寺東町115",
-            "dish": "おばんざい盛合せ、せせりと九条葱の黒七味焼",
-            "hours": "17:00–24:00；料理L.O.23:00參考",
-            "reservationStatus": "待預約",
-            "budget": "¥3,000–4,500",
-            "payment": "Visa、Mastercard、JCB、AMEX、Diners、銀聯｜交通IC、楽天Edy、nanaco、WAON、iD、QUICPay｜PayPay、楽天Pay、au PAY、Alipay、WeChat Pay",
-            "description": "以京都町家氛圍和家庭小菜おばんざい為特色，透過少量多樣的蔬菜、燉煮小菜及烤物認識京都家常風味。九條蔥黑七味雞頸肉結合地方蔥香、雞肉油脂及原了郭傳統辛香調味。先點小菜拼盤，再依胃口加玉子燒、肉料理或茶泡飯。與精緻料亭相比，更重視日常食材和家常烹調，適合比較不同小菜的出汁、醬油和味噌風味，理解京料理並非只有高級餐廳才有。 可以少量選擇不同小菜，搭配玉子燒或九條蔥雞頸肉，讓黑七味的香氣成為餐桌重點。",
-            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%86%E3%81%A1%E3%81%94%E3%81%AF%E3%82%93%20%E4%B8%AD%E5%B3%B6%E5%AE%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BB%8F%E5%85%89%E5%AF%BA%E6%9D%B1%E7%94%BA115",
-            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26022558/",
-            "tabelogSearchOnly": false,
-            "url": "https://yoyaku.toreta.in/ouchinakashimaya/",
-            "reservationNote": "12/29 19:00 網路待預約；其他日期僅備選",
-            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           }
         ]
       },
@@ -2185,7 +2149,7 @@ window.KyotoMealRecommendations20261109=[
         "id": "fresh-lunch",
         "time": "11:20",
         "title": "農家料理",
-        "hint": "Email待預約，無11:20改11:00；12:20離開大原",
+        "hint": "已寄 Email，待回覆；12:20離開大原",
         "tasting": false,
         "options": [
           {
@@ -2203,7 +2167,7 @@ window.KyotoMealRecommendations20261109=[
             "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26026116/",
             "tabelogSearchOnly": false,
             "url": "https://sino-shoumon.com/",
-            "reservationNote": "12/29 11:20 Email待預約；無則11:00",
+            "reservationNote": "12/29 11:20 已寄 Email，待回覆｜sino.shoumon@gmail.com",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           },
           {
@@ -2272,27 +2236,9 @@ window.KyotoMealRecommendations20261109=[
         "id": "fresh-dinner",
         "time": "19:00",
         "title": "京都家常小菜",
-        "hint": "待網路預約",
+        "hint": "こはく備選；中島家已改訂12/30",
         "tasting": false,
         "options": [
-          {
-            "id": "kyoto-food-expansion-20261108-020",
-            "name": "おうちごはん 中島家",
-            "category": "居酒屋／京家常",
-            "area": "京都府京都市下京区仏光寺東町115",
-            "dish": "おばんざい盛合せ、せせりと九条葱の黒七味焼",
-            "hours": "17:00–24:00；料理L.O.23:00參考",
-            "reservationStatus": "待預約",
-            "budget": "¥3,000–4,500",
-            "payment": "Visa、Mastercard、JCB、AMEX、Diners、銀聯｜交通IC、楽天Edy、nanaco、WAON、iD、QUICPay｜PayPay、楽天Pay、au PAY、Alipay、WeChat Pay",
-            "description": "以京都町家氛圍和家庭小菜おばんざい為特色，透過少量多樣的蔬菜、燉煮小菜及烤物認識京都家常風味。九條蔥黑七味雞頸肉結合地方蔥香、雞肉油脂及原了郭傳統辛香調味。先點小菜拼盤，再依胃口加玉子燒、肉料理或茶泡飯。與精緻料亭相比，更重視日常食材和家常烹調，適合比較不同小菜的出汁、醬油和味噌風味，理解京料理並非只有高級餐廳才有。 可以少量選擇不同小菜，搭配玉子燒或九條蔥雞頸肉，讓黑七味的香氣成為餐桌重點。",
-            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%86%E3%81%A1%E3%81%94%E3%81%AF%E3%82%93%20%E4%B8%AD%E5%B3%B6%E5%AE%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BB%8F%E5%85%89%E5%AF%BA%E6%9D%B1%E7%94%BA115",
-            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26022558/",
-            "tabelogSearchOnly": false,
-            "url": "https://yoyaku.toreta.in/ouchinakashimaya/",
-            "reservationNote": "12/29 19:00 網路待預約；其他日期僅備選",
-            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
-          },
           {
             "id": "kyoto-food-expansion-20261108-022",
             "name": "京町家おばんざい こはく",
@@ -2380,35 +2326,16 @@ window.KyotoMealRecommendations20261109=[
       {
         "id": "fresh-lunch",
         "time": "11:30",
-        "title": "壽喜燒午餐・暫定",
-        "hint": "三嶋亭全天客滿；モリタ屋待訂；若失敗改キムラ晚餐",
+        "title": "午餐・待調整",
+        "hint": "三嶋亭及モリタ屋客滿；壽喜燒替代方案待確認",
         "tasting": false,
-        "options": [
-          {
-            "id": "tripfood-202612-mori",
-            "name": "モリタ屋 四条猪熊本店",
-            "category": "燒肉／鍋物",
-            "area": "四條大宮",
-            "dish": "すき焼き（黑毛和牛午餐套餐）",
-            "hours": "11:30–15:30 L.O.14:30；17:00–22:00 L.O.21:00；12/31、1/1休參考",
-            "reservationStatus": "待預約",
-            "budget": "依午餐套餐",
-            "payment": "Visa、Mastercard、JCB、AMEX｜PayPay｜不收電子錢包",
-            "description": "1869年創業京都牛肉專門老舖，見證明治時代日本牛肉飲食文化發展。關西風壽喜燒透過鐵鍋直接烹調牛肉，配糖、醬油及蔬菜，店員協助料理，可比較肉脂、醬香與生蛋搭配。四條猪熊本店的歷史背景及傳統座席也是體驗的一部分。與自行烹煮的キムラ相比，更著重黑毛和牛品質及桌邊服務；午餐套餐及單人接受情形須確認。這是三嶋亭客滿後保留百年老舖體驗的首選。 桌邊服務也讓食客觀察關西壽喜燒的糖、醬油及肉脂如何調和，這是老舖文化的一部分。",
-            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%AA%E3%82%BF%E5%B1%8B%20%E5%9B%9B%E6%9D%A1%E7%8C%AA%E7%86%8A%E6%9C%AC%E5%BA%97%20%E5%9B%9B%E6%A2%9D%E5%A4%A7%E5%AE%AE%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260203/26000409/",
-            "tabelogSearchOnly": false,
-            "url": "https://moritaya-kyoto.co.jp/restaurant/honten/",
-            "reservationNote": "12/30 11:30 網路待預約；暫定方案",
-            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
-          }
-        ]
+        "options": []
       },
       {
         "id": "nishiki-snacks",
         "time": "13:30",
         "title": "錦市場小吃及年貨",
-        "hint": "若改キムラ晚餐，市場可提前作午餐",
+        "hint": "市場小吃可彈性作午餐",
         "tasting": true,
         "options": [
           {
@@ -2543,44 +2470,27 @@ window.KyotoMealRecommendations20261109=[
       },
       {
         "id": "fresh-dinner",
-        "time": "17:30",
-        "title": "彈性晚餐",
-        "hint": "午餐壽喜燒成功則簡餐；冨美家宜17:00前入店。失敗則キムラ",
+        "time": "17:15",
+        "title": "京都家常小菜・已預約",
+        "hint": "中島家本家已訂座位",
         "tasting": false,
         "options": [
           {
-            "id": "kyoto-food-expansion-20261108-048",
-            "name": "冨美家 錦店",
-            "category": "蕎麥／烏龍",
-            "area": "京都府京都市中京区錦市場周辺",
-            "dish": "きつねうどん、湯葉うどん（供應待確認）",
-            "hours": "11:00–17:30；1/1、1/2休",
-            "reservationStatus": "不需預約",
-            "budget": "¥800–1,500",
-            "payment": "Visa、Mastercard、JCB、AMEX、Diners、銀聯｜交通IC、nanaco、WAON、iD、QUICPay｜PayPay、d払い、au PAY、Alipay、WeChat Pay",
-            "description": "1946年創業京都飲食老舖，最初為甘味處，後以京都風出汁烏龍麵受居民喜愛。重點是溫和鮮甜的高湯、柔軟麵條及豆皮湯葉等配料口感。相比北野一本烏龍，更接近日常家庭麵食。招牌冨美家鍋含炸蝦，不宜選擇；即使豆皮或湯葉麵，也必須詢問湯底、調味料及共用器具，確認安全後再點餐。若安全條件不符，改其他簡餐。 出汁的鮮味、麵條及豆皮甜味搭配出京都日常烏龍麵風格，避開含炸蝦的招牌鍋。",
-            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E5%86%A8%E7%BE%8E%E5%AE%B6%20%E9%8C%A6%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E9%8C%A6%E5%B8%82%E5%A0%B4%E5%91%A8%E8%BE%BA",
-            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26032351/",
+            "id": "kyoto-food-expansion-20261108-020",
+            "name": "おうちごはん 中島家 本家",
+            "category": "居酒屋／京家常",
+            "area": "京都府京都市下京区仏光寺東町115",
+            "dish": "おばんざい盛合せ、せせりと九条葱の黒七味焼",
+            "hours": "17:00–24:00；料理L.O.23:00參考",
+            "reservationStatus": "已預約",
+            "budget": "¥3,000–4,500",
+            "payment": "Visa、Mastercard、JCB、AMEX、Diners、銀聯｜交通IC、楽天Edy、nanaco、WAON、iD、QUICPay｜PayPay、楽天Pay、au PAY、Alipay、WeChat Pay",
+            "description": "以京都町家氛圍和家庭小菜おばんざい為特色，透過少量多樣的蔬菜、燉煮小菜及烤物認識京都家常風味。九條蔥黑七味雞頸肉結合地方蔥香、雞肉油脂及原了郭傳統辛香調味。先點小菜拼盤，再依胃口加玉子燒、肉料理或茶泡飯。與精緻料亭相比，更重視日常食材和家常烹調，適合比較不同小菜的出汁、醬油和味噌風味，理解京料理並非只有高級餐廳才有。 可以少量選擇不同小菜，搭配玉子燒或九條蔥雞頸肉，讓黑七味的香氣成為餐桌重點。",
+            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%86%E3%81%A1%E3%81%94%E3%81%AF%E3%82%93%20%E4%B8%AD%E5%B3%B6%E5%AE%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BB%8F%E5%85%89%E5%AF%BA%E6%9D%B1%E7%94%BA115",
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26022558/",
             "tabelogSearchOnly": false,
-            "url": "https://www.kyoto-fumiya.co.jp/view/page/restaurant",
-            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
-          },
-          {
-            "id": "tripfood-202612-kimura",
-            "name": "すき焼き キムラ",
-            "category": "燒肉／鍋物",
-            "area": "寺町四條",
-            "dish": "上すき焼き、白飯",
-            "hours": "12:00–21:00（L.O.20:30）；週一及第三週二休參考；年末待確認",
-            "reservationStatus": "不需預約",
-            "budget": "¥3,500–5,000",
-            "payment": "僅現金",
-            "description": "1932年創業京都壽喜燒老店，以昭和庶民座敷、低桌及自行烹煮的鐵鍋料理為特色。和高級料亭桌邊服務相比，可自己調整糖、醬油、肉片及蔬菜的烹調次序，感受關西風壽喜燒家庭式作法。招牌上壽喜燒提供較親民的牛肉體驗，配白飯和生蛋是經典吃法。價值在地方生活文化及動手烹調，而非昂貴肉品等級。若無法網路訂位，本次直接現場候位。 自煮鐵鍋的趣味在於自行調整肉與蔬菜的烹調順序，並體驗糖醬油和生蛋的關西風搭配。",
-            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E7%84%BC%E3%81%8D%20%E3%82%AD%E3%83%A0%E3%83%A9%20%E5%AF%BA%E7%94%BA%E5%9B%9B%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
-            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26000648/",
-            "tabelogSearchOnly": false,
-            "url": "https://www.kimura-sukiyakiten-kyoto.com/",
-            "reservationNote": "若モリタ屋不成，改晚餐Walk-in",
+            "url": "https://yoyaku.toreta.in/ouchinakashimaya/",
+            "reservationNote": "12/30 17:15 已預約（僅訂座位）",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           }
         ]
@@ -2706,7 +2616,7 @@ window.KyotoMealRecommendations20261109=[
         "id": "fresh-dinner",
         "time": "17:00",
         "title": "芋棒・正月料理",
-        "hint": "待網路預約；19:00除夜祭",
+        "hint": "已寄 Email，待回覆；19:00除夜祭",
         "tasting": false,
         "options": [
           {
@@ -2724,7 +2634,7 @@ window.KyotoMealRecommendations20261109=[
             "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26002347/",
             "tabelogSearchOnly": false,
             "url": "https://www.imobou.com/contact",
-            "reservationNote": "12/31 17:00 網路待預約",
+            "reservationNote": "12/31 17:00 已寄 Email，待回覆｜info@imobou.com",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           }
         ]
