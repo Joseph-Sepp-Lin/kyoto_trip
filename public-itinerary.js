@@ -66,7 +66,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "主要行程"
       },
       {
-        "time": "白天彈性",
+        "time": "下午彈性",
         "title": "京都便利堂本店",
         "place": "京都便利堂 本店 弁財天町302",
         "why": "美術印刷老舖，尋找京都名所、浮世繪、美術桌曆及紙品，優先逛。",
@@ -78,7 +78,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "彈性候選"
       },
       {
-        "time": "白天彈性",
+        "time": "下午彈性",
         "title": "竹笹堂",
         "place": "竹笹堂 本店 新釜座町737",
         "why": "京都木版印刷工房，手摺和紙、卡片、筆記本及桌曆有獨特工藝價值，優先逛。",
@@ -90,7 +90,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "彈性候選"
       },
       {
-        "time": "白天彈性",
+        "time": "下午彈性",
         "title": "文具店 TAG 本店｜TAG STATIONERY",
         "place": "文具店TAG 本店 薬師前町707",
         "why": "找京の音、京彩墨水與文染、玻璃沾水筆，也可試寫工作用手札及一般文具。",
@@ -192,7 +192,7 @@ window.KyotoPublicItinerary20261108=[
         "why": "在自然古寺與傳統工藝之外，體驗日本當代數位藝術與身體感知的對比。"
       },
       {
-        "time": "午後彈性",
+        "time": "下午彈性",
         "title": "紙司柿本",
         "place": "紙司柿本 仮店舗 下白山町310",
         "why": "京都和紙老舖，可比較不同紙質、和紙便箋和傳統印刷用品。",
@@ -204,7 +204,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "彈性候選"
       },
       {
-        "time": "午後彈性",
+        "time": "下午彈性",
         "title": "HIRAETH｜cozyca products",
         "place": "HIRAETH 指物町322",
         "why": "京都表現社作家合作紙品、手帳貼紙、便箋、信紙與插畫，找有京都日常感的文具。",
@@ -216,7 +216,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "彈性候選"
       },
       {
-        "time": "午後彈性",
+        "time": "下午彈性",
         "title": "奈良・東大寺（當日備案）",
         "place": "東大寺 奈良",
         "why": "若想增加不同城市體驗，東大寺大佛與大佛殿值得看；平等院已去過則可酌情取捨。",
@@ -558,7 +558,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "休息／交通"
       },
       {
-        "time": "傍晚彈性",
+        "time": "晚間彈性",
         "title": "京都 蔦屋書店",
         "place": "京都 蔦屋書店 京都高島屋S.C.",
         "why": "設計藝術書籍與選品、質感手札、京都美術桌曆；從大原貴船返回後順路逛。",
@@ -661,7 +661,7 @@ window.KyotoPublicItinerary20261108=[
         "tier": "彈性候選"
       },
       {
-        "time": "午後彈性",
+        "time": "下午彈性",
         "title": "京都 LOFT",
         "place": "京都ロフト ミーナ京都4–6F",
         "why": "完整比較商務手札、筆記本、筆具、桌曆及文具新品；6F文具。",
