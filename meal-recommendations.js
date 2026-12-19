@@ -521,7 +521,7 @@ window.KyotoDiningDetails20261210=[
     "area": "京都府京都市東山区宮川町周辺",
     "dish": "京の朝ごはん＋白味噌雑煮",
     "hours": "早餐08:00–11:00（L.O.10:30）；午餐12:00–14:00；咖啡14:00–16:00（L.O.15:30）；不定休",
-    "reservationStatus": "待預約",
+    "reservationStatus": "已預約",
     "budget": "¥2,500",
     "payment": "僅現金",
     "description": "在傳統京町家提供家庭式早餐，烤魚、玉子燒、米飯與小菜構成京都日常餐桌。冬季白味噌雜煮具地方文化特色，以甘甜白味噌配餅及蔬菜，和一般清湯雜煮不同。先品嚐湯底甜潤，再比較米餅及蔬菜口感。這份早餐與土鍋炊飯的旬菜いまり各有重點：一者突出季節湯品及町家生活，另一者著重米飯本身。京都正月飲食文化亦能透過這碗白味噌雜煮具體體驗。 白味噌的甘甜與圓形年糕是京都正月雜煮的風味特徵，也能和皇服茶形成節令飲食的呼應。",
@@ -529,7 +529,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26021795/",
     "tabelogSearchOnly": false,
     "url": "https://rojiusagi.com/reserve/",
-    "reservationNote": "12/28 08:00 已寄 Email，待回覆｜rojiusagi@gmail.com",
+    "reservationNote": "12/28 08:00 已預約",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -677,7 +677,7 @@ window.KyotoDiningDetails20261210=[
     "area": "大原",
     "dish": "八菜らんち（一汁八菜）",
     "hours": "午餐11:00–14:30參考；週三休；年末待確認",
-    "reservationStatus": "待預約",
+    "reservationStatus": "已回覆／日期待核對",
     "budget": "¥2,000–3,000",
     "payment": "JCB、AMEX、Diners（未列Visa／Mastercard）｜不收電子錢包、QR；備現金",
     "description": "大原農家野菜料理店，由當地調味料品牌味工房志野經營。以季節蔬菜為核心的一汁八菜套餐，透過燉煮、拌菜、漬物等方式呈現山里食材原味。與市區精緻料亭及生麩料理不同，重點在自然甜味、菜葉根莖的口感及調味料平衡。推薦逐道比較蔬菜處理方式，也可認識大原赤紫蘇及農家漬物文化。這類料理不以昂貴肉品為主角，而展現地方農產如何成為完整一餐。 透過不同烹調法及醃漬品，可以看到大原冬季蔬菜如何轉化成日常餐桌上的多樣菜色。",
@@ -685,7 +685,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26026116/",
     "tabelogSearchOnly": false,
     "url": "https://sino-shoumon.com/",
-    "reservationNote": "12/29 11:20 已寄 Email，待回覆｜sino.shoumon@gmail.com",
+    "reservationNote": "12/29 11:20 已收到確認回信；回信年份與本次行程不符，須核對日期。",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -797,7 +797,7 @@ window.KyotoDiningDetails20261210=[
     "area": "四條大宮",
     "dish": "すき焼き（黑毛和牛午餐套餐）",
     "hours": "11:30–15:30 L.O.14:30；17:00–22:00 L.O.21:00；12/31、1/1休參考",
-    "reservationStatus": "不可預約",
+    "reservationStatus": "待預約",
     "budget": "依午餐套餐",
     "payment": "Visa、Mastercard、JCB、AMEX｜PayPay｜不收電子錢包",
     "description": "1869年創業京都牛肉專門老舖，見證明治時代日本牛肉飲食文化發展。關西風壽喜燒透過鐵鍋直接烹調牛肉，配糖、醬油及蔬菜，店員協助料理，可比較肉脂、醬香與生蛋搭配。四條猪熊本店的歷史背景及傳統座席也是體驗的一部分。與自行烹煮的キムラ相比，更著重黑毛和牛品質及桌邊服務；午餐套餐及單人接受情形須確認。本次指定日期客滿，保留收藏。 桌邊服務也讓食客觀察關西壽喜燒的糖、醬油及肉脂如何調和，這是老舖文化的一部分。",
@@ -805,7 +805,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260203/26000409/",
     "tabelogSearchOnly": false,
     "url": "https://moritaya-kyoto.co.jp/restaurant/honten/",
-    "reservationNote": "12/30 客滿，保留收藏",
+    "reservationNote": "曾有12/29 14:00空位，但與大原貴船行程衝突，未有訂位確認。",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -1038,7 +1038,7 @@ window.KyotoDiningDetails20261210=[
     "area": "圓山公園八坂神社北側",
     "dish": "いもぼう月御膳（海老芋與棒鱈）",
     "hours": "11:00–14:30；17:00–21:00；最晚入店19:30／L.O.20:00參考",
-    "reservationStatus": "待預約",
+    "reservationStatus": "已預約",
     "budget": "¥3,000–4,500",
     "payment": "Visa、JCB、AMEX、Diners（未列Mastercard）｜電子錢包、QR未列",
     "description": "京都傳統芋棒料理老舖，將海老芋與泡水後的乾鱈魚棒鱈長時間燉煮，使芋頭吸收魚鮮味，呈綿密口感與保存食智慧。海老芋因外形像蝦得名，實為芋頭品種，並非甲殼類。料理常與冬季及正月吉祥菜色連結，重點在京野菜、乾貨及慢煮風味。套餐其他小菜、高湯及天婦羅可能含蝦蟹，必須先確認。注意勿與圓山公園名稱相似的平野家本店混淆。 海老芋是芋頭而非蝦，但套餐可能含蝦蟹料理，預約時需確認高湯及共用器具。",
@@ -1046,7 +1046,7 @@ window.KyotoDiningDetails20261210=[
     "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26002347/",
     "tabelogSearchOnly": false,
     "url": "https://www.imobou.com/contact",
-    "reservationNote": "12/31 17:00 已寄 Email，待回覆｜info@imobou.com",
+    "reservationNote": "12/31 17:00 已預約；注意八坂神社北側本家",
     "paymentSource": "Tabelog 支払い方法｜2026/12/10"
   },
   {
@@ -1850,7 +1850,7 @@ window.KyotoMealRecommendations20261109=[
             "area": "京都府京都市東山区宮川町周辺",
             "dish": "京の朝ごはん＋白味噌雑煮",
             "hours": "早餐08:00–11:00（L.O.10:30）；午餐12:00–14:00；咖啡14:00–16:00（L.O.15:30）；不定休",
-            "reservationStatus": "待預約",
+            "reservationStatus": "已預約",
             "budget": "¥2,500",
             "payment": "僅現金",
             "description": "在傳統京町家提供家庭式早餐，烤魚、玉子燒、米飯與小菜構成京都日常餐桌。冬季白味噌雜煮具地方文化特色，以甘甜白味噌配餅及蔬菜，和一般清湯雜煮不同。先品嚐湯底甜潤，再比較米餅及蔬菜口感。這份早餐與土鍋炊飯的旬菜いまり各有重點：一者突出季節湯品及町家生活，另一者著重米飯本身。京都正月飲食文化亦能透過這碗白味噌雜煮具體體驗。 白味噌的甘甜與圓形年糕是京都正月雜煮的風味特徵，也能和皇服茶形成節令飲食的呼應。",
@@ -1858,7 +1858,7 @@ window.KyotoMealRecommendations20261109=[
             "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26021795/",
             "tabelogSearchOnly": false,
             "url": "https://rojiusagi.com/reserve/",
-            "reservationNote": "12/28 08:00 已寄 Email，待回覆｜rojiusagi@gmail.com",
+            "reservationNote": "12/28 08:00 已預約",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           },
           {
@@ -2159,7 +2159,7 @@ window.KyotoMealRecommendations20261109=[
             "area": "大原",
             "dish": "八菜らんち（一汁八菜）",
             "hours": "午餐11:00–14:30參考；週三休；年末待確認",
-            "reservationStatus": "待預約",
+            "reservationStatus": "已回覆／日期待核對",
             "budget": "¥2,000–3,000",
             "payment": "JCB、AMEX、Diners（未列Visa／Mastercard）｜不收電子錢包、QR；備現金",
             "description": "大原農家野菜料理店，由當地調味料品牌味工房志野經營。以季節蔬菜為核心的一汁八菜套餐，透過燉煮、拌菜、漬物等方式呈現山里食材原味。與市區精緻料亭及生麩料理不同，重點在自然甜味、菜葉根莖的口感及調味料平衡。推薦逐道比較蔬菜處理方式，也可認識大原赤紫蘇及農家漬物文化。這類料理不以昂貴肉品為主角，而展現地方農產如何成為完整一餐。 透過不同烹調法及醃漬品，可以看到大原冬季蔬菜如何轉化成日常餐桌上的多樣菜色。",
@@ -2167,7 +2167,7 @@ window.KyotoMealRecommendations20261109=[
             "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260504/26026116/",
             "tabelogSearchOnly": false,
             "url": "https://sino-shoumon.com/",
-            "reservationNote": "12/29 11:20 已寄 Email，待回覆｜sino.shoumon@gmail.com",
+            "reservationNote": "12/29 11:20 已收到確認回信；回信年份與本次行程不符，須核對日期。",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           },
           {
@@ -2327,9 +2327,46 @@ window.KyotoMealRecommendations20261109=[
         "id": "fresh-lunch",
         "time": "11:30",
         "title": "午餐・待調整",
-        "hint": "三嶋亭及モリタ屋客滿；壽喜燒替代方案待確認",
+        "hint": "壽喜燒仍待合適的午餐時段；三嶋亭已滿。若無合適座位不硬排；晚餐17:15固定。",
         "tasting": false,
-        "options": []
+        "options": [
+          {
+            "id": "tripfood-202612-mori",
+            "name": "モリタ屋 四条猪熊本店",
+            "category": "燒肉／鍋物",
+            "area": "四條大宮",
+            "dish": "すき焼き（黑毛和牛午餐套餐）",
+            "hours": "11:30–15:30 L.O.14:30；17:00–22:00 L.O.21:00；12/31、1/1休參考",
+            "reservationStatus": "待預約",
+            "budget": "依午餐套餐",
+            "payment": "Visa、Mastercard、JCB、AMEX｜PayPay｜不收電子錢包",
+            "description": "1869年創業京都牛肉專門老舖，見證明治時代日本牛肉飲食文化發展。關西風壽喜燒透過鐵鍋直接烹調牛肉，配糖、醬油及蔬菜，店員協助料理，可比較肉脂、醬香與生蛋搭配。四條猪熊本店的歷史背景及傳統座席也是體驗的一部分。與自行烹煮的キムラ相比，更著重黑毛和牛品質及桌邊服務；午餐套餐及單人接受情形須確認。本次指定日期客滿，保留收藏。 桌邊服務也讓食客觀察關西壽喜燒的糖、醬油及肉脂如何調和，這是老舖文化的一部分。",
+            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%AA%E3%82%BF%E5%B1%8B%20%E5%9B%9B%E6%9D%A1%E7%8C%AA%E7%86%8A%E6%9C%AC%E5%BA%97%20%E5%9B%9B%E6%A2%9D%E5%A4%A7%E5%AE%AE%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260203/26000409/",
+            "tabelogSearchOnly": false,
+            "url": "https://moritaya-kyoto.co.jp/restaurant/honten/",
+            "reservationNote": "曾有12/29 14:00空位，但與大原貴船行程衝突，未有訂位確認。",
+            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
+          },
+          {
+            "id": "tripfood-202612-kimura",
+            "name": "すき焼き キムラ",
+            "category": "燒肉／鍋物",
+            "area": "寺町四條",
+            "dish": "上すき焼き、白飯",
+            "hours": "12:00–21:00（L.O.20:30）；週一及第三週二休參考；年末待確認",
+            "reservationStatus": "不需預約",
+            "budget": "¥3,500–5,000",
+            "payment": "僅現金",
+            "description": "1932年創業京都壽喜燒老店，以昭和庶民座敷、低桌及自行烹煮的鐵鍋料理為特色。和高級料亭桌邊服務相比，可自己調整糖、醬油、肉片及蔬菜的烹調次序，感受關西風壽喜燒家庭式作法。招牌上壽喜燒提供較親民的牛肉體驗，配白飯和生蛋是經典吃法。價值在地方生活文化及動手烹調，而非昂貴肉品等級。若無法網路訂位，本次直接現場候位。 自煮鐵鍋的趣味在於自行調整肉與蔬菜的烹調順序，並體驗糖醬油和生蛋的關西風搭配。",
+            "googleUrl": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E7%84%BC%E3%81%8D%20%E3%82%AD%E3%83%A0%E3%83%A9%20%E5%AF%BA%E7%94%BA%E5%9B%9B%E6%A2%9D%20%E4%BA%AC%E9%83%BD%20%E6%97%A5%E6%9C%AC",
+            "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260201/26000648/",
+            "tabelogSearchOnly": false,
+            "url": "https://www.kimura-sukiyakiten-kyoto.com/",
+            "reservationNote": "壽喜燒備選，日期及餐次待調整；12/30晚餐已另訂。",
+            "paymentSource": "Tabelog 支払い方法｜2026/12/10"
+          }
+        ]
       },
       {
         "id": "nishiki-snacks",
@@ -2626,7 +2663,7 @@ window.KyotoMealRecommendations20261109=[
             "area": "圓山公園八坂神社北側",
             "dish": "いもぼう月御膳（海老芋與棒鱈）",
             "hours": "11:00–14:30；17:00–21:00；最晚入店19:30／L.O.20:00參考",
-            "reservationStatus": "待預約",
+            "reservationStatus": "已預約",
             "budget": "¥3,000–4,500",
             "payment": "Visa、JCB、AMEX、Diners（未列Mastercard）｜電子錢包、QR未列",
             "description": "京都傳統芋棒料理老舖，將海老芋與泡水後的乾鱈魚棒鱈長時間燉煮，使芋頭吸收魚鮮味，呈綿密口感與保存食智慧。海老芋因外形像蝦得名，實為芋頭品種，並非甲殼類。料理常與冬季及正月吉祥菜色連結，重點在京野菜、乾貨及慢煮風味。套餐其他小菜、高湯及天婦羅可能含蝦蟹，必須先確認。注意勿與圓山公園名稱相似的平野家本店混淆。 海老芋是芋頭而非蝦，但套餐可能含蝦蟹料理，預約時需確認高湯及共用器具。",
@@ -2634,7 +2671,7 @@ window.KyotoMealRecommendations20261109=[
             "tabelogUrl": "https://tabelog.com/kyoto/A2601/A260301/26002347/",
             "tabelogSearchOnly": false,
             "url": "https://www.imobou.com/contact",
-            "reservationNote": "12/31 17:00 已寄 Email，待回覆｜info@imobou.com",
+            "reservationNote": "12/31 17:00 已預約；注意八坂神社北側本家",
             "paymentSource": "Tabelog 支払い方法｜2026/12/10"
           }
         ]
